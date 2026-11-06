@@ -4,7 +4,8 @@
 **Project:** Speech Academy Asia Upper Thomson + M & A Education  
 **Source brief:** Website Revamp Brief R1 (04 Nov 2026)  
 **Document date:** 5 November 2026  
-**Purpose:** Align internally before updating the client
+**Purpose:** Align internally before updating the client  
+**Staging reviews:** https://stage.speechacademyasiaupperthomson.com  
 
 ---
 
@@ -12,7 +13,7 @@
 
 We have reviewed the full website revamp brief covering sitemap, page structure, content hierarchy, programme pages, dual-brand presence (SAA-UT + M & A Education), navigation, enquiry journey, design/UX direction, seasonal pages, and SEO foundations.
 
-**Recommendation:** Proceed with progressive, page-by-page staging reviews (desktop + mobile), continue existing in-progress pages, use clearly labelled placeholders for pending About Us / founder content, and deliver against the first proposed timeline with handover targeted for **14–18 December 2026**.
+**Recommendation:** Proceed with progressive, page-by-page staging reviews on `stage.speechacademyasiaupperthomson.com` (desktop + mobile), use clearly labelled placeholders for pending About Us / founder content, manage programmes via an in-house Prisma + admin CMS, and target handover for **14–18 December 2026**.
 
 ---
 
@@ -23,123 +24,73 @@ We have reviewed the full website revamp brief covering sitemap, page structure,
 - Our Programmes as central directory with five category cards and individual programme detail pages (~17 records)
 - One consistent enquiry journey with programme context carried into form/WhatsApp; trial language only where confirmed
 - Editorial red-and-white visual system; restrained motion; progressive page reviews preferred
-- SEO foundations, redirects (`/academics` → `/our-programmes`, `/admissions` → `/getting-started`), and launch checklist
+- Approval order per page: structure → copy/imagery → desktop + mobile → client approval before publishing
+- SEO foundations and brief redirects: `/academics` → `/our-programmes`, `/admissions` → `/getting-started`, WhatsApp menu → `/contact-us`
+
+The brief does not prescribe a specific first page to build. It requires page-by-page delivery and the approval order above. The Inside Story and Through Our Lens retain previously issued content briefs; About Us content is still being prepared by the client.
 
 ---
 
 ## 3. Proposed implementation sequence & priorities
 
-Approval order for each page/section (per brief): **structure → copy/imagery → desktop + mobile design → client approval before publishing**.
-
 | Phase | Priority | Deliverables | Rationale |
 |------|----------|--------------|-----------|
-| A – Foundations | High | Shared visual system; dual-logo header/footer; enquiry/WhatsApp pattern; background treatment | Unlocks consistent progressive reviews |
-| B – In-flight pages | High | Complete/polish Through Our Lens and The Inside Story under Inside Our World | Continue current progress; matches progressive review preference |
+| A – Foundations | High | Shared red editorial system; dual-logo header/footer; enquiry/WhatsApp pattern | Unlocks consistent progressive reviews |
+| B – In-flight pages | High | Complete/polish Through Our Lens and The Inside Story | Matches progressive review preference |
 | C – Conversion core | High | Contact Us (`/contact-us`); Getting Started (`/getting-started`); shared enquiry form | Enables consistent lead journey early |
 | D – Discovery core | High | Homepage; Our Programmes directory (`/our-programmes`) | Central navigation and programme discovery |
-| E – Programme template | High | Reusable CMS programme template + first programme batch | Template first, then scale to ~17 records |
+| E – Programme admin/CMS template | High | Prisma models + admin interface + first programme batch | Template first, then scale to ~17 records |
 | F – Remaining programmes | Medium–High | Full programme set across five categories | Populate directory with complete detail pages |
 | G – About Us | Medium | About Us layout with labelled placeholders until final copy/assets arrive | Structure can proceed; content is client-dependent |
-| H – Seasonal & launch | Medium | Holiday campaign handling; redirects; SEO/meta; tracking; QA | Required before go-live; campaign items are time-sensitive |
-
-### 3.1 Suggested staging review batches
-
-1. Global chrome (header/footer/nav) + Contact Us / Getting Started
-2. Homepage + Our Programmes directory
-3. Programme template + first category batch
-4. Remaining programme pages
-5. About Us (once content ready) + SEO/redirects/seasonal closure plan
+| H – Seasonal & launch | Medium | Holiday admin toggle / timed auto-off; brief redirects; SEO/meta; tracking; QA | Required before go-live |
 
 ---
 
-## 4. Realistic timeline (with dates)
+## 4. Timeline
 
-The realistic build plan **fits** the first proposed project timeline. Handover remains targeted for **14–18 December 2026**. Progressive staging reviews should occur during Phase 3, not only in Phase 5.
+| Phase | Dates | Lead | Role |
+|-------|-------|------|------|
+| 1. Client materials | 26 Oct – 4 Nov | Client | Complete (brief received) |
+| 2. Development + progressive reviews | **5 Nov – 4 Dec** | Web Dev + AA + Client | Build + stage pages in batches; AA micro-check then client staging review per batch (desktop + mobile) |
+| 3. Final AA internal testing | **7 – 8 Dec** | AA | Full-site regression, not first look |
+| 4. Final client review + feedback | **9 – 11 Dec** | Client → Web Dev | Formal close-out against accumulated approvals |
+| 5. Handover | 14 – 18 Dec | Web Dev → Client | Launch readiness / handover |
 
-### 4.1 First proposed timeline (baseline)
+### Page development dates (within Development)
 
-| Phase | Dates | Working days | Lead |
-|------|-------|-------------:|------|
-| Phase 1: Client materials and finalized requirements | 26 October – 4 November 2026 | 8 | Client |
-| Phase 2: Page list | 5 – 11 November 2026 | 4 | Web Dev |
-| Phase 3: Prototype | 12 – 27 November 2026 | 12 | Web Dev |
-| Phase 4: Internal testing | 30 November – 4 December 2026 | 5 | AA |
-| Phase 5: Client review and feedback integration | 7 – 11 December 2026 | 5 | Client, then Web Dev |
-| Phase 6: Handover | 14 – 18 December 2026 | 5 | Web Dev, then Client |
+Each batch: AA check → client staging review (desktop + mobile). Weekdays only.
 
-### 4.2 Realistic delivery plan mapped to dates
-
-| Phase / window | Dates | WD | Realistic deliverables |
-|----------------|-------|---:|------------------------|
-| Phase 1 – Client materials | 26 Oct – 4 Nov 2026 | 8 | Complete. Brief received. Proceed with available content + labelled placeholders. |
-| Phase 2 – Page list | 5 – 11 Nov 2026 | 4 | Final sitemap/URL plan; page priorities; dual-brand rules; redirect map; content/asset gap list. |
-| Phase 3a – Foundations + in-flight | 12 – 14 Nov 2026 | 3 | Shared visual system; dual-logo header/footer; finish Through Our Lens / The Inside Story for staging. |
-| Phase 3b – Conversion core | 17 – 19 Nov 2026 | 3 | Contact Us + Getting Started + shared enquiry/WhatsApp journey (desktop + mobile). |
-| Phase 3c – Discovery core | 20 – 21 Nov 2026 | 2 | Homepage + Our Programmes directory on staging. |
-| Phase 3d – Programme build | 24 – 27 Nov 2026 | 4 | Programme template + first batch + remaining pages as capacity allows; About Us placeholders OK. |
-| Phase 4 – Internal testing | 30 Nov – 4 Dec 2026 | 5 | Cross-device QA; forms; links; redirects; SEO basics; tracking checklist. |
-| Phase 5 – Client review + feedback | 7 – 11 Dec 2026 | 5 | Formal review round + feedback integration (supplementing progressive Phase 3 reviews). |
-| Phase 6 – Handover | 14 – 18 Dec 2026 | 5 | Final fixes, launch readiness, handover. |
-
-### 4.3 Fit assessment
-
-- **Fits:** Foundations, dual-brand chrome, Contact/Getting Started, Homepage, Our Programmes, programme template, progressive staging reviews, SEO/redirect prep, mid-December handover.
-- **At risk if delayed:** All ~17 programme detail pages fully populated and final About Us (founder message, team, approved photos) if client content/approvals arrive late.
-- **To stay on track:** Lock page list in Phase 2 this week; start progressive staging reviews from 12 Nov; keep About Us placeholders; do not wait for one big end-of-build review.
+| Dates | Deliverables |
+|-------|--------------|
+| **5–10 Nov** | Foundations: visual system, dual-logo header/footer, nav, enquiry/WhatsApp pattern |
+| **11–16 Nov** | Through Our Lens + The Inside Story |
+| **17–20 Nov** | Contact Us + Getting Started + shared enquiry form |
+| **23–27 Nov** | Homepage + Our Programmes directory |
+| **30 Nov – 2 Dec** | Prisma/admin programme template + first category batch |
+| **3–4 Dec** | Remaining programmes + About Us placeholders + redirects / seasonal admin toggle |
 
 ---
 
-## 5. Concerns, technical dependencies & early flags
+## 5. Concerns / needs approval
 
-Do not proceed with major deviations without client approval.
-
-1. **CMS programme template** — Confirm live CMS field model before bulk build of ~17 records (Chinese Public Speaking = one page with two levels; DSA Primary/Secondary separate).
-2. **Dual-brand attribution** — Shared branding must not imply joint delivery of every course. Each programme page needs a confirmed provider/collaboration line before publish.
-3. **Enquiry journey** — One consistent form + WhatsApp with programme context. Confirm lead destination and whether a response SLA can be published.
-4. **URL / redirect plan** — Approve permanent redirects: `/academics` → `/our-programmes`; `/admissions` → `/getting-started`; WhatsApp menu → `/contact-us`.
-5. **Holiday Programmes** — Campaign pages/banners must match latest operational schedule; expired campaigns need deliberate closure URL strategy (recommended evergreen `/holiday-programmes` holding page).
-6. **Design exploration** — Brief suggests three hero treatments; lock one shared system early to avoid rework.
-7. **Accessibility / motion** — No auto-rotating heroes or arrival pop-ups; respect reduced-motion; maintain contrast and touch targets.
-8. **Fees / trial language** — Use "Contact us for current fees and availability"; reserve trial/assessment wording only where confirmed.
+1. **Staging subdomain** — Client to confirm it is OK to host staging as a subdomain of `speechacademyasiaupperthomson.com`, at `stage.speechacademyasiaupperthomson.com`.
+2. **Pending client content (schedule risk)** — About Us / founder / team materials, imagery permissions, contact detail verification, and testimonials can delay final About Us and homepage story sections if late.
 
 ---
 
-## 6. Missing requirements & client inputs needed
+## 6. Client inputs still required
 
-### 6.1 Can proceed with clearly labelled placeholders
-
-- About Us final copy
-- Founder's message (approved name + exact title + portrait)
-- Meet the team profiles / partner educator approvals
-- Supporting About Us photography
-
-### 6.2 Still required / to confirm
-
-- Final approved M & A Education logo usage (clear space; size balance with SAA-UT). Logo provided; confirm header/footer lockups
-- Collaboration wording sign-off (default: "Speech Academy Asia Upper Thomson, in collaboration with M & A Education.")
-- Per-programme delivery attribution (SAA-UT / M & A / shared)
-- Confirmed 2027 launch labels and which programmes are live vs "Launching January 2027"
-- Contact details verification: phone/WhatsApp call support, email, opening hours, public-holiday hours, map pin/entrance photo
-- Approved testimonials (wording, attribution, permissions) before homepage use
-- Image/video permissions for classroom, events, and children's content; preferred hero photography
-- Enquiry ownership + whether any response-time promise may be shown
-- Holiday campaign latest schedule (if still active) or confirmation to close/archive
-- Confirmation of redirects and homepage/programme SEO title/description drafts
+- Final About Us copy, founder name/title/portrait, team profiles, supporting photos
+- M & A logo lockup rules (logo provided; confirm header/footer balance)
+- Contact details verification (call support, hours, public holidays, entrance photo/map pin)
+- Approved testimonials + image/video permissions
+- Confirm staging may be hosted at `stage.speechacademyasiaupperthomson.com` (subdomain of `speechacademyasiaupperthomson.com`)
 
 ---
 
-## 7. Immediate next steps
+## 7. Suggested note for client update
 
-1. Continue progressing Through Our Lens and The Inside Story; share next staging updates for desktop + mobile review.
-2. Align internally on this sequence and dated timeline.
-3. Share a short client-facing version covering sequence, progressive review cadence, placeholders, and open confirmation list.
-4. Begin shared visual system + Contact / Getting Started once Phase 2 page list is approved.
-
----
-
-## 8. Suggested note for client update
-
-The realistic build plan fits the first proposed timeline, with handover still targeted for **14–18 December 2026**. We will use **5–11 Nov** for the page list/URL plan, **12–27 Nov** for progressive prototype delivery on staging (desktop + mobile), **30 Nov–4 Dec** for internal testing, **7–11 Dec** for formal client review/feedback, and **14–18 Dec** for handover. To stay on schedule, progressive page reviews should happen during Phase 3 (not only in Phase 5), and pending About Us / founder content should proceed with clearly labelled placeholders until final materials arrive. All layouts, content and design changes will be shared for client review and approval before publishing.
+We will proceed page by page with progressive staging reviews at **stage.speechacademyasiaupperthomson.com** (desktop + mobile), similar to Through Our Lens and The Inside Story. Development runs **5 November – 4 December 2026**, with AA and Client checking embedded in each staging batch. Final AA internal testing is **7–8 December**, final client review and feedback **9–11 December**, and handover **14–18 December 2026**. Pending About Us / founder content will use clearly labelled placeholders until final materials arrive. All layouts, content and design changes will be shared for client review and approval before publishing.
 
 ---
 
