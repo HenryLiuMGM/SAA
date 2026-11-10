@@ -7,12 +7,13 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-montserrat);
+  --font-sans: var(--font-quicksand);
   --font-mono: var(--font-geist-mono);
-  --font-heading: var(--font-montserrat);
+  --font-heading: var(--font-playfair);
   --color-brand: var(--brand);
   --color-brand-foreground: var(--brand-foreground);
   --color-surface: var(--surface);
+  --color-blush: var(--blush);
   --color-border-muted: var(--border-muted);
   --color-text-secondary: var(--text-secondary);
   --color-sidebar-ring: var(--sidebar-ring);
@@ -55,46 +56,46 @@
 }
 
 :root {
-  /* SAA design tokens */
-  --brand: #f0c430;
-  --brand-foreground: #1a1a1a;
-  --surface: #f5f7fa;
-  --border-muted: #d1d5db;
-  --text-secondary: #6b7280;
+  /* SAA-UT red editorial tokens (brief §3) */
+  --brand: #b51232;
+  --brand-foreground: #ffffff;
+  --blush: #fff5f6;
+  --surface: #fff5f6;
+  --border-muted: #e9dcdd;
+  --text-secondary: #5c5253;
 
   --background: #ffffff;
-  --foreground: #1a1a1a;
+  --foreground: #242424;
   --card: #ffffff;
-  --card-foreground: #1a1a1a;
+  --card-foreground: #242424;
   --popover: #ffffff;
-  --popover-foreground: #1a1a1a;
-  /* Accent used for buttons / interactive primary actions */
-  --primary: #674fa7;
+  --popover-foreground: #242424;
+  --primary: #b51232;
   --primary-foreground: #ffffff;
-  --secondary: #f5f7fa;
-  --secondary-foreground: #1a1a1a;
-  --muted: #f5f7fa;
-  --muted-foreground: #6b7280;
-  --accent: #674fa7;
+  --secondary: #fff5f6;
+  --secondary-foreground: #242424;
+  --muted: #fff5f6;
+  --muted-foreground: #5c5253;
+  --accent: #b51232;
   --accent-foreground: #ffffff;
-  --destructive: #dc2626;
-  --border: #d1d5db;
-  --input: #d1d5db;
-  --ring: #674fa7;
-  --chart-1: #f0c430;
-  --chart-2: #674fa7;
-  --chart-3: #6b7280;
-  --chart-4: #d1d5db;
-  --chart-5: #f5f7fa;
+  --destructive: #b51232;
+  --border: #e9dcdd;
+  --input: #e9dcdd;
+  --ring: #b51232;
+  --chart-1: #b51232;
+  --chart-2: #5c5253;
+  --chart-3: #e9dcdd;
+  --chart-4: #fff5f6;
+  --chart-5: #242424;
   --radius: 0.75rem;
-  --sidebar: #f0c430;
-  --sidebar-foreground: #1a1a1a;
-  --sidebar-primary: #674fa7;
+  --sidebar: #ffffff;
+  --sidebar-foreground: #242424;
+  --sidebar-primary: #b51232;
   --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #ffffff;
-  --sidebar-accent-foreground: #1a1a1a;
-  --sidebar-border: #d1d5db;
-  --sidebar-ring: #674fa7;
+  --sidebar-accent: #fff5f6;
+  --sidebar-accent-foreground: #242424;
+  --sidebar-border: #e9dcdd;
+  --sidebar-ring: #b51232;
 }
 
 @layer base {
@@ -105,7 +106,7 @@
   body {
     @apply bg-background text-foreground;
     font-size: 16px;
-    line-height: 1.6;
+    line-height: 1.65;
     font-weight: 400;
   }
 
@@ -113,28 +114,67 @@
     @apply font-sans;
   }
 
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-playfair), ui-serif, Georgia, serif;
+    font-weight: 600;
+    letter-spacing: -0.04em;
+  }
+
   h1 {
     font-size: 40px;
-    font-weight: 700;
-    line-height: 1.2;
+    line-height: 1.06;
   }
 
   h2 {
-    font-size: 32px;
-    font-weight: 600;
-    line-height: 1.2;
+    font-size: 25px;
+    line-height: 1.22;
   }
 
   h3 {
     font-size: 24px;
-    font-weight: 600;
-    line-height: 1.2;
+    line-height: 1.22;
   }
 
   h4 {
     font-size: 20px;
-    font-weight: 500;
-    line-height: 1.2;
+    line-height: 1.3;
+    letter-spacing: -0.02em;
+  }
+
+  @media (max-width: 640px) {
+    h1 {
+      font-size: 32px;
+    }
+
+    h2 {
+      font-size: 22px;
+    }
+  }
+}
+
+/* Subtle pale-red edge treatment for sections (2–4% opacity) */
+.editorial-edge {
+  position: relative;
+}
+
+.editorial-edge::before {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--brand) 4%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-welcome-fade-up,
+  .animate-welcome-fade-in,
+  .animate-welcome-soft-pulse,
+  .animate-shell-fade {
+    animation: none !important;
   }
 }
 
@@ -170,6 +210,15 @@
   }
 }
 
+@keyframes shell-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
 .animate-welcome-fade-up {
   animation: welcome-fade-up 0.7s ease-out both;
 }
@@ -180,4 +229,8 @@
 
 .animate-welcome-soft-pulse {
   animation: welcome-soft-pulse 6s ease-in-out infinite;
+}
+
+.animate-shell-fade {
+  animation: shell-fade 0.25s ease-out both;
 }

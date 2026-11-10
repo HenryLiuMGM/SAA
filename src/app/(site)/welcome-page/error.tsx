@@ -20,19 +20,15 @@ export default function WelcomePageError({
   }, [error]);
 
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center bg-white px-6 text-center">
-      <h1 className="mb-4 text-[32px] font-semibold text-[#1A1A1A]">
+    <div className="flex flex-col items-center justify-center px-6 py-24 text-center">
+      <h1 className="mb-4 font-heading text-[32px] font-semibold tracking-[-0.04em] text-foreground">
         Something went wrong
       </h1>
-      <p className="mb-8 max-w-md text-base text-[#6B7280]">
+      <p className="mb-8 max-w-md text-base text-muted-foreground">
         We could not load the welcome page. Please try again.
       </p>
-      <div className="flex flex-wrap items-center justify-center gap-4">
-        <Button
-          onClick={reset}
-          size="lg"
-          className="h-auto rounded-[999px] bg-[#674FA7] px-[18px] py-[10px] text-base font-medium text-white"
-        >
+      <div className="flex flex-wrap items-center justify-center gap-3">
+        <Button onClick={reset} size="lg">
           Try again
         </Button>
         <Button
@@ -40,7 +36,6 @@ export default function WelcomePageError({
           nativeButton={false}
           variant="outline"
           size="lg"
-          className="h-auto rounded-[999px] border-[#D1D5DB] bg-white px-[18px] py-[10px] text-base font-medium text-[#674FA7]"
         >
           Go home
         </Button>

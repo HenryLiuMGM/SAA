@@ -1,0 +1,59 @@
+import Image from "next/image";
+import Link from "next/link";
+import { cn } from "@/lib/utils";
+import { siteConfig } from "@/lib/site";
+
+type DualLogoProps = {
+  className?: string;
+  /** Compact sizing for sticky header */
+  size?: "header" | "footer";
+  priority?: boolean;
+};
+
+export function DualLogo({
+  className,
+  size = "header",
+  priority = false,
+}: DualLogoProps) {
+  const isHeader = size === "header";
+  const saaHeight = isHeader ? 48 : 56;
+  const maaHeight = isHeader ? 44 : 52;
+
+  return (
+    <Link
+      href="/"
+      className={cn(
+        "inline-flex items-center gap-4 sm:gap-5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 rounded-md",
+        className,
+      )}
+      aria-label={`${siteConfig.brands.primary.name} and ${siteConfig.brands.partner.name} — Home`}
+    >
+      <Image
+        src={siteConfig.brands.primary.logoSrc}
+        alt={siteConfig.brands.primary.logoAlt}
+        width={isHeader ? 160 : 180}
+        height={saaHeight}
+        className={cn(
+          "h-10 w-auto object-contain sm:h-12",
+          !isHeader && "h-12 sm:h-14",
+        )}
+        priority={priority}
+      />
+      <span
+        aria-hidden
+        className="hidden h-8 w-px bg-border sm:block"
+      />
+      <Image
+        src={siteConfig.brands.partner.logoSrc}
+        alt={siteConfig.brands.partner.logoAlt}
+        width={isHeader ? 140 : 160}
+        height={maaHeight}
+        className={cn(
+          "h-9 w-auto object-contain sm:h-11",
+          !isHeader && "h-11 sm:h-12",
+        )}
+        priority={priority}
+      />
+    </Link>
+  );
+}
