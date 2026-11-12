@@ -32,7 +32,7 @@ async function ContactUsContent({
   const whatsappHref = buildWhatsAppUrl({ programme });
 
   return (
-    <div className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
+    <div className="mx-auto w-full max-w-7xl px-0 py-16 sm:py-20">
       <div className="grid gap-12 lg:grid-cols-[1.1fr_0.9fr]">
         <section>
           <p className="mb-4 text-sm font-medium text-primary">
@@ -173,7 +173,7 @@ async function ContactUsContent({
 
 function ContactUsFallback() {
   return (
-    <div className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
+    <div className="mx-auto w-full max-w-7xl px-0 py-16 sm:py-20">
       <p className="text-sm text-muted-foreground">Loading contact details…</p>
     </div>
   );

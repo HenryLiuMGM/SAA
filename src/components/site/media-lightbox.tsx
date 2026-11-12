@@ -102,7 +102,7 @@ export function MediaLightbox({ item, onClose }: MediaLightboxProps) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end justify-center bg-[rgba(36,36,36,0.72)] p-4 sm:items-center"
+      className="fixed inset-0 z-50 flex items-end justify-center bg-[rgba(36,36,36,0.76)] p-4 backdrop-blur-[2px] sm:items-center"
       role="presentation"
       onClick={(event) => {
         if (event.target === event.currentTarget) handleClose();
@@ -114,17 +114,17 @@ export function MediaLightbox({ item, onClose }: MediaLightboxProps) {
         aria-modal="true"
         aria-labelledby={titleId}
         aria-describedby={captionId}
-        className="relative flex max-h-[92vh] w-full max-w-4xl flex-col overflow-hidden rounded-xl border border-border bg-background shadow-[0_20px_40px_rgba(0,0,0,0.12)]"
+        className="relative flex max-h-[92vh] w-full max-w-4xl flex-col overflow-hidden rounded-[24px] border border-border bg-background shadow-[0_24px_56px_rgba(181,18,50,0.16)] animate-shell-fade"
         onKeyDown={trapFocus}
       >
-        <div className="flex items-start justify-between gap-4 border-b border-border px-4 py-3 sm:px-5">
+        <div className="flex items-start justify-between gap-4 border-b border-border px-5 py-4 sm:px-6">
           <div className="min-w-0">
-            <p className="text-xs font-medium uppercase tracking-[0.04em] text-primary">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-primary">
               {item.dateLabel}
             </p>
             <h2
               id={titleId}
-              className="font-heading text-[22px] font-semibold leading-[1.22] tracking-[-0.04em] text-foreground max-sm:text-[20px]"
+              className="font-heading text-[24px] font-semibold leading-[1.18] tracking-[-0.04em] text-foreground max-sm:text-[20px]"
             >
               {item.title}
             </h2>
@@ -182,8 +182,8 @@ export function MediaLightbox({ item, onClose }: MediaLightboxProps) {
                   }}
                   aria-label={`Play video: ${item.title}`}
                 >
-                  <span className="inline-flex h-14 w-14 items-center justify-center rounded-pill bg-primary text-primary-foreground shadow-[0_8px_20px_rgba(0,0,0,0.08)]">
-                    <span className="ml-0.5 border-y-[8px] border-l-[14px] border-y-transparent border-l-primary-foreground" />
+                  <span className="inline-flex h-16 w-16 items-center justify-center rounded-pill bg-primary text-primary-foreground shadow-[0_12px_28px_rgba(181,18,50,0.28)] transition-transform duration-300 hover:scale-105 motion-reduce:transition-none">
+                    <span className="ml-0.5 border-y-[9px] border-l-[15px] border-y-transparent border-l-primary-foreground" />
                   </span>
                 </button>
               ) : null}
@@ -193,7 +193,7 @@ export function MediaLightbox({ item, onClose }: MediaLightboxProps) {
 
         <p
           id={captionId}
-          className="border-t border-border px-4 py-3 text-sm leading-relaxed text-muted-foreground sm:px-5"
+          className="border-t border-border bg-[linear-gradient(180deg,#fff5f6_0%,#ffffff_100%)] px-5 py-4 text-sm leading-relaxed text-muted-foreground sm:px-6"
         >
           {item.caption}
         </p>

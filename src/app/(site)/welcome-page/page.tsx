@@ -16,7 +16,7 @@ export default function WelcomePage() {
         aria-hidden
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,_rgba(181,18,50,0.08)_0%,_transparent_55%),linear-gradient(180deg,#FFF5F6_0%,#FFFFFF_48%,#FFFFFF_100%)]"
       />
-      <div className="relative mx-auto flex w-full max-w-3xl flex-col items-center px-4 py-20 text-center sm:px-6 sm:py-24">
+      <div className="relative mx-auto flex w-full max-w-3xl flex-col items-center px-0 py-20 text-center sm:py-24">
         <p className="animate-welcome-fade-in mb-6 font-heading text-[40px] font-semibold leading-[1.06] tracking-[-0.04em] text-foreground max-sm:text-[32px]">
           Speech Academy Asia
           <span className="mt-2 block text-[25px] font-semibold text-primary sm:text-[28px]">

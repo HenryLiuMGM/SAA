@@ -13,7 +13,7 @@ export function SiteFooter() {
 
   return (
     <footer className="mt-auto border-t border-border bg-blush">
-      <div className="mx-auto grid w-full max-w-6xl gap-10 px-4 py-12 sm:px-6 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
+      <div className="mx-auto grid w-full max-w-7xl gap-10 px-0 py-12 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
         <div className="space-y-4">
           <DualLogo size="footer" />
           <p className="max-w-md text-sm leading-relaxed text-muted-foreground">
@@ -115,7 +115,7 @@ export function SiteFooter() {
       </div>
 
       <div className="border-t border-border">
-        <p className="mx-auto max-w-6xl px-4 py-4 text-xs text-muted-foreground sm:px-6">
+        <p className="mx-auto max-w-7xl px-0 py-4 text-xs text-muted-foreground">
           © {year} {siteConfig.brands.primary.name}. All rights reserved.
         </p>
       </div>

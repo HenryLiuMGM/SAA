@@ -20,7 +20,7 @@ export default function WelcomePageError({
   }, [error]);
 
   return (
-    <div className="flex flex-col items-center justify-center px-6 py-24 text-center">
+    <div className="flex flex-col items-center justify-center px-0 py-24 text-center">
       <h1 className="mb-4 font-heading text-[32px] font-semibold tracking-[-0.04em] text-foreground">
         Something went wrong
       </h1>

@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useMemo } from "react";
+import { Reveal } from "@/components/site/reveal";
 import { Button } from "@/components/ui/button";
 import { logError, logInfo } from "@/lib/logger";
 import {
@@ -83,21 +84,25 @@ function EditionCard({
   return (
     <article
       className={cn(
-        "editorial-edge overflow-hidden rounded-xl border border-border bg-background shadow-[0_2px_6px_rgba(0,0,0,0.06)]",
-        featured ? "grid gap-0 md:grid-cols-[1.05fr_0.95fr]" : "flex flex-col",
+        "story-edition-card editorial-edge overflow-hidden rounded-[24px] border border-border bg-background",
+        featured
+          ? "grid gap-0 md:grid-cols-[1.05fr_0.95fr]"
+          : "flex h-full flex-col",
       )}
     >
       <div
         className={cn(
-          "relative bg-blush",
-          featured ? "aspect-[16/11] md:aspect-auto md:min-h-[280px]" : "aspect-[16/10]",
+          "home-image-frame relative bg-blush",
+          featured
+            ? "aspect-[16/11] md:aspect-auto md:min-h-[300px]"
+            : "aspect-[16/10]",
         )}
       >
         <Image
           src={edition.coverSrc}
           alt={edition.coverAlt}
           fill
-          className="object-cover"
+          className="object-cover transition-transform duration-700 ease-out"
           sizes={
             featured
               ? "(max-width: 768px) 100vw, 55vw"
@@ -106,21 +111,29 @@ function EditionCard({
           priority={featured}
         />
       </div>
-      <div className="flex flex-col justify-center px-5 py-6 sm:px-6">
-        <p className="mb-2 text-xs font-medium uppercase tracking-[0.04em] text-primary">
-          {featured ? "Current edition" : "Earlier edition"} · {edition.dateLabel}
+      <div
+        className={cn(
+          "flex flex-col justify-center",
+          featured
+            ? "bg-[linear-gradient(160deg,#fff5f6_0%,#ffffff_72%)] px-6 py-8 sm:px-10 sm:py-10"
+            : "px-5 py-6 sm:px-6",
+        )}
+      >
+        <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.12em] text-primary">
+          {featured ? "Current edition" : "Earlier edition"} ·{" "}
+          {edition.dateLabel}
         </p>
         <h3
           className={cn(
             "mb-3 font-heading font-semibold tracking-[-0.04em] text-foreground",
             featured
-              ? "text-[25px] leading-[1.22] max-sm:text-[22px]"
-              : "text-xl leading-snug",
+              ? "text-[28px] leading-[1.15] max-sm:text-[24px]"
+              : "text-[22px] leading-snug",
           )}
         >
           {edition.title}
         </h3>
-        <p className="mb-5 text-base leading-[1.65] text-muted-foreground">
+        <p className="mb-6 text-base leading-[1.7] text-muted-foreground">
           {edition.excerpt}
         </p>
         {edition.pdfHref ? (
@@ -163,37 +176,43 @@ export function NewsletterEditions({
 
   if (!current) {
     return (
-      <p className="rounded-lg border border-border bg-blush px-4 py-6 text-sm text-muted-foreground">
+      <p className="rounded-2xl border border-border bg-blush px-5 py-8 text-sm text-muted-foreground">
         Newsletter editions will appear here once published.
       </p>
     );
   }
 
   return (
-    <div className="space-y-12">
+    <div className="space-y-16">
       <section aria-labelledby="current-edition-heading">
-        <h2
-          id="current-edition-heading"
-          className="mb-6 font-heading text-[25px] font-semibold leading-[1.22] tracking-[-0.04em] text-foreground max-sm:text-[22px]"
-        >
-          Latest Stories and Updates
-        </h2>
-        <EditionCard edition={current} featured />
+        <Reveal className="mb-8">
+          <h2
+            id="current-edition-heading"
+            className="font-heading text-[32px] font-semibold leading-[1.15] tracking-[-0.04em] text-foreground max-sm:text-[26px]"
+          >
+            Latest Stories and Updates
+          </h2>
+        </Reveal>
+        <Reveal delay={80}>
+          <EditionCard edition={current} featured />
+        </Reveal>
       </section>
 
       {archive.length > 0 ? (
         <section aria-labelledby="archive-heading">
-          <h2
-            id="archive-heading"
-            className="mb-6 font-heading text-[25px] font-semibold leading-[1.22] tracking-[-0.04em] text-foreground max-sm:text-[22px]"
-          >
-            Earlier editions
-          </h2>
+          <Reveal className="mb-8">
+            <h2
+              id="archive-heading"
+              className="font-heading text-[32px] font-semibold leading-[1.15] tracking-[-0.04em] text-foreground max-sm:text-[26px]"
+            >
+              Earlier editions
+            </h2>
+          </Reveal>
           <ul className="grid gap-6 md:grid-cols-2">
-            {archive.map((edition) => (
-              <li key={edition.id}>
+            {archive.map((edition, index) => (
+              <Reveal as="li" key={edition.id} delay={index * 90}>
                 <EditionCard edition={edition} />
-              </li>
+              </Reveal>
             ))}
           </ul>
         </section>

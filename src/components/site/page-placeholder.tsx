@@ -15,7 +15,7 @@ export function PagePlaceholder({
   phaseNote = "Content for this page will arrive in a later development batch. The shared header, footer and enquiry pattern are ready for staging review.",
 }: PagePlaceholderProps) {
   return (
-    <section className="editorial-edge mx-auto w-full max-w-3xl px-4 py-16 sm:px-6 sm:py-20">
+    <section className="editorial-edge mx-auto w-full max-w-3xl px-0 py-16 sm:py-20">
       <p className="mb-4 text-sm font-medium text-primary">
         {siteConfig.brands.primary.shortName} + {siteConfig.brands.partner.shortName}
       </p>
