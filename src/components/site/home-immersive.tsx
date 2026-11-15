@@ -47,6 +47,7 @@ export function HomeImmersive() {
   const heroSticker = useRef<HTMLDivElement>(null);
   const heroExpanded = useRef<HTMLDivElement>(null);
   const storyRef = useRef<HTMLElement>(null);
+  const storyCopy = useRef<HTMLDivElement>(null);
   const storyScenes = useRef<HTMLDivElement>(null);
   const storyFill = useRef<HTMLSpanElement>(null);
   const storyVisualFill = useRef<HTMLDivElement>(null);
@@ -76,6 +77,7 @@ export function HomeImmersive() {
       heroSticker,
       heroExpanded,
       story: storyRef,
+      storyCopy,
       storyScenes,
       storyFill,
       storyVisualFill,
@@ -305,59 +307,69 @@ export function HomeImmersive() {
           <div className="imm-snap-point" />
           <div className="imm-snap-point" />
           <div className="imm-snap-point" />
+          <div className="imm-snap-point" />
         </div>
         <div className="imm-story-stage">
-          <div className="relative z-[2] flex flex-col justify-center bg-blush px-5 py-16 sm:px-9 sm:py-10 lg:px-[max(40px,calc((100vw-1330px)/2+45px))]">
-            <p className="imm-eyebrow mb-[27px]">{howLearning.eyebrow}</p>
-            <h2 className="font-heading text-[clamp(40px,5.3vw,83px)] font-semibold leading-[1.05] tracking-[-0.043em] text-foreground">
-              {howLearning.titleBefore}
-              <em className="not-italic text-primary">
-                {howLearning.titleEmphasis}
-              </em>
-            </h2>
-            <p className="mt-[21px] mb-[33px] max-w-[400px] text-[15px] text-muted-foreground">
-              {howLearning.supporting}
-            </p>
-            <div className="relative hidden h-0.5 max-w-[380px] bg-border lg:block">
-              <span
-                ref={storyFill}
-                className="absolute top-0 left-0 h-full w-0 bg-primary"
-              />
+          <div
+            ref={storyCopy}
+            className="imm-story-copy relative z-[2] flex flex-col justify-center bg-blush px-5 py-16 sm:px-9 sm:py-10 lg:px-[max(40px,calc((100vw-1330px)/2+45px))]"
+          >
+            <div className="imm-story-intro">
+              <p className="imm-eyebrow mb-[27px] max-lg:mb-3">
+                {howLearning.eyebrow}
+              </p>
+              <h2 className="font-heading text-[clamp(40px,5.3vw,83px)] font-semibold leading-[1.05] tracking-[-0.043em] text-foreground">
+                {howLearning.titleBefore}
+                <em className="not-italic text-primary">
+                  {howLearning.titleEmphasis}
+                </em>
+              </h2>
+              <p className="mt-[21px] mb-[33px] max-w-[400px] text-[15px] text-muted-foreground max-lg:mt-3 max-lg:mb-4 max-lg:text-[14px] max-lg:leading-snug">
+                {howLearning.supporting}
+              </p>
             </div>
-            <div
-              ref={storyIndex}
-              className="mt-[13px] hidden max-w-[380px] justify-between text-[11px] font-bold text-muted-foreground lg:flex"
-            >
-              <span
-                data-story-mark
-                className="transition-colors [&.is-active]:text-primary"
+            <div className="imm-story-progress">
+              <div className="relative h-0.5 max-w-[380px] bg-border max-lg:mt-3">
+                <span
+                  ref={storyFill}
+                  className="absolute top-0 left-0 h-full w-0 bg-primary"
+                />
+              </div>
+              <div
+                ref={storyIndex}
+                className="mt-[13px] flex max-w-[380px] justify-between text-[11px] font-bold text-muted-foreground max-lg:mt-2"
               >
-                1
-              </span>
-              <span
-                data-story-mark
-                className="transition-colors [&.is-active]:text-primary"
+                <span
+                  data-story-mark
+                  className="transition-colors [&.is-active]:text-primary"
+                >
+                  1
+                </span>
+                <span
+                  data-story-mark
+                  className="transition-colors [&.is-active]:text-primary"
+                >
+                  2
+                </span>
+                <span
+                  data-story-mark
+                  className="transition-colors [&.is-active]:text-primary"
+                >
+                  3
+                </span>
+              </div>
+              <div
+                ref={storyLabel}
+                className="imm-story-intro mt-[42px] text-[11px] font-bold tracking-[0.16em] text-primary uppercase max-lg:mt-2"
               >
-                2
-              </span>
-              <span
-                data-story-mark
-                className="transition-colors [&.is-active]:text-primary"
-              >
-                3
-              </span>
-            </div>
-            <div
-              ref={storyLabel}
-              className="mt-[42px] hidden text-[11px] font-bold tracking-[0.16em] text-primary uppercase lg:block"
-            >
-              {howLearning.scenes[0]?.label}
+                {howLearning.scenes[0]?.label}
+              </div>
             </div>
           </div>
 
           <div
             ref={storyScenes}
-            className="imm-story-scenes relative overflow-hidden bg-border lg:block"
+            className="imm-story-scenes relative overflow-hidden bg-border"
           >
             {howLearning.scenes.map((scene, index) => (
               <article
@@ -393,7 +405,7 @@ export function HomeImmersive() {
             ))}
             <div
               ref={storyVisualFill}
-              className="absolute bottom-0 left-0 z-[4] hidden h-[5px] w-0 bg-primary lg:block"
+              className="absolute bottom-0 left-0 z-[4] h-[5px] w-0 bg-primary"
             />
           </div>
         </div>
@@ -410,14 +422,14 @@ export function HomeImmersive() {
           <div className="imm-snap-point" />
         </div>
         <div className="imm-future-stage">
-          <div className="absolute inset-0 hidden flex-col items-center justify-center bg-blush px-[50px] text-center lg:flex">
+          <div className="imm-future-teaser absolute inset-0 flex flex-col items-center justify-center bg-blush px-6 text-center sm:px-[50px]">
             <p className="imm-eyebrow mb-[15px]">
               {opportunities2027.beforeEyebrow}
             </p>
             <h2 className="font-heading text-[clamp(65px,13vw,200px)] leading-none tracking-[-0.08em] text-border">
               2027
             </h2>
-            <p className="absolute bottom-[7%] text-[13px] font-bold tracking-[0.09em] text-muted-foreground">
+            <p className="absolute bottom-[7%] px-4 text-[12px] font-bold tracking-[0.09em] text-muted-foreground sm:text-[13px]">
               {opportunities2027.beforeHint}
             </p>
           </div>
@@ -425,12 +437,12 @@ export function HomeImmersive() {
           <div ref={futureCover} className="imm-future-cover">
             <div
               aria-hidden
-              className="pointer-events-none absolute top-[-300px] right-[-250px] h-[700px] w-[700px] rounded-full border border-white/12 shadow-[0_0_0_120px_color-mix(in_srgb,#ffffff_3%,transparent),0_0_0_250px_color-mix(in_srgb,#ffffff_3%,transparent)]"
+              className="pointer-events-none absolute top-[-300px] right-[-250px] hidden h-[700px] w-[700px] rounded-full border border-white/12 shadow-[0_0_0_120px_color-mix(in_srgb,#ffffff_3%,transparent),0_0_0_250px_color-mix(in_srgb,#ffffff_3%,transparent)] lg:block"
             />
-            <div className="mx-auto grid h-full max-w-[1400px] items-center gap-[5%] px-[7%] py-[7%] lg:grid-cols-[1.05fr_0.95fr]">
+            <div className="imm-future-open mx-auto grid h-full max-w-[1400px] items-center gap-[5%] px-[7%] py-[7%] lg:grid-cols-[1.05fr_0.95fr]">
               <div
                 ref={futureCopy}
-                className="relative z-[2] text-white lg:opacity-0"
+                className="relative z-[2] text-white opacity-0"
               >
                 <p className="imm-eyebrow imm-eyebrow-white mb-5">
                   {opportunities2027.eyebrow}
@@ -441,14 +453,14 @@ export function HomeImmersive() {
                     "Opportunities\n",
                   )}
                 </h2>
-                <p className="max-w-[530px] text-[15px] leading-[1.9] text-white">
+                <p className="max-w-[530px] text-[15px] leading-[1.9] text-white max-lg:text-[13px]">
                   {opportunities2027.supporting}
                 </p>
                 <Button
                   render={<Link href={opportunities2027.cta.href} />}
                   nativeButton={false}
                   variant="onBrand"
-                  className="mt-[30px]"
+                  className="mt-[30px] max-lg:mt-5"
                 >
                   {opportunities2027.cta.label} <span aria-hidden>↗</span>
                 </Button>
@@ -458,7 +470,7 @@ export function HomeImmersive() {
               </div>
               <div
                 ref={futurePortrait}
-                className="relative h-[min(68vh,610px)] w-full overflow-hidden bg-[color-mix(in_srgb,var(--brand)_55%,#e9dcdd)] shadow-[24px_24px_0_color-mix(in_srgb,#ffffff_8%,transparent)] lg:opacity-0"
+                className="imm-future-portrait relative h-[min(68vh,610px)] w-full overflow-hidden bg-[color-mix(in_srgb,var(--brand)_55%,#e9dcdd)] opacity-0 shadow-[24px_24px_0_color-mix(in_srgb,#ffffff_8%,transparent)]"
               >
                 <Image
                   src={opportunities2027.image.src}

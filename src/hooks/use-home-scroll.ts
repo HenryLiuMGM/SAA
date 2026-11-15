@@ -13,6 +13,7 @@ type HomeScrollRefs = {
   heroSticker: RefObject<HTMLDivElement | null>;
   heroExpanded: RefObject<HTMLDivElement | null>;
   story: RefObject<HTMLElement | null>;
+  storyCopy: RefObject<HTMLDivElement | null>;
   storyScenes: RefObject<HTMLDivElement | null>;
   storyFill: RefObject<HTMLSpanElement | null>;
   storyVisualFill: RefObject<HTMLDivElement | null>;
@@ -43,7 +44,6 @@ export function useHomeScroll(refs: HomeScrollRefs) {
   useEffect(() => {
     const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)");
     let rafPending = false;
-    let desktop = false;
 
     const headerOffset = () => {
       const raw = getComputedStyle(document.documentElement)
@@ -69,19 +69,19 @@ export function useHomeScroll(refs: HomeScrollRefs) {
           document.documentElement.scrollHeight - innerHeight,
         );
         const width = window.innerWidth;
+        const scrubEnabled = !prefersReduced.matches;
+        const narrow = width <= 870;
 
         if (refs.scrollbar.current) {
           refs.scrollbar.current.style.transform = `scaleX(${clamp(y / max)})`;
         }
         refs.backTop.current?.classList.toggle("show", y > 700);
 
-        desktop = width > 870 && !prefersReduced.matches;
-
         const steps = refs.stepsWrap.current
           ? Array.from(refs.stepsWrap.current.querySelectorAll<HTMLElement>(".imm-step"))
           : [];
 
-        if (desktop) {
+        if (scrubEnabled) {
           const hero = refs.hero.current;
           const stage = refs.heroStage.current;
           const photo = refs.heroFrame.current;
@@ -94,16 +94,18 @@ export function useHomeScroll(refs: HomeScrollRefs) {
             const sw = stage.clientWidth;
             const sh = stage.clientHeight;
             const grow = easeSmooth(clamp((hp - 0.02) / 0.9));
-            const startLeft = sw * 0.53;
-            const startTop = sh * 0.08;
-            const startW = sw * 0.44;
-            const startH = sh * 0.84;
+
+            const startLeft = narrow ? sw * 0.06 : sw * 0.53;
+            const startTop = narrow ? sh * 0.1 : sh * 0.08;
+            const startW = narrow ? sw * 0.88 : sw * 0.44;
+            const startH = narrow ? sh * 0.72 : sh * 0.84;
+            const radiusMax = narrow ? 92 : 140;
 
             photo.style.left = `${startLeft * (1 - grow)}px`;
             photo.style.top = `${startTop * (1 - grow)}px`;
             photo.style.width = `${startW + (sw - startW) * grow}px`;
             photo.style.height = `${startH + (sh - startH) * grow}px`;
-            const radius = 140 * (1 - grow);
+            const radius = radiusMax * (1 - grow);
             const radiusSm = 10 * (1 - grow);
             photo.style.borderRadius = `${radius}px ${radiusSm}px ${radiusSm}px ${radiusSm}px`;
             photo.style.setProperty(
@@ -111,13 +113,23 @@ export function useHomeScroll(refs: HomeScrollRefs) {
               String(clamp((hp - 0.38) * 2.2) * 0.95),
             );
 
+            // Mobile: hide frame at rest; fade in as scrub reveals the second beat.
+            const frameReveal = narrow ? clamp((hp - 0.12) / 0.33) : 1;
+            photo.style.opacity = String(frameReveal);
+
             copy.style.opacity = String(1 - clamp((hp - 0.12) / 0.36));
-            copy.style.transform = `translateY(calc(-49% - ${hp * 80}px))`;
+            copy.style.transform = narrow
+              ? `translateY(${hp * -36}px)`
+              : `translateY(calc(-49% - ${hp * 80}px))`;
             copy.style.pointerEvents = hp > 0.55 ? "none" : "auto";
 
             if (sticker) {
-              sticker.style.opacity = String(1 - clamp((hp - 0.12) / 0.32));
-              sticker.style.pointerEvents = hp > 0.46 ? "none" : "auto";
+              const stickerFade = narrow
+                ? frameReveal * (1 - clamp((hp - 0.28) / 0.28))
+                : 1 - clamp((hp - 0.12) / 0.32);
+              sticker.style.opacity = String(stickerFade);
+              sticker.style.pointerEvents =
+                !narrow && hp <= 0.46 ? "auto" : "none";
             }
 
             if (expanded) {
@@ -139,39 +151,100 @@ export function useHomeScroll(refs: HomeScrollRefs) {
                   )
                 : [];
               const sp = usableProgress(story);
-              const x = sp * 2;
-              scenes.forEach((scene, i) => {
-                const distance = i - x;
-                const yy =
-                  distance > 0
-                    ? Math.min(100, distance * 100)
-                    : Math.max(-100, distance * 100);
-                scene.style.transform = `translate3d(0,${yy}%,0)`;
-                scene.style.zIndex = String(10 + i);
-                const content = scene.querySelector<HTMLElement>(".imm-scene-inner");
-                if (content) {
-                  content.style.opacity = String(
-                    clamp((1 - Math.abs(distance) * 0.8) * 1.3),
-                  );
+
+              if (narrow) {
+                // Stacked snap panels: no scene scrub / intro fade.
+                scenes.forEach((scene, i) => {
+                  scene.style.transform = "translate3d(0,0,0)";
+                  scene.style.zIndex = String(10 + i);
+                  const content =
+                    scene.querySelector<HTMLElement>(".imm-scene-inner");
+                  if (content) content.style.opacity = "1";
+                });
+                if (refs.storyCopy.current) {
+                  refs.storyCopy.current
+                    .querySelectorAll<HTMLElement>(
+                      ".imm-story-intro, .imm-story-progress",
+                    )
+                    .forEach((el) => {
+                      el.style.opacity = "1";
+                      el.style.pointerEvents = "auto";
+                    });
+                  refs.storyCopy.current.style.pointerEvents = "auto";
                 }
-              });
-              const idx = Math.min(2, Math.floor(sp * 3));
-              if (refs.storyFill.current) {
-                refs.storyFill.current.style.width = `${sp * 100}%`;
-              }
-              if (refs.storyVisualFill.current) {
-                refs.storyVisualFill.current.style.width = `${sp * 100}%`;
-              }
-              if (refs.storyIndex.current) {
-                refs.storyIndex.current
-                  .querySelectorAll<HTMLElement>("[data-story-mark]")
-                  .forEach((mark, i) => {
-                    mark.classList.toggle("is-active", i === idx);
-                  });
-              }
-              if (refs.storyLabel.current) {
-                refs.storyLabel.current.textContent =
-                  refs.storyLabels[idx] ?? refs.storyLabels[0];
+                // 4 panels: 0=intro, 1–3=scenes → marks only for scenes.
+                const panel = Math.min(3, Math.floor(sp * 4));
+                const idx = Math.min(2, Math.max(0, panel - 1));
+                const sceneProgress = clamp((sp - 0.25) / 0.75);
+                if (refs.storyFill.current) {
+                  refs.storyFill.current.style.width = `${sceneProgress * 100}%`;
+                }
+                if (refs.storyVisualFill.current) {
+                  refs.storyVisualFill.current.style.width = `${sceneProgress * 100}%`;
+                }
+                if (refs.storyIndex.current) {
+                  refs.storyIndex.current
+                    .querySelectorAll<HTMLElement>("[data-story-mark]")
+                    .forEach((mark, i) => {
+                      mark.classList.toggle(
+                        "is-active",
+                        panel > 0 && i === idx,
+                      );
+                    });
+                }
+                if (refs.storyLabel.current) {
+                  refs.storyLabel.current.textContent =
+                    panel > 0
+                      ? (refs.storyLabels[idx] ?? refs.storyLabels[0])
+                      : (refs.storyLabels[0] ?? "");
+                }
+              } else {
+                const x = sp * 2;
+                scenes.forEach((scene, i) => {
+                  const distance = i - x;
+                  const yy =
+                    distance > 0
+                      ? Math.min(100, distance * 100)
+                      : Math.max(-100, distance * 100);
+                  scene.style.transform = `translate3d(0,${yy}%,0)`;
+                  scene.style.zIndex = String(10 + i);
+                  const content =
+                    scene.querySelector<HTMLElement>(".imm-scene-inner");
+                  if (content) {
+                    content.style.opacity = String(
+                      clamp((1 - Math.abs(distance) * 0.8) * 1.3),
+                    );
+                  }
+                });
+                const idx = Math.min(2, Math.floor(sp * 3));
+                if (refs.storyFill.current) {
+                  refs.storyFill.current.style.width = `${sp * 100}%`;
+                }
+                if (refs.storyVisualFill.current) {
+                  refs.storyVisualFill.current.style.width = `${sp * 100}%`;
+                }
+                if (refs.storyIndex.current) {
+                  refs.storyIndex.current
+                    .querySelectorAll<HTMLElement>("[data-story-mark]")
+                    .forEach((mark, i) => {
+                      mark.classList.toggle("is-active", i === idx);
+                    });
+                }
+                if (refs.storyLabel.current) {
+                  refs.storyLabel.current.textContent =
+                    refs.storyLabels[idx] ?? refs.storyLabels[0];
+                }
+                if (refs.storyCopy.current) {
+                  refs.storyCopy.current
+                    .querySelectorAll<HTMLElement>(
+                      ".imm-story-intro, .imm-story-progress",
+                    )
+                    .forEach((el) => {
+                      el.style.opacity = "1";
+                      el.style.pointerEvents = "auto";
+                    });
+                  refs.storyCopy.current.style.pointerEvents = "auto";
+                }
               }
             }
           }
@@ -221,8 +294,8 @@ export function useHomeScroll(refs: HomeScrollRefs) {
         if (refs.stepsWrap.current && refs.stepFill.current) {
           const wrapEl = refs.stepsWrap.current;
           const wrap = wrapEl.getBoundingClientRect();
-          const trackTop = 32; // top-8
-          const trackBottomPad = 32; // bottom-8
+          const trackTop = 32;
+          const trackBottomPad = 32;
           const trackMax = Math.max(0, wrap.height - trackTop - trackBottomPad);
 
           let active = 0;
@@ -231,17 +304,18 @@ export function useHomeScroll(refs: HomeScrollRefs) {
             if (r.top < innerHeight * 0.58) active = i;
           });
           steps.forEach((s, i) => {
-            s.classList.toggle("active", !desktop || i === active);
+            s.classList.toggle("active", !scrubEnabled || i === active);
             if (prefersReduced.matches) s.classList.add("active");
           });
 
           const activeStep = steps[active];
           if (activeStep) {
-            const activeRect = activeStep.getBoundingClientRect();
             const indexEl = activeStep.querySelector<HTMLElement>(
               ".imm-step-index",
             );
-            const indexRect = indexEl?.getBoundingClientRect() ?? activeRect;
+            const indexRect =
+              indexEl?.getBoundingClientRect() ??
+              activeStep.getBoundingClientRect();
             const activeCenter =
               indexRect.top + indexRect.height / 2 - wrap.top;
             const fillHeight = Math.max(
