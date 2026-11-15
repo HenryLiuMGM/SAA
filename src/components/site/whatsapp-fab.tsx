@@ -21,7 +21,7 @@ export function WhatsAppFab({ className, programme }: WhatsAppFabProps) {
       return buildWhatsAppUrl({ programme: programme ?? fromQuery });
     } catch (error) {
       logError("WhatsAppFab.buildUrl", error);
-      return "/contact-us";
+      return "/#contact";
     }
   }, [programme, searchParams]);
 

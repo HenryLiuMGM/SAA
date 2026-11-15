@@ -11,11 +11,7 @@ export const metadata = {
 
 export default function WelcomePage() {
   return (
-    <section className="relative overflow-hidden">
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,_rgba(181,18,50,0.08)_0%,_transparent_55%),linear-gradient(180deg,#FFF5F6_0%,#FFFFFF_48%,#FFFFFF_100%)]"
-      />
+    <section className="home-surface-warm relative overflow-hidden">
       <div className="relative mx-auto flex w-full max-w-3xl flex-col items-center px-0 py-20 text-center sm:py-24">
         <p className="animate-welcome-fade-in mb-6 font-heading text-[40px] font-semibold leading-[1.06] tracking-[-0.04em] text-foreground max-sm:text-[32px]">
           Speech Academy Asia
@@ -39,7 +35,7 @@ export default function WelcomePage() {
         <div className="animate-welcome-fade-up flex flex-wrap items-center justify-center gap-3 [animation-delay:360ms]">
           <EnquireCta label="Speak With Our Team" size="lg" />
           <Button
-            render={<Link href="/our-programmes" />}
+            render={<Link href="/#programmes" />}
             nativeButton={false}
             variant="outline"
             size="lg"

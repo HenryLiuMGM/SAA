@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { DualLogo } from "@/components/site/dual-logo";
-import { EnquireCta } from "@/components/site/enquire-cta";
 import { buildWhatsAppUrl } from "@/lib/enquiry";
 import { footerLinkGroups, siteConfig } from "@/lib/site";
 
@@ -8,116 +7,134 @@ export function SiteFooter() {
   const whatsappHref = buildWhatsAppUrl();
   // Static year avoids prerender Date access under cacheComponents.
   const year = 2026;
-  const navGroups = footerLinkGroups.filter((group) => group.title !== "Legal");
-  const legalGroup = footerLinkGroups.find((group) => group.title === "Legal");
+  const exploreGroup = footerLinkGroups.find((g) => g.title === "Explore");
+  const worldGroup = footerLinkGroups.find((g) => g.title === "Inside Our World");
+  const legalGroup = footerLinkGroups.find((g) => g.title === "Legal");
 
   return (
-    <footer className="mt-auto border-t border-border bg-blush">
-      <div className="mx-auto grid w-full max-w-7xl gap-10 px-0 py-12 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
-        <div className="space-y-4">
+    <footer className="mt-auto bg-foreground text-white">
+      <div className="mx-auto grid w-full max-w-[1200px] gap-8 px-5 py-[54px] sm:grid-cols-2 sm:gap-[35px] sm:px-7 sm:py-[72px] lg:grid-cols-[1.6fr_1fr_1fr_1.2fr] lg:gap-[55px]">
+        <div className="space-y-5 sm:col-span-2 lg:col-span-1">
           <DualLogo size="footer" />
-          <p className="max-w-md text-sm leading-relaxed text-muted-foreground">
-            {siteConfig.collaboration}
+          <p className="max-w-[290px] text-[12px] leading-relaxed text-white/65">
+            {siteConfig.collaboration} Helping learners explore possibilities
+            through meaningful practice and guidance.
           </p>
-          <div className="space-y-1 text-sm text-foreground">
-            <p className="font-semibold">{siteConfig.brands.primary.name}</p>
-            <p className="font-semibold">{siteConfig.brands.partner.name}</p>
-            <p className="text-muted-foreground">{siteConfig.contact.address}</p>
-            <p>
-              <a
-                href={siteConfig.contact.phoneHref}
-                className="font-medium text-primary hover:underline"
-              >
-                {siteConfig.contact.phoneDisplay}
-              </a>
-            </p>
-            <p>
-              <a
-                href={siteConfig.contact.emailHref}
-                className="font-medium text-primary hover:underline"
-              >
-                {siteConfig.contact.email}
-              </a>
-            </p>
-          </div>
-          <div className="flex flex-wrap gap-3 pt-2">
-            <EnquireCta label="Enquire" size="sm" />
-            <a
-              href={whatsappHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex h-9 min-h-9 items-center rounded-pill border border-border bg-background px-4 text-sm font-semibold text-primary transition hover:bg-muted"
-            >
-              WhatsApp Us
-            </a>
-          </div>
         </div>
 
-        {navGroups.map((group) => (
-          <div key={group.title}>
-            <p className="mb-3 text-sm font-semibold text-foreground">
-              {group.title}
-            </p>
-            <ul className="space-y-2">
-              {group.links.map((link) => (
-                <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    className="text-sm text-muted-foreground transition hover:text-primary"
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))}
+        <div>
+          <h4 className="mb-[18px] text-[12px] font-semibold tracking-[0.12em] text-white uppercase">
+            Explore
+          </h4>
+          <ul>
+            {(exploreGroup?.links ?? []).map((link) => (
+              <li key={link.label}>
+                <Link
+                  href={link.href}
+                  className="block text-[12px] leading-[2.4] text-white/70 transition hover:text-white"
+                >
+                  {link.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
 
-        <div className="space-y-6">
-          <div>
-            <p className="mb-3 text-sm font-semibold text-foreground">Socials</p>
-            <ul className="space-y-2">
-              {siteConfig.social.map((channel) => (
-                <li key={channel.label}>
-                  <a
-                    href={channel.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-sm text-muted-foreground transition hover:text-primary"
-                  >
-                    {channel.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
+        <div>
+          <h4 className="mb-[18px] text-[12px] font-semibold tracking-[0.12em] text-white uppercase">
+            Inside Our World
+          </h4>
+          <ul>
+            {(worldGroup?.links ?? []).map((link) => (
+              <li key={link.label}>
+                <Link
+                  href={link.href}
+                  className="block text-[12px] leading-[2.4] text-white/70 transition hover:text-white"
+                >
+                  {link.label}
+                </Link>
+              </li>
+            ))}
+            <li>
+              <Link
+                href="/#programmes"
+                className="block text-[12px] leading-[2.4] text-white/70 transition hover:text-white"
+              >
+                2027 Programmes
+              </Link>
+            </li>
+          </ul>
+        </div>
 
-          {legalGroup ? (
-            <div>
-              <p className="mb-3 text-sm font-semibold text-foreground">
-                {legalGroup.title}
-              </p>
-              <ul className="space-y-2">
-                {legalGroup.links.map((link) => (
-                  <li key={link.href}>
-                    <Link
-                      href={link.href}
-                      className="text-sm text-muted-foreground transition hover:text-primary"
-                    >
-                      {link.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ) : null}
+        <div>
+          <h4 className="mb-[18px] text-[12px] font-semibold tracking-[0.12em] text-white uppercase">
+            Get In Touch
+          </h4>
+          <ul>
+            <li>
+              <a
+                href={siteConfig.contact.mapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="block text-[12px] leading-[2.4] text-white/70 transition hover:text-white"
+              >
+                {siteConfig.contact.address}
+              </a>
+            </li>
+            <li>
+              <a
+                href={whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="block text-[12px] leading-[2.4] text-white/70 transition hover:text-white"
+              >
+                WhatsApp: {siteConfig.contact.phoneDisplay}
+              </a>
+            </li>
+            <li>
+              <a
+                href={siteConfig.contact.emailHref}
+                className="block text-[12px] leading-[2.4] text-white/70 transition hover:text-white"
+              >
+                Email our team
+              </a>
+            </li>
+            {siteConfig.social.map((channel) => (
+              <li key={channel.label}>
+                <a
+                  href={channel.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="block text-[12px] leading-[2.4] text-white/70 transition hover:text-white"
+                >
+                  {channel.label}
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
 
-      <div className="border-t border-border">
-        <p className="mx-auto max-w-7xl px-0 py-4 text-xs text-muted-foreground">
-          © {year} {siteConfig.brands.primary.name}. All rights reserved.
-        </p>
+      <div className="border-t border-white/15">
+        <div className="mx-auto flex w-full max-w-[1200px] flex-col justify-between gap-3 px-5 py-[21px] text-[11px] text-white/55 sm:flex-row sm:gap-[25px] sm:px-7">
+          <span>
+            © {year} {siteConfig.brands.primary.name} ×{" "}
+            {siteConfig.brands.partner.name}.
+          </span>
+          {legalGroup ? (
+            <span className="flex flex-wrap gap-4">
+              {legalGroup.links.map((link) => (
+                <Link
+                  key={link.label}
+                  href={link.href}
+                  className="transition hover:text-white"
+                >
+                  {link.label}
+                </Link>
+              ))}
+            </span>
+          ) : null}
+        </div>
       </div>
     </footer>
   );

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { PagePlaceholder } from "@/components/site/page-placeholder";
+import { redirect } from "next/navigation";
+import { logInfo } from "@/lib/logger";
 
 export const metadata: Metadata = {
   title: "About Us",
@@ -7,12 +8,8 @@ export const metadata: Metadata = {
     "Learn about Speech Academy Asia Upper Thomson and our collaboration with M & A Education.",
 };
 
+/** Temporarily paused — redirect home until the page ships again. */
 export default function AboutUsPage() {
-  return (
-    <PagePlaceholder
-      title="About Us"
-      description="Meet the people and purpose behind our Upper Thomson learning community."
-      phaseNote="About Us layout can proceed with labelled placeholders until final founder and team materials arrive from the client."
-    />
-  );
+  logInfo("about-us.redirect", { to: "/" });
+  redirect("/");
 }

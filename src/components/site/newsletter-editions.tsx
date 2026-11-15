@@ -115,7 +115,7 @@ function EditionCard({
         className={cn(
           "flex flex-col justify-center",
           featured
-            ? "bg-[linear-gradient(160deg,#fff5f6_0%,#ffffff_72%)] px-6 py-8 sm:px-10 sm:py-10"
+            ? "bg-[linear-gradient(160deg,color-mix(in_srgb,var(--brand)_5%,#ffffff)_0%,#ffffff_72%)] px-6 py-8 sm:px-10 sm:py-10"
             : "px-5 py-6 sm:px-6",
         )}
       >

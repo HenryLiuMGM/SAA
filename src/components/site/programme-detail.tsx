@@ -50,7 +50,7 @@ export function ProgrammeDetail({ programme }: ProgrammeDetailProps) {
         <div className="relative mx-auto grid w-full max-w-7xl gap-12 px-0 py-16 sm:py-20 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-16">
           <div>
             <Reveal>
-              <p className="mb-4 text-[13px] font-semibold uppercase tracking-[0.14em] text-primary">
+              <p className="home-eyebrow mb-4">
                 {category?.title ?? "Our Programmes"}
               </p>
             </Reveal>
@@ -82,7 +82,7 @@ export function ProgrammeDetail({ programme }: ProgrammeDetailProps) {
                   size="lg"
                 />
                 <Button
-                  render={<Link href="/our-programmes" />}
+                  render={<Link href="/#programmes" />}
                   nativeButton={false}
                   variant="outline"
                   size="lg"
@@ -192,7 +192,7 @@ export function ProgrammeDetail({ programme }: ProgrammeDetailProps) {
         </div>
       </section>
 
-      <section className="home-surface-blush border-b border-border">
+      <section className="border-b border-border bg-[color-mix(in_srgb,var(--brand)_3%,#ffffff)]">
         <div className="mx-auto w-full max-w-7xl px-0 py-14 sm:py-16">
           <Reveal>
             <h2 className="mb-3 font-heading text-[25px] font-semibold leading-[1.22] tracking-[-0.04em] text-foreground">
@@ -238,10 +238,14 @@ export function ProgrammeDetail({ programme }: ProgrammeDetailProps) {
         </div>
       </section>
 
-      <section className="bg-background">
+      <section className="home-surface-blush">
         <div className="mx-auto w-full max-w-7xl px-0 py-14 sm:py-16">
           <Reveal>
-            <div className="relative overflow-hidden rounded-[28px] border border-border bg-blush/50 px-6 py-10 sm:px-10 lg:flex lg:items-center lg:justify-between lg:gap-10 lg:px-14">
+            <div className="relative overflow-hidden border border-border bg-background px-6 py-10 shadow-[0_16px_42px_rgba(40,22,26,0.08)] sm:px-10 lg:flex lg:items-center lg:justify-between lg:gap-10 lg:px-14">
+              <div
+                aria-hidden
+                className="pointer-events-none absolute inset-y-0 left-0 w-1.5 bg-primary"
+              />
               <div className="max-w-2xl">
                 <h2 className="mb-3 font-heading text-[25px] font-semibold leading-[1.22] tracking-[-0.04em] text-foreground">
                   Practical information

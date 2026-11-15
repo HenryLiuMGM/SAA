@@ -76,7 +76,7 @@ export default function PrivacyPage() {
               {siteConfig.contact.email}
             </a>{" "}
             or visit our{" "}
-            <Link href="/contact-us" className="font-medium text-primary hover:underline">
+            <Link href="/#contact" className="font-medium text-primary hover:underline">
               Contact Us
             </Link>{" "}
             page.

@@ -193,7 +193,7 @@ export function MediaLightbox({ item, onClose }: MediaLightboxProps) {
 
         <p
           id={captionId}
-          className="border-t border-border bg-[linear-gradient(180deg,#fff5f6_0%,#ffffff_100%)] px-5 py-4 text-sm leading-relaxed text-muted-foreground sm:px-6"
+          className="border-t border-border bg-[linear-gradient(180deg,color-mix(in_srgb,var(--brand)_4%,#ffffff)_0%,#ffffff_100%)] px-5 py-4 text-sm leading-relaxed text-muted-foreground sm:px-6"
         >
           {item.caption}
         </p>

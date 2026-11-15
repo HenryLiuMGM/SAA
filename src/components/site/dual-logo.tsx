@@ -19,17 +19,22 @@ export function DualLogo({
   const saaHeight = isHeader ? 48 : 56;
   const maaHeight = isHeader ? 44 : 52;
 
+  const saaSrc = isHeader
+    ? siteConfig.brands.primary.logoSrc
+    : siteConfig.brands.primary.logoFooterSrc;
+
   return (
     <Link
       href="/"
       className={cn(
-        "inline-flex items-center gap-4 sm:gap-5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 rounded-md",
+        "inline-flex items-center gap-4 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 sm:gap-5",
+        !isHeader && "focus-visible:ring-offset-foreground",
         className,
       )}
       aria-label={`${siteConfig.brands.primary.name} and ${siteConfig.brands.partner.name} — Home`}
     >
       <Image
-        src={siteConfig.brands.primary.logoSrc}
+        src={saaSrc}
         alt={siteConfig.brands.primary.logoAlt}
         width={isHeader ? 160 : 180}
         height={saaHeight}
@@ -41,7 +46,10 @@ export function DualLogo({
       />
       <span
         aria-hidden
-        className="hidden h-8 w-px bg-border sm:block"
+        className={cn(
+          "hidden h-8 w-px sm:block",
+          isHeader ? "bg-border" : "bg-white/25",
+        )}
       />
       <Image
         src={siteConfig.brands.partner.logoSrc}

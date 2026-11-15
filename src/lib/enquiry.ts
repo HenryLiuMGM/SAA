@@ -23,18 +23,14 @@ function sanitizeProgramme(programme?: string | null): string | undefined {
 }
 
 /**
- * Build /contact-us href with optional programme query for form prefills.
+ * Contact CTA target — homepage contact section while /contact-us is paused.
  */
-export function buildContactHref(context: EnquiryContext = {}): string {
+export function buildContactHref(_context: EnquiryContext = {}): string {
   try {
-    const programme = sanitizeProgramme(context.programme);
-    if (!programme) return "/contact-us";
-
-    const params = new URLSearchParams({ programme });
-    return `/contact-us?${params.toString()}`;
+    return "/#contact";
   } catch (error) {
-    logError("enquiry.buildContactHref", error, { context });
-    return "/contact-us";
+    logError("enquiry.buildContactHref", error, { context: _context });
+    return "/#contact";
   }
 }
 

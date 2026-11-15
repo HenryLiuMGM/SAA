@@ -114,7 +114,7 @@ function NavGroup({
             const active = isActivePath(pathname, child.href);
             return (
               <Link
-                key={child.href}
+                key={child.label}
                 href={child.href}
                 role="menuitem"
                 className={cn(

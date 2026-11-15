@@ -10,6 +10,8 @@ export const siteConfig = {
       name: "Speech Academy Asia Upper Thomson",
       shortName: "SAA-UT",
       logoSrc: "/SAALogoTransparent.png",
+      /** White mark on transparent plate for dark footer */
+      logoFooterSrc: "/SAALogoFooter.png",
       logoAlt: "Speech Academy Asia Upper Thomson",
     },
     partner: {
@@ -80,17 +82,18 @@ export type NavItem = {
 export function getPrimaryNav(): NavItem[] {
   const items: NavItem[] = [
     { label: "Home", href: "/" },
-    { label: "Our Programmes", href: "/our-programmes" },
+    /** Placeholder `#` while standalone pages are paused — avoids section jumps. */
+    { label: "Our Programmes", href: "#" },
     {
       label: "Inside Our World",
       children: [
-        { label: "About Us", href: "/about-us" },
-        { label: "The Inside Story", href: "/the-inside-story" },
-        { label: "Through Our Lens", href: "/through-our-lens" },
+        { label: "About Us", href: "#" },
+        { label: "The Inside Story", href: "#" },
+        { label: "Through Our Lens", href: "#" },
       ],
     },
-    { label: "Getting Started", href: "/getting-started" },
-    { label: "Contact Us", href: "/contact-us" },
+    { label: "Getting Started", href: "#" },
+    { label: "Contact Us", href: "#" },
   ];
 
   if (siteConfig.holidayProgrammesEnabled) {
@@ -107,17 +110,17 @@ export const footerLinkGroups = [
   {
     title: "Explore",
     links: [
-      { label: "Our Programmes", href: "/our-programmes" },
-      { label: "Getting Started", href: "/getting-started" },
-      { label: "Contact Us", href: "/contact-us" },
+      { label: "Our Programmes", href: "#" },
+      { label: "Getting Started", href: "#" },
+      { label: "Contact Us", href: "#" },
     ],
   },
   {
     title: "Inside Our World",
     links: [
-      { label: "About Us", href: "/about-us" },
-      { label: "The Inside Story", href: "/the-inside-story" },
-      { label: "Through Our Lens", href: "/through-our-lens" },
+      { label: "About Us", href: "#" },
+      { label: "The Inside Story", href: "#" },
+      { label: "Through Our Lens", href: "#" },
     ],
   },
   {

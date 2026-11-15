@@ -29,6 +29,8 @@ type EnquiryFormProps = {
   className?: string;
   title?: string;
   description?: string;
+  /** Brand-red panel: white copy, light fields, onBrand buttons */
+  tone?: "default" | "brand";
 };
 
 export function EnquiryForm({
@@ -37,7 +39,9 @@ export function EnquiryForm({
   className,
   title = "Send an enquiry",
   description = "Share a little about the learner and how we can reach you. A child’s full name is not required for an initial enquiry.",
+  tone = "default",
 }: EnquiryFormProps) {
+  const isBrand = tone === "brand";
   const [state, formAction, pending] = useActionState(
     submitEnquiry,
     enquiryInitialState,
@@ -62,24 +66,42 @@ export function EnquiryForm({
       });
     } catch (error) {
       logError("EnquiryForm.buildWhatsAppUrl", error, { programme });
-      return "/contact-us";
+      return "https://wa.me/6580167159";
     }
   }, [programme, state.programme, state.status]);
+
+  const fieldClass = isBrand
+    ? "border-white/25 bg-white text-foreground placeholder:text-muted-foreground"
+    : undefined;
+  const labelClass = isBrand ? "text-white" : undefined;
+  const helperClass = isBrand ? "text-white/70" : "text-muted-foreground";
+  const headingClass = isBrand ? "text-white" : "text-foreground";
+  const linkClass = isBrand
+    ? "font-medium text-white underline-offset-4 hover:underline"
+    : "font-medium text-primary hover:underline";
 
   if (state.status === "success") {
     return (
       <div
         className={cn(
-          "rounded-xl border border-border bg-background p-6 sm:p-8",
+          "rounded-xl border p-6 sm:p-8",
+          isBrand
+            ? "border-white/20 bg-brand"
+            : "border-border bg-background",
           className,
         )}
         role="status"
         aria-live="polite"
       >
-        <h2 className="mb-3 font-heading text-[25px] font-semibold leading-[1.22] tracking-[-0.04em] text-foreground">
+        <h2
+          className={cn(
+            "mb-3 font-heading text-[25px] font-semibold leading-[1.22] tracking-[-0.04em]",
+            headingClass,
+          )}
+        >
           Enquiry received
         </h2>
-        <p className="mb-6 text-sm leading-relaxed text-muted-foreground">
+        <p className={cn("mb-6 text-sm leading-relaxed", helperClass)}>
           {state.message}
         </p>
         <div className="flex flex-wrap gap-3">
@@ -98,13 +120,24 @@ export function EnquiryForm({
               />
             }
             nativeButton={false}
+            variant={isBrand ? "onBrand" : "default"}
           >
             Continue on WhatsApp
           </Button>
           <Button
-            render={<Link href="/our-programmes" />}
+            render={
+              <Link
+                href="/#programmes"
+                onClick={() => {
+                  logInfo("EnquiryForm.successProgrammes.click", {
+                    source,
+                    href: "/#programmes",
+                  });
+                }}
+              />
+            }
             nativeButton={false}
-            variant="outline"
+            variant={isBrand ? "onBrandOutline" : "outline"}
           >
             Explore Our Programmes
           </Button>
@@ -122,14 +155,22 @@ export function EnquiryForm({
   return (
     <div
       className={cn(
-        "rounded-xl border border-border bg-background p-6 sm:p-8",
+        "rounded-xl border p-6 sm:p-8",
+        isBrand
+          ? "border-white/20 bg-brand"
+          : "border-border bg-background",
         className,
       )}
     >
-      <h2 className="mb-2 font-heading text-[25px] font-semibold leading-[1.22] tracking-[-0.04em] text-foreground">
+      <h2
+        className={cn(
+          "mb-2 font-heading text-[25px] font-semibold leading-[1.22] tracking-[-0.04em]",
+          headingClass,
+        )}
+      >
         {title}
       </h2>
-      <p className="mb-6 text-sm leading-relaxed text-muted-foreground">
+      <p className={cn("mb-6 text-sm leading-relaxed", helperClass)}>
         {description}
       </p>
 
@@ -159,13 +200,16 @@ export function EnquiryForm({
         </div>
 
         <div className="space-y-2">
-          <Label htmlFor={`enquirerName-${source}`}>Your name</Label>
+          <Label htmlFor={`enquirerName-${source}`} className={labelClass}>
+            Your name
+          </Label>
           <Input
             id={`enquirerName-${source}`}
             name="enquirerName"
             autoComplete="name"
             required
             maxLength={80}
+            className={fieldClass}
             aria-invalid={Boolean(state.fieldErrors?.enquirerName)}
             aria-describedby={
               state.fieldErrors?.enquirerName
@@ -176,7 +220,10 @@ export function EnquiryForm({
           {state.fieldErrors?.enquirerName ? (
             <p
               id={`enquirerName-error-${source}`}
-              className="text-xs text-destructive"
+              className={cn(
+                "text-xs",
+                isBrand ? "text-white" : "text-destructive",
+              )}
             >
               {state.fieldErrors.enquirerName}
             </p>
@@ -185,12 +232,15 @@ export function EnquiryForm({
 
         <div className="grid gap-4 sm:grid-cols-2">
           <div className="space-y-2">
-            <Label htmlFor={`contactMethod-${source}`}>Contact method</Label>
+            <Label htmlFor={`contactMethod-${source}`} className={labelClass}>
+              Contact method
+            </Label>
             <Select
               id={`contactMethod-${source}`}
               name="contactMethod"
               required
               defaultValue="WhatsApp"
+              className={fieldClass}
               aria-invalid={Boolean(state.fieldErrors?.contactMethod)}
             >
               {contactMethodOptions.map((option) => (
@@ -200,20 +250,28 @@ export function EnquiryForm({
               ))}
             </Select>
             {state.fieldErrors?.contactMethod ? (
-              <p className="text-xs text-destructive">
+              <p
+                className={cn(
+                  "text-xs",
+                  isBrand ? "text-white" : "text-destructive",
+                )}
+              >
                 {state.fieldErrors.contactMethod}
               </p>
             ) : null}
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor={`contactDetails-${source}`}>Contact details</Label>
+            <Label htmlFor={`contactDetails-${source}`} className={labelClass}>
+              Contact details
+            </Label>
             <Input
               id={`contactDetails-${source}`}
               name="contactDetails"
               required
               maxLength={120}
               placeholder="Number or email"
+              className={fieldClass}
               aria-invalid={Boolean(state.fieldErrors?.contactDetails)}
               aria-describedby={
                 state.fieldErrors?.contactDetails
@@ -224,7 +282,10 @@ export function EnquiryForm({
             {state.fieldErrors?.contactDetails ? (
               <p
                 id={`contactDetails-error-${source}`}
-                className="text-xs text-destructive"
+                className={cn(
+                  "text-xs",
+                  isBrand ? "text-white" : "text-destructive",
+                )}
               >
                 {state.fieldErrors.contactDetails}
               </p>
@@ -233,7 +294,7 @@ export function EnquiryForm({
         </div>
 
         <div className="space-y-2">
-          <Label htmlFor={`learnerStage-${source}`}>
+          <Label htmlFor={`learnerStage-${source}`} className={labelClass}>
             Learner age or stage
           </Label>
           <Select
@@ -241,6 +302,7 @@ export function EnquiryForm({
             name="learnerStage"
             required
             defaultValue=""
+            className={fieldClass}
             aria-invalid={Boolean(state.fieldErrors?.learnerStage)}
           >
             <option value="" disabled>
@@ -253,19 +315,27 @@ export function EnquiryForm({
             ))}
           </Select>
           {state.fieldErrors?.learnerStage ? (
-            <p className="text-xs text-destructive">
+            <p
+              className={cn(
+                "text-xs",
+                isBrand ? "text-white" : "text-destructive",
+              )}
+            >
               {state.fieldErrors.learnerStage}
             </p>
           ) : null}
         </div>
 
         <div className="space-y-2">
-          <Label htmlFor={`programme-${source}`}>Programme of interest</Label>
+          <Label htmlFor={`programme-${source}`} className={labelClass}>
+            Programme of interest
+          </Label>
           <Select
             id={`programme-${source}`}
             name="programme"
             required
             defaultValue={defaultProgramme}
+            className={fieldClass}
             aria-invalid={Boolean(state.fieldErrors?.programme)}
           >
             {programmeChoices.map((option) => (
@@ -275,45 +345,72 @@ export function EnquiryForm({
             ))}
           </Select>
           {state.fieldErrors?.programme ? (
-            <p className="text-xs text-destructive">
+            <p
+              className={cn(
+                "text-xs",
+                isBrand ? "text-white" : "text-destructive",
+              )}
+            >
               {state.fieldErrors.programme}
             </p>
           ) : null}
         </div>
 
         <div className="space-y-2">
-          <Label htmlFor={`message-${source}`}>
-            Message <span className="font-normal text-muted-foreground">(optional)</span>
+          <Label htmlFor={`message-${source}`} className={labelClass}>
+            Message{" "}
+            <span className={cn("font-normal", helperClass)}>(optional)</span>
           </Label>
           <Textarea
             id={`message-${source}`}
             name="message"
             maxLength={1000}
             placeholder="Tell us about goals, timetable preferences or questions."
+            className={fieldClass}
             aria-invalid={Boolean(state.fieldErrors?.message)}
           />
           {state.fieldErrors?.message ? (
-            <p className="text-xs text-destructive">{state.fieldErrors.message}</p>
+            <p
+              className={cn(
+                "text-xs",
+                isBrand ? "text-white" : "text-destructive",
+              )}
+            >
+              {state.fieldErrors.message}
+            </p>
           ) : null}
         </div>
 
-        <p className="text-xs leading-relaxed text-muted-foreground">
+        <p className={cn("text-xs leading-relaxed", helperClass)}>
           By sending this enquiry, you agree we may use these details to respond
           about programmes at Speech Academy Asia Upper Thomson. Read our{" "}
-          <Link href="/privacy" className="font-medium text-primary hover:underline">
+          <Link href="/privacy" className={linkClass}>
             Privacy Notice
           </Link>
           . Marketing updates are optional and kept separate from this enquiry.
         </p>
 
         {state.status === "error" && state.message ? (
-          <p className="rounded-lg border border-destructive/30 bg-destructive/5 px-3 py-2 text-sm text-destructive" role="alert">
+          <p
+            className={cn(
+              "rounded-lg border px-3 py-2 text-sm",
+              isBrand
+                ? "border-white/40 bg-white/10 text-white"
+                : "border-destructive/30 bg-destructive/5 text-destructive",
+            )}
+            role="alert"
+          >
             {state.message}
           </p>
         ) : null}
 
         <div className="flex flex-wrap items-center gap-3 pt-2">
-          <Button type="submit" disabled={pending} size="lg">
+          <Button
+            type="submit"
+            disabled={pending}
+            size="lg"
+            variant={isBrand ? "onBrand" : "default"}
+          >
             {pending ? "Sending…" : "Send enquiry"}
           </Button>
           <Button
@@ -331,7 +428,7 @@ export function EnquiryForm({
               />
             }
             nativeButton={false}
-            variant="outline"
+            variant={isBrand ? "onBrandOutline" : "outline"}
             size="lg"
           >
             WhatsApp Us

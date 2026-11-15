@@ -14,7 +14,7 @@ export default function ProgrammeNotFound() {
         That programme page is unavailable. Browse the directory to find a
         suitable learning pathway.
       </p>
-      <Button render={<Link href="/our-programmes" />} nativeButton={false} size="lg">
+      <Button render={<Link href="/#programmes" />} nativeButton={false} size="lg">
         Explore Our Programmes
       </Button>
     </div>

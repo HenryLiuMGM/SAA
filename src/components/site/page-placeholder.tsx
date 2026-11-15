@@ -34,7 +34,7 @@ export function PagePlaceholder({
       <div className="flex flex-wrap gap-3">
         <EnquireCta label="Speak With Our Team" size="lg" />
         <Button
-          render={<Link href="/our-programmes" />}
+          render={<Link href="/#programmes" />}
           nativeButton={false}
           variant="outline"
           size="lg"

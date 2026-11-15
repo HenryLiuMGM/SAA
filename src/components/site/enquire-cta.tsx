@@ -9,7 +9,7 @@ import { cn } from "@/lib/utils";
 type EnquireCtaProps = {
   programme?: string | null;
   label?: string;
-  variant?: "default" | "outline" | "secondary" | "ghost";
+  variant?: "default" | "outline" | "secondary" | "ghost" | "onBrand" | "onBrandOutline";
   size?: "default" | "sm" | "lg";
   className?: string;
 };
@@ -21,7 +21,7 @@ export function EnquireCta({
   size = "default",
   className,
 }: EnquireCtaProps) {
-  let href = "/contact-us";
+  let href = "/#contact";
 
   try {
     href = buildContactHref({ programme });

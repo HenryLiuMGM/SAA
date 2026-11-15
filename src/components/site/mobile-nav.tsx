@@ -59,7 +59,7 @@ function MobileNavItem({
               const active = isActivePath(pathname, child.href);
               return (
                 <Link
-                  key={child.href}
+                  key={child.label}
                   href={child.href}
                   className={cn(
                     "block rounded-md px-2 py-2.5 text-sm font-medium text-foreground hover:bg-muted hover:text-primary",
