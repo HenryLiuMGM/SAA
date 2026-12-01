@@ -40,6 +40,7 @@ export function WhatsAppFab({ className, programme }: WhatsAppFabProps) {
         className,
       )}
       aria-label="WhatsApp Us"
+      data-track-location="whatsapp-fab"
     >
       <MessageCircle className="size-5" aria-hidden />
       <span className="hidden sm:inline">WhatsApp</span>

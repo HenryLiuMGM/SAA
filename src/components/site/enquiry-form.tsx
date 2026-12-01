@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useActionState, useMemo } from "react";
+import { useActionState, useEffect, useMemo } from "react";
 import { submitEnquiry } from "@/app/actions/enquiry";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -14,6 +14,7 @@ import {
   learnerStageOptions,
   type EnquirySource,
 } from "@/lib/enquiry-form";
+import { trackLead } from "@/lib/analytics";
 import { buildWhatsAppUrl } from "@/lib/enquiry";
 import { logError, logInfo } from "@/lib/logger";
 import {
@@ -46,6 +47,13 @@ export function EnquiryForm({
     submitEnquiry,
     enquiryInitialState,
   );
+
+  // Each successful submission returns a new state object, so this fires once per lead.
+  useEffect(() => {
+    if (state.status === "success") {
+      trackLead({ source, programme: state.programme });
+    }
+  }, [state, source]);
 
   const defaultProgramme = useMemo(() => {
     try {

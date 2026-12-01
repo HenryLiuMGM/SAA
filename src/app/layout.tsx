@@ -1,5 +1,9 @@
 import type { Metadata } from "next";
 import { Geist_Mono, Playfair_Display, Quicksand } from "next/font/google";
+import { GoogleTagManager } from "@next/third-parties/google";
+import { Suspense } from "react";
+import { SiteAnalytics } from "@/components/site/analytics";
+import { GTM_ID } from "@/lib/analytics";
 import "./globals.css";
 
 const playfair = Playfair_Display({
@@ -34,7 +38,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${playfair.variable} ${quicksand.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="flex min-h-full flex-col font-sans">{children}</body>
+      {GTM_ID ? <GoogleTagManager gtmId={GTM_ID} /> : null}
+      <body className="flex min-h-full flex-col font-sans">
+        {children}
+        <Suspense fallback={null}>
+          <SiteAnalytics />
+        </Suspense>
+      </body>
     </html>
   );
 }

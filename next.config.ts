@@ -11,6 +11,16 @@ const nextConfig: NextConfig = {
         destination: "/our-programmes",
         permanent: true,
       },
+      // Old Webflow URLs (live sitemap, ads, Google Business Profile links).
+      // /home never existed as a page — Webflow linked to it by mistake.
+      { source: "/home", destination: "/", permanent: true },
+      // Temporary until the matching standalone pages ship, then repoint.
+      { source: "/free-trial-class", destination: "/#contact", permanent: false },
+      { source: "/admissions", destination: "/#getting-started", permanent: false },
+      { source: "/public-speaking-programme", destination: "/#programmes", permanent: false },
+      { source: "/confidence-building-programme", destination: "/#programmes", permanent: false },
+      { source: "/holiday-workshops", destination: "/#programmes", permanent: false },
+      { source: "/year-end-holiday-adventures-2026", destination: "/#programmes", permanent: false },
     ];
   },
   images: {
