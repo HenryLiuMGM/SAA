@@ -128,7 +128,7 @@ export const programmes: ProgrammeRecord[] = [
       location: "Speech Academy Asia Upper Thomson, 215H Upper Thomson Road, Singapore 574349",
     },
     image: {
-      src: "https://cdn.prod.website-files.com/68cbab439f39b47b759e0048/6ad9c4dc3dcda66bd5306ca4_Joyful%20Classroom%20Presentation.png",
+      src: "/images/site/joyful-classroom-presentation.png",
       alt: "Toddler engaged in shared classroom learning and play",
     },
     providerLine: PROVIDER_LINE,
@@ -164,7 +164,7 @@ export const programmes: ProgrammeRecord[] = [
       location: "Speech Academy Asia Upper Thomson, 215H Upper Thomson Road, Singapore 574349",
     },
     image: {
-      src: "https://cdn.prod.website-files.com/68cbab439f39b47b759e0048/6ae05f8c2cd0d0e4b6bb3697_Independence%20Day%20Dance.jpg",
+      src: "/images/site/independence-day-dance.jpg",
       alt: "Learners taking part in an expressive Mandarin-friendly centre activity",
     },
     providerLine: PROVIDER_LINE,
@@ -201,7 +201,7 @@ export const programmes: ProgrammeRecord[] = [
       location: "Speech Academy Asia Upper Thomson, 215H Upper Thomson Road, Singapore 574349",
     },
     image: {
-      src: "https://cdn.prod.website-files.com/68cbab419f39b47b759dffc4/6a3b76d0f238a1b414f73001_Discover%20Out%20Story.webp",
+      src: "/images/site/discover-out-story.webp",
       alt: "Child engaged in early literacy and reading practice",
     },
     providerLine: PROVIDER_LINE,
@@ -237,7 +237,7 @@ export const programmes: ProgrammeRecord[] = [
       location: "Speech Academy Asia Upper Thomson, 215H Upper Thomson Road, Singapore 574349",
     },
     image: {
-      src: "https://cdn.prod.website-files.com/68cbab419f39b47b759dffc4/6a3b76d0f238a1b414f73001_Discover%20Out%20Story.webp",
+      src: "/images/site/discover-out-story.webp",
       alt: "School-readiness literacy and classroom discussion",
     },
     providerLine: PROVIDER_LINE,
@@ -274,7 +274,7 @@ export const programmes: ProgrammeRecord[] = [
       location: "Speech Academy Asia Upper Thomson, 215H Upper Thomson Road, Singapore 574349",
     },
     image: {
-      src: "https://cdn.prod.website-files.com/68cbab439f39b47b759e0048/6ad9c4dc3dcda66bd5306ca4_Joyful%20Classroom%20Presentation.png",
+      src: "/images/site/joyful-classroom-presentation.png",
       alt: "Young learner presenting during show-and-tell",
     },
     providerLine: PROVIDER_LINE,
@@ -312,7 +312,7 @@ export const programmes: ProgrammeRecord[] = [
       location: "Speech Academy Asia Upper Thomson, 215H Upper Thomson Road, Singapore 574349",
     },
     image: {
-      src: "https://cdn.prod.website-files.com/68cbab439f39b47b759e0048/6ae060004f444a427b3ff644_June%20Showcase%202026_Thumbnail.jpg",
+      src: "/images/site/june-showcase-2026-thumbnail.jpg",
       alt: "Learner presenting ideas to classmates",
     },
     providerLine: PROVIDER_LINE,
@@ -350,7 +350,7 @@ export const programmes: ProgrammeRecord[] = [
       location: "Speech Academy Asia Upper Thomson, 215H Upper Thomson Road, Singapore 574349",
     },
     image: {
-      src: "https://cdn.prod.website-files.com/68cbab439f39b47b759e0048/6ae060004f444a427b3ff644_June%20Showcase%202026_Thumbnail.jpg",
+      src: "/images/site/june-showcase-2026-thumbnail.jpg",
       alt: "Teenagers presenting and discussing ideas",
     },
     providerLine: PROVIDER_LINE,
@@ -388,7 +388,7 @@ export const programmes: ProgrammeRecord[] = [
       location: "Speech Academy Asia Upper Thomson, 215H Upper Thomson Road, Singapore 574349",
     },
     image: {
-      src: "https://cdn.prod.website-files.com/68cbab439f39b47b759e0048/6ae060004f444a427b3ff644_June%20Showcase%202026_Thumbnail.jpg",
+      src: "/images/site/june-showcase-2026-thumbnail.jpg",
       alt: "Young adults practising presentation and discussion",
     },
     providerLine: PROVIDER_LINE,
@@ -440,7 +440,7 @@ export const programmes: ProgrammeRecord[] = [
       location: "Speech Academy Asia Upper Thomson, 215H Upper Thomson Road, Singapore 574349",
     },
     image: {
-      src: "https://cdn.prod.website-files.com/68cbab439f39b47b759e0048/6ae05f8c2cd0d0e4b6bb3697_Independence%20Day%20Dance.jpg",
+      src: "/images/site/independence-day-dance.jpg",
       alt: "Learner presenting in a Mandarin speaking activity",
     },
     providerLine: PROVIDER_LINE,
@@ -478,7 +478,7 @@ export const programmes: ProgrammeRecord[] = [
       location: "Speech Academy Asia Upper Thomson, 215H Upper Thomson Road, Singapore 574349",
     },
     image: {
-      src: "https://cdn.prod.website-files.com/68cbab419f39b47b759dffc4/6a3b76d0f238a1b414f73001_Discover%20Out%20Story.webp",
+      src: "/images/site/discover-out-story.webp",
       alt: "Teacher guiding academic coaching work",
     },
     providerLine: PROVIDER_LINE,
@@ -515,7 +515,7 @@ export const programmes: ProgrammeRecord[] = [
       location: "Speech Academy Asia Upper Thomson, 215H Upper Thomson Road, Singapore 574349",
     },
     image: {
-      src: "https://cdn.prod.website-files.com/68cbab439f39b47b759e0048/6ad9c4dc3dcda66bd5306ca4_Joyful%20Classroom%20Presentation.png",
+      src: "/images/site/joyful-classroom-presentation.png",
       alt: "Learner practising English oral responses",
     },
     providerLine: PROVIDER_LINE,
@@ -551,7 +551,7 @@ export const programmes: ProgrammeRecord[] = [
       location: "Speech Academy Asia Upper Thomson, 215H Upper Thomson Road, Singapore 574349",
     },
     image: {
-      src: "https://cdn.prod.website-files.com/68cbab439f39b47b759e0048/6ae060004f444a427b3ff644_June%20Showcase%202026_Thumbnail.jpg",
+      src: "/images/site/june-showcase-2026-thumbnail.jpg",
       alt: "Learner presenting interests in a mock interview setting",
     },
     providerLine: PROVIDER_LINE,
@@ -587,7 +587,7 @@ export const programmes: ProgrammeRecord[] = [
       location: "Speech Academy Asia Upper Thomson, 215H Upper Thomson Road, Singapore 574349",
     },
     image: {
-      src: "https://cdn.prod.website-files.com/68cbab439f39b47b759e0048/6ae060004f444a427b3ff644_June%20Showcase%202026_Thumbnail.jpg",
+      src: "/images/site/june-showcase-2026-thumbnail.jpg",
       alt: "Teenager practising interview and analytical responses",
     },
     providerLine: PROVIDER_LINE,
@@ -625,7 +625,7 @@ export const programmes: ProgrammeRecord[] = [
       location: "Speech Academy Asia Upper Thomson, 215H Upper Thomson Road, Singapore 574349",
     },
     image: {
-      src: "https://cdn.prod.website-files.com/68cbab439f39b47b759e0048/6ad9c4dc3dcda66bd5306ca4_Joyful%20Classroom%20Presentation.png",
+      src: "/images/site/joyful-classroom-presentation.png",
       alt: "Learner delivering a prepared communication presentation",
     },
     providerLine: PROVIDER_LINE,
@@ -662,7 +662,7 @@ export const programmes: ProgrammeRecord[] = [
       location: "Speech Academy Asia Upper Thomson, 215H Upper Thomson Road, Singapore 574349",
     },
     image: {
-      src: "https://cdn.prod.website-files.com/68cbab439f39b47b759e0048/6ae060004f444a427b3ff644_June%20Showcase%202026_Thumbnail.jpg",
+      src: "/images/site/june-showcase-2026-thumbnail.jpg",
       alt: "Learner rehearsing an oratorical speech on stage",
     },
     providerLine: PROVIDER_LINE,
@@ -743,7 +743,7 @@ export const programmes: ProgrammeRecord[] = [
       location: "Speech Academy Asia Upper Thomson, 215H Upper Thomson Road, Singapore 574349",
     },
     image: {
-      src: "https://cdn.prod.website-files.com/68cbab419f39b47b759dffc4/6ae98b6ab2dc6ef3c23912aa_WhatsApp%20Image%202026-11-03%20at%203.19.46%20PM.jpeg",
+      src: "/images/site/whatsapp-image-2026-11-03-at-3-19-46-pm.jpeg",
       alt: "Learners collaborating on creative projects and presentations",
     },
     providerLine: PROVIDER_LINE,
@@ -825,7 +825,7 @@ export const programmes: ProgrammeRecord[] = [
       location: "Speech Academy Asia Upper Thomson, 215H Upper Thomson Road, Singapore 574349",
     },
     image: {
-      src: "https://cdn.prod.website-files.com/68cbab419f39b47b759dffc4/6ae98b6ab2dc6ef3c23912aa_WhatsApp%20Image%202026-11-03%20at%203.19.46%20PM.jpeg",
+      src: "/images/site/whatsapp-image-2026-11-03-at-3-19-46-pm.jpeg",
       alt: "Learners developing campaign ideas and presenting recommendations",
     },
     providerLine: PROVIDER_LINE,

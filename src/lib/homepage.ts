@@ -8,9 +8,6 @@ import {
   type ProgrammeCategoryId,
 } from "@/lib/programmes";
 
-const LIVE_CDN =
-  "https://cdn.prod.website-files.com/68cbab419f39b47b759dffc4";
-
 export const homepageCopy = {
   hero: {
     eyebrow: "Speech Academy Asia Upper Thomson + M & A Education",
@@ -29,7 +26,7 @@ export const homepageCopy = {
     expandedSupporting:
       "From playful first steps to confident communication and future-ready skills.",
     image: {
-      src: `${LIVE_CDN}/6a3b79456b75b7909ee46cd6_Vibrant%20Journey%20Left.webp`,
+      src: "/images/site/vibrant-journey-left.webp",
       alt: "Students participating in a group learning activity at Speech Academy Asia Upper Thomson",
     },
   },
@@ -55,7 +52,7 @@ export const homepageCopy = {
         title: "Guided practice",
         copy: "Opportunities to try, receive feedback and improve.",
         image: {
-          src: `${LIVE_CDN}/6a3baeeff49903906dc48ae5_Vibrant%20Left.webp`,
+          src: "/images/site/vibrant-left.webp",
           alt: "Learners taking part in guided class activities",
         },
       },
@@ -65,7 +62,7 @@ export const homepageCopy = {
         title: "A suitable starting point",
         copy: "Guidance informed by the learner’s age, interests, abilities and goals.",
         image: {
-          src: `${LIVE_CDN}/6a3b794553b293e565317fa9_Vibrant%20Journey%20Bottom%20Right.webp`,
+          src: "/images/site/vibrant-journey-bottom-right.webp",
           alt: "A learner participating in a learning session",
         },
       },
@@ -75,7 +72,7 @@ export const homepageCopy = {
         title: "Purposeful application",
         copy: "Activities that connect learning with presentations, school tasks and practical projects.",
         image: {
-          src: `${LIVE_CDN}/6a3b79456b75b7909ee46cd6_Vibrant%20Journey%20Left.webp`,
+          src: "/images/site/vibrant-journey-left.webp",
           alt: "Learners practising communication and collaborative activities",
         },
       },
@@ -111,7 +108,7 @@ export const homepageCopy = {
         linkLabel: "Discover our centre and collaboration",
         href: "#",
         image: {
-          src: `${LIVE_CDN}/6a3b76d0f238a1b414f73001_Discover%20Out%20Story.webp`,
+          src: "/images/site/discover-out-story.webp",
           alt: "Students smiling during a public speaking class",
         },
       },
@@ -121,7 +118,7 @@ export const homepageCopy = {
         linkLabel: "Discover the stories behind learning",
         href: "#",
         image: {
-          src: `${LIVE_CDN}/6a3b7775e22498377ae379f3_Discover%20Our%20Story%202.webp`,
+          src: "/images/site/discover-our-story-2.webp",
           alt: "An educator guiding students",
         },
       },
@@ -131,7 +128,7 @@ export const homepageCopy = {
         linkLabel: "See learning moments",
         href: "#",
         image: {
-          src: `${LIVE_CDN}/6a3b794553b293e565317fa9_Vibrant%20Journey%20Bottom%20Right.webp`,
+          src: "/images/site/vibrant-journey-bottom-right.webp",
           alt: "A moment of learning and participation",
         },
       },
@@ -200,7 +197,7 @@ export const pathwayCards: PathwayCardMeta[] = [
     num: "01",
     tag: "Early learners",
     image: {
-      src: `${LIVE_CDN}/6a3b7944d4ca847d713c3c90_Discover%20Our%20Story%203.webp`,
+      src: "/images/site/discover-our-story-3.webp",
       alt: "Guided early learning activity",
     },
   },
@@ -209,7 +206,7 @@ export const pathwayCards: PathwayCardMeta[] = [
     num: "02",
     tag: "Children & young adults",
     image: {
-      src: `${LIVE_CDN}/6a3b7775e22498377ae379f3_Discover%20Our%20Story%202.webp`,
+      src: "/images/site/discover-our-story-2.webp",
       alt: "Students practising speaking and communication",
     },
   },
@@ -218,7 +215,7 @@ export const pathwayCards: PathwayCardMeta[] = [
     num: "03",
     tag: "School learners",
     image: {
-      src: `${LIVE_CDN}/6a3b76d0f238a1b414f73001_Discover%20Out%20Story.webp`,
+      src: "/images/site/discover-out-story.webp",
       alt: "Learners engaging with an educator",
     },
   },
@@ -227,7 +224,7 @@ export const pathwayCards: PathwayCardMeta[] = [
     num: "04",
     tag: "Milestone preparation",
     image: {
-      src: `${LIVE_CDN}/6a3d1da77acfa5e633bd7171_Vibrant%20Journey%20bottom%20left%20%28resized%29.webp`,
+      src: "/images/site/vibrant-journey-bottom-left-resized.webp",
       alt: "Students participating in guided learning",
     },
   },
