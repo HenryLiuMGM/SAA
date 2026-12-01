@@ -5,11 +5,12 @@ import {
   parseEnquiryFormData,
   type EnquiryActionState,
 } from "@/lib/enquiry-form";
+import { sendEnquiryEmail } from "@/lib/enquiry-mailer";
 import { logError, logInfo } from "@/lib/logger";
 
 /**
  * Shared enquiry submission for Contact Us and Getting Started.
- * Logs a single lead payload; CRM/email delivery can plug in here later.
+ * Validates, logs the lead, then emails it to the centre (see enquiry-mailer).
  */
 export async function submitEnquiry(
   _prevState: EnquiryActionState,
@@ -56,8 +57,20 @@ export async function submitEnquiry(
       contactDetailsLength: lead.contactDetails.length,
     });
 
-    // Structured lead record for operators / future CRM hand-off.
+    // Structured lead record — also the fallback if email delivery fails.
     logInfo("enquiry.lead", lead);
+
+    try {
+      const { messageId } = await sendEnquiryEmail(parsed.values);
+      logInfo("enquiry.delivery.sent", { messageId });
+    } catch (error) {
+      logError("enquiry.delivery.failed", error, { source: lead.source });
+      return {
+        status: "error",
+        message:
+          "Sorry, we couldn't send your enquiry just now. Please message us on WhatsApp and we'll get back to you.",
+      };
+    }
 
     return {
       status: "success",
