@@ -186,7 +186,8 @@ export function HomeImmersive() {
               src={hero.image.src}
               alt={hero.image.alt}
               fill
-              priority
+              loading="eager"
+              fetchPriority="high"
               className="scale-[1.06] object-cover object-[50%_38%] saturate-[0.85]"
               sizes="(max-width: 870px) 100vw, 50vw"
             />
@@ -667,13 +668,13 @@ export function HomeImmersive() {
                 href={`https://wa.me/${siteConfig.contact.whatsappE164}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="block text-[13px] text-foreground"
+                className="block py-1.5 text-[13px] text-foreground"
               >
                 WhatsApp {siteConfig.contact.phoneDisplay} ↗
               </a>
               <a
                 href={siteConfig.contact.emailHref}
-                className="block text-[13px] text-foreground"
+                className="block py-1.5 text-[13px] text-foreground"
               >
                 {siteConfig.contact.email}
               </a>

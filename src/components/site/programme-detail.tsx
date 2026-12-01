@@ -105,7 +105,7 @@ export function ProgrammeDetail({ programme }: ProgrammeDetailProps) {
                   src={programme.image.src}
                   alt={programme.image.alt}
                   fill
-                  priority
+                  loading="eager"
                   className="object-cover object-center"
                   sizes="(max-width: 1024px) 100vw, 560px"
                 />

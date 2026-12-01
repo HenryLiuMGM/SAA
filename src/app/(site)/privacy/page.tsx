@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   title: "Privacy Notice",
   description:
     "Plain-language privacy notice for enquiries at Speech Academy Asia Upper Thomson.",
+  alternates: { canonical: "/privacy" },
 };
 
 export default function PrivacyPage() {

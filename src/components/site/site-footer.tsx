@@ -26,9 +26,9 @@ export function SiteFooter() {
         </div>
 
         <div>
-          <h4 className="mb-[18px] text-[12px] font-semibold tracking-[0.12em] text-white uppercase">
+          <h2 className="mb-[18px] text-[12px] font-semibold tracking-[0.12em] text-white uppercase">
             Programmes
-          </h4>
+          </h2>
           <ul>
             {(programmesGroup?.links ?? []).map((link) => (
               <li key={link.label}>
@@ -44,9 +44,9 @@ export function SiteFooter() {
         </div>
 
         <div>
-          <h4 className="mb-[18px] text-[12px] font-semibold tracking-[0.12em] text-white uppercase">
+          <h2 className="mb-[18px] text-[12px] font-semibold tracking-[0.12em] text-white uppercase">
             Inside Our World
-          </h4>
+          </h2>
           <ul>
             {(worldGroup?.links ?? []).map((link) => (
               <li key={link.label}>
@@ -70,9 +70,9 @@ export function SiteFooter() {
         </div>
 
         <div>
-          <h4 className="mb-[18px] text-[12px] font-semibold tracking-[0.12em] text-white uppercase">
+          <h2 className="mb-[18px] text-[12px] font-semibold tracking-[0.12em] text-white uppercase">
             Get In Touch
-          </h4>
+          </h2>
           <ul>
             <li>
               <a
