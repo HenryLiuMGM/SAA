@@ -3,6 +3,7 @@
 import {
   enquiryInitialState,
   parseEnquiryFormData,
+  readSubmittedValues,
   type EnquiryActionState,
 } from "@/lib/enquiry-form";
 import { sendEnquiryEmail } from "@/lib/enquiry-mailer";
@@ -37,6 +38,7 @@ export async function submitEnquiry(
         status: "error",
         message: "Please check the highlighted fields and try again.",
         fieldErrors: parsed.fieldErrors,
+        values: readSubmittedValues(formData),
       };
     }
 
@@ -69,6 +71,7 @@ export async function submitEnquiry(
         status: "error",
         message:
           "Sorry, we couldn't send your enquiry just now. Please message us on WhatsApp and we'll get back to you.",
+        values: readSubmittedValues(formData),
       };
     }
 

@@ -48,6 +48,10 @@ export function EnquiryForm({
     enquiryInitialState,
   );
 
+  // React doesn't re-apply a <select>'s defaultValue on update, so the selects
+  // below are keyed on these values to remount with the right default.
+  const submitted = state.status === "error" ? state.values : undefined;
+
   // Each successful submission returns a new state object, so this fires once per lead.
   useEffect(() => {
     if (state.status === "success") {
@@ -214,6 +218,7 @@ export function EnquiryForm({
           <Input
             id={`enquirerName-${source}`}
             name="enquirerName"
+            defaultValue={submitted?.enquirerName}
             autoComplete="name"
             required
             maxLength={80}
@@ -244,10 +249,11 @@ export function EnquiryForm({
               Contact method
             </Label>
             <Select
+              key={`contactMethod-${submitted?.contactMethod ?? ""}`}
               id={`contactMethod-${source}`}
               name="contactMethod"
               required
-              defaultValue="WhatsApp"
+              defaultValue={submitted?.contactMethod ?? "WhatsApp"}
               className={fieldClass}
               aria-invalid={Boolean(state.fieldErrors?.contactMethod)}
             >
@@ -276,6 +282,7 @@ export function EnquiryForm({
             <Input
               id={`contactDetails-${source}`}
               name="contactDetails"
+              defaultValue={submitted?.contactDetails}
               required
               maxLength={120}
               placeholder="Number or email"
@@ -306,10 +313,11 @@ export function EnquiryForm({
             Learner age or stage
           </Label>
           <Select
+            key={`learnerStage-${submitted?.learnerStage ?? ""}`}
             id={`learnerStage-${source}`}
             name="learnerStage"
             required
-            defaultValue=""
+            defaultValue={submitted?.learnerStage ?? ""}
             className={fieldClass}
             aria-invalid={Boolean(state.fieldErrors?.learnerStage)}
           >
@@ -339,10 +347,11 @@ export function EnquiryForm({
             Programme of interest
           </Label>
           <Select
+            key={`programme-${submitted?.programme ?? ""}`}
             id={`programme-${source}`}
             name="programme"
             required
-            defaultValue={defaultProgramme}
+            defaultValue={submitted?.programme ?? defaultProgramme}
             className={fieldClass}
             aria-invalid={Boolean(state.fieldErrors?.programme)}
           >
@@ -372,6 +381,7 @@ export function EnquiryForm({
           <Textarea
             id={`message-${source}`}
             name="message"
+            defaultValue={submitted?.message}
             maxLength={1000}
             placeholder="Tell us about goals, timetable preferences or questions."
             className={fieldClass}

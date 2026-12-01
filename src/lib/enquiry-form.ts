@@ -32,10 +32,20 @@ export type EnquiryFieldErrors = Partial<
   Record<keyof EnquiryFormValues, string>
 >;
 
+/** What the parent typed, echoed back on error so the form can restore it. */
+export type EnquirySubmittedValues = Partial<
+  Record<Exclude<keyof EnquiryFormValues, "source">, string>
+>;
+
 export type EnquiryActionState = {
   status: "idle" | "success" | "error";
   message: string;
   fieldErrors?: EnquiryFieldErrors;
+  /**
+   * React resets a form after its action completes; the form uses these as
+   * defaultValues so that reset restores the input instead of wiping it.
+   */
+  values?: EnquirySubmittedValues;
   /** Echo submitted programme for WhatsApp follow-up after success */
   programme?: string;
 };
@@ -92,6 +102,25 @@ function validateContactDetails(
 
   if (details.length > 120) return "Contact details are too long.";
   return undefined;
+}
+
+const SUBMITTED_FIELDS = [
+  "enquirerName",
+  "contactMethod",
+  "contactDetails",
+  "learnerStage",
+  "programme",
+  "message",
+] as const;
+
+/** Raw submitted values (length-capped) for repopulating the form on error. */
+export function readSubmittedValues(formData: FormData): EnquirySubmittedValues {
+  const values: EnquirySubmittedValues = {};
+  for (const field of SUBMITTED_FIELDS) {
+    const raw = formData.get(field);
+    if (typeof raw === "string") values[field] = raw.slice(0, 1000);
+  }
+  return values;
 }
 
 /**
