@@ -17,7 +17,12 @@ const nextConfig: NextConfig = {
       // Temporary until the matching standalone pages ship, then repoint.
       { source: "/free-trial-class", destination: "/#contact", permanent: false },
       { source: "/admissions", destination: "/#getting-started", permanent: false },
-      { source: "/public-speaking-programme", destination: "/#programmes", permanent: false },
+      // Same programme (ages 7–12) lives on its own page here, so this one is permanent.
+      {
+        source: "/public-speaking-programme",
+        destination: "/programmes/public-speaking-english-intermediate",
+        permanent: true,
+      },
       { source: "/confidence-building-programme", destination: "/#programmes", permanent: false },
       { source: "/holiday-workshops", destination: "/#programmes", permanent: false },
       { source: "/year-end-holiday-adventures-2026", destination: "/#programmes", permanent: false },

@@ -7,7 +7,7 @@ export function SiteFooter() {
   const whatsappHref = buildWhatsAppUrl();
   // Static year avoids prerender Date access under cacheComponents.
   const year = 2026;
-  const exploreGroup = footerLinkGroups.find((g) => g.title === "Explore");
+  const programmesGroup = footerLinkGroups.find((g) => g.title === "Programmes");
   const worldGroup = footerLinkGroups.find((g) => g.title === "Inside Our World");
   const legalGroup = footerLinkGroups.find((g) => g.title === "Legal");
 
@@ -20,14 +20,17 @@ export function SiteFooter() {
             {siteConfig.collaboration} Helping learners explore possibilities
             through meaningful practice and guidance.
           </p>
+          <p className="max-w-[290px] text-[12px] leading-relaxed text-white/65">
+            {siteConfig.contact.serviceAreas}
+          </p>
         </div>
 
         <div>
           <h4 className="mb-[18px] text-[12px] font-semibold tracking-[0.12em] text-white uppercase">
-            Explore
+            Programmes
           </h4>
           <ul>
-            {(exploreGroup?.links ?? []).map((link) => (
+            {(programmesGroup?.links ?? []).map((link) => (
               <li key={link.label}>
                 <Link
                   href={link.href}

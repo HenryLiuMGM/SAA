@@ -6,6 +6,7 @@ import {
   getProgrammeBySlug,
   programmes,
 } from "@/lib/programmes";
+import { absoluteSeo, programmeSeo } from "@/lib/seo";
 
 type ProgrammePageProps = {
   params: Promise<{ slug: string }>;
@@ -27,10 +28,10 @@ export async function generateMetadata({
     };
   }
 
-  return {
-    title: programme.title,
-    description: programme.cardSummary,
-  };
+  const seo = programmeSeo[programme.slug];
+  return seo
+    ? absoluteSeo(seo)
+    : { title: programme.title, description: programme.cardSummary };
 }
 
 export default async function ProgrammePage({ params }: ProgrammePageProps) {

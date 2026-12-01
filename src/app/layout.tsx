@@ -4,6 +4,7 @@ import { GoogleTagManager } from "@next/third-parties/google";
 import { Suspense } from "react";
 import { SiteAnalytics } from "@/components/site/analytics";
 import { GTM_ID } from "@/lib/analytics";
+import { homeSeo, SITE_NAME } from "@/lib/seo";
 import "./globals.css";
 
 const playfair = Playfair_Display({
@@ -25,11 +26,10 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "Public Speaking & Learning at Upper Thomson | Speech Academy Asia",
-    template: "%s | Speech Academy Asia – UT",
+    default: homeSeo.title,
+    template: `%s | ${SITE_NAME}`,
   },
-  description:
-    "Explore public speaking, early learning, academic coaching and future skills at Speech Academy Asia Upper Thomson, in collaboration with M & A Education.",
+  description: homeSeo.description,
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

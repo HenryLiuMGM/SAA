@@ -11,9 +11,10 @@ import {
 export const homepageCopy = {
   hero: {
     eyebrow: "Speech Academy Asia Upper Thomson + M & A Education",
-    titleBefore: "Learning That Builds ",
+    // SEO plan 2.1: keyword H1 (was "Learning That Builds Confidence and Possibility").
+    titleBefore: "Public Speaking & ",
     titleEmphasis: "Confidence",
-    titleAfter: " and Possibility",
+    titleAfter: " Classes for Kids in Upper Thomson",
     supporting:
       "Discover public speaking, early learning, academic support and future skills at Upper Thomson. Together with M & A Education, we help children, young people and adults explore a suitable next step in their learning journey.",
     primaryCta: { label: "Explore Our Programmes", href: "/#programmes" },
@@ -172,8 +173,9 @@ export const homepageCopy = {
     title: "Let's find the right next step.",
     supporting:
       "Not sure where to begin? Share a little about the learner and your goals. Our team will help you explore a suitable programme.",
-    visitLabel: "Visit our centre",
+    visitLabel: "Visit us at 215H Upper Thomson Road",
     reachLabel: "Reach our team",
+    hoursLabel: "Opening hours",
     findLabel: "Find us",
     formTitle: "How can we help?",
     formDescription:
