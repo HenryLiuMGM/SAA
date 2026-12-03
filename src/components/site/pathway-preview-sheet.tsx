@@ -114,14 +114,14 @@ export function PathwayPreviewSheet({
           {programmes.map((programme) => (
             <li key={programme.slug} className="border-b border-border">
               <Link
-                href="#"
+                href={`/programmes/${programme.slug}`}
                 className="flex w-full items-center justify-between gap-4 px-3 py-[17px] -mx-3 text-[14px] font-semibold transition-colors hover:bg-blush hover:text-primary"
                 tabIndex={open ? 0 : -1}
                 onClick={() => {
                   logInfo("pathwayPreview.programmeClick", {
                     slug: programme.slug,
                     categoryId: category.id,
-                    href: "#",
+                    href: `/programmes/${programme.slug}`,
                   });
                 }}
               >
@@ -145,13 +145,13 @@ export function PathwayPreviewSheet({
             Enquire About This Pathway <span aria-hidden>↗</span>
           </Button>
           <Button
-            render={<Link href="#" tabIndex={open ? 0 : -1} />}
+            render={<Link href="/#programmes" tabIndex={open ? 0 : -1} />}
             nativeButton={false}
             variant="outline"
             onClick={() => {
               logInfo("pathwayPreview.viewAll", {
                 categoryId: category.id,
-                href: "#",
+                href: "/#programmes",
               });
               onClose();
             }}

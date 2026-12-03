@@ -1,0 +1,154 @@
+/**
+ * Page titles, meta descriptions and SEO-led H1s, from the SEO Action Plan,
+ * "Phase 2 – Page Copy" tab, mapped from the old Webflow URLs onto this site.
+ * Kept in one file so the client can review all search-facing copy at once.
+ *
+ * Rules: title ≤ 60 characters, description 120–160 characters, every page
+ * names Upper Thomson. Wording deliberately avoids claims that aren't
+ * confirmed yet (free trial, group size, prices; see Phase 1 item 1.9).
+ */
+
+import type { Metadata } from "next";
+
+type PageSeo = { title: string; description: string };
+
+/** Brand suffix used by the root layout's title template. */
+export const SITE_NAME = "Speech Academy Asia Upper Thomson";
+
+/** Webflow "/" row. */
+export const homeSeo: PageSeo = {
+  title: "Kids Public Speaking Classes, Upper Thomson | Speech Academy",
+  description:
+    "Public speaking and confidence classes for kids at Upper Thomson, near Bishan and Sin Ming, plus early learning, academic coaching and future skills.",
+};
+
+/** Webflow "/academics" row → /our-programmes (paused; ready for when it ships). */
+export const ourProgrammesSeo: PageSeo = {
+  title: "Enrichment Classes & PSLE Oral Prep | Upper Thomson",
+  description:
+    "Public speaking, English and Chinese enrichment, PSLE oral coaching, subject coaching and leadership programmes for kids at Upper Thomson. Enquire today.",
+};
+
+/** Webflow "/admissions" row → /getting-started (paused). */
+export const gettingStartedSeo: PageSeo = {
+  title: "Admissions & Enrolment | Speech Academy Asia Upper Thomson",
+  description:
+    "How to enrol at Speech Academy Asia Upper Thomson: tell us about the learner, explore a suitable programme, confirm the practical details, then begin.",
+};
+
+/** Webflow "/the-inside-story" row (paused). */
+export const insideStorySeo: PageSeo = {
+  title: `The Inside Story | ${SITE_NAME}`,
+  description:
+    "Newsletters, classroom highlights, student activities and centre updates from Speech Academy Asia Upper Thomson, with the latest edition at the top.",
+};
+
+/** Webflow "/through-our-lens" row (paused). */
+export const throughOurLensSeo: PageSeo = {
+  title: `Through Our Lens | ${SITE_NAME}`,
+  description:
+    "Watch student performances, classroom activities, showcases and centre celebrations at Speech Academy Asia Upper Thomson, in photos and video.",
+};
+
+type ProgrammeSeo = PageSeo & {
+  /** Replaces the visible H1 when set; otherwise the programme title is used. */
+  h1?: string;
+};
+
+/**
+ * Per-programme copy. Public Speaking (Intermediate, ages 7–12) carries the
+ * Webflow "/public-speaking-programme" row, so that old URL redirects here.
+ */
+export const programmeSeo: Record<string, ProgrammeSeo> = {
+  playgroup: {
+    title: "Playgroup for Toddlers (18 Months–2 Years) | Upper Thomson",
+    description:
+      "A joyful first step into learning for toddlers aged 18 months to 2 years, through stories, music, movement and play at Speech Academy Asia Upper Thomson.",
+  },
+  "6sense-mandarin": {
+    title: "6Sense Mandarin for Young Children | Upper Thomson",
+    description:
+      "Mandarin immersion for children aged 18 months to 7 years through songs, stories and play at Upper Thomson. No prior Mandarin needed. Enquire today.",
+  },
+  "junior-literacy": {
+    title: "Junior Literacy Programme (Ages 2–6) | Upper Thomson",
+    description:
+      "Early reading and language for children aged 2–6 through phonics, stories, drama and creative activities at Speech Academy Asia Upper Thomson.",
+  },
+  "p1-preparatory": {
+    title: "P1 Preparatory Programme (Ages 5–6) | Upper Thomson",
+    description:
+      "Prepare your child for Primary 1 with literacy, speaking and classroom routines. For ages 5–6 at Speech Academy Asia Upper Thomson. Enquire today.",
+  },
+  "public-speaking-english-junior": {
+    title: "Public Speaking for 6-Year-Olds | Upper Thomson",
+    description:
+      "A first public speaking class for six-year-olds: stories, show-and-tell and expressive speaking in a supportive group at Speech Academy Asia Upper Thomson.",
+  },
+  "public-speaking-english-intermediate": {
+    title: "Public Speaking Classes for Kids (Ages 7–12) | Upper Thomson",
+    description:
+      "Public speaking classes for kids aged 7–12 at Upper Thomson: structured speeches, voice projection, storytelling and impromptu speaking. Enquire today.",
+    h1: "Public Speaking Classes for Kids Aged 7–12 in Upper Thomson",
+  },
+  "public-speaking-english-advanced": {
+    title: "Public Speaking Classes for Teens (13–16) | Upper Thomson",
+    description:
+      "Public speaking for teens aged 13–16: persuasive speeches, debate, critical thinking and confident Q&A at Speech Academy Asia Upper Thomson. Enquire today.",
+  },
+  "public-speaking-young-adults": {
+    title: "Public Speaking for Young Adults (17–19) | Upper Thomson",
+    description:
+      "Interview, presentation and pitch practice for JC, Polytechnic, ITE and IB students aged 17–19 at Speech Academy Asia Upper Thomson. Enquire today.",
+  },
+  "public-speaking-chinese": {
+    title: "Chinese Public Speaking Classes (Ages 7–16) | Upper Thomson",
+    description:
+      "Speak Mandarin with more confidence through storytelling, speeches and spontaneous responses. Intermediate (7–12) and Advanced (13–16) at Upper Thomson.",
+  },
+  "academic-enrichment-subject-coaching": {
+    title: "Academic Enrichment & Subject Coaching | Upper Thomson",
+    description:
+      "Personalised subject coaching for Primary, Secondary and JC students at Upper Thomson, matched to school stage and learning goals. Enquire today.",
+  },
+  "psle-secondary-english-oral": {
+    title: "PSLE & Secondary English Oral Coaching | Upper Thomson",
+    description:
+      "PSLE and Secondary English oral coaching for ages 9–16 at Upper Thomson: response planning, simulated oral tasks and feedback. Enquire today.",
+  },
+  "dsa-coaching-primary": {
+    title: "DSA Interview Coaching for Primary 5–6 | Upper Thomson",
+    description:
+      "DSA coaching for Primary 5–6 students at Upper Thomson: practise interviews and selection tasks, and present your strengths with confidence.",
+  },
+  "dsa-coaching-secondary": {
+    title: "DSA-JC Interview Coaching for Sec 3–4 | Upper Thomson",
+    description:
+      "DSA-JC coaching for Secondary 3–4 students at Upper Thomson: articulate achievements and aspirations clearly for interviews and selection tasks.",
+  },
+  "trinity-communication-skills": {
+    title: "Trinity Communication Skills Exam Coaching | Upper Thomson",
+    description:
+      "Coaching for Trinity Communication Skills exams, Grades 1–8, for learners aged 7 and above at Speech Academy Asia Upper Thomson. Enquire today.",
+  },
+  "national-youth-orator-championship": {
+    title: "National Youth Orator Championship Prep | Upper Thomson",
+    description:
+      "Coaching for the National Youth Orator Championship at Upper Thomson: write an original speech and deliver it with clarity, confidence and personal voice.",
+  },
+  "futureready-leaders": {
+    title: "Leadership & Entrepreneurship for Kids 7–16 | Upper Thomson",
+    description:
+      "FutureReady Leaders: leadership, entrepreneurship, innovation and digital marketing through team projects for ages 7–16 at Speech Academy Asia Upper Thomson.",
+  },
+  "marketing-minds": {
+    title: "Marketing Minds: Branding & Content Course | Upper Thomson",
+    description:
+      "Learn audience insight, brand strategy, content and campaigns. For ages 13 and above, with secondary, advanced and professional levels, at Upper Thomson.",
+  },
+};
+
+/** Builds Metadata whose title bypasses the root template (already branded). */
+export function absoluteSeo({ title, description }: PageSeo): Metadata {
+  return { title: { absolute: title }, description };
+}

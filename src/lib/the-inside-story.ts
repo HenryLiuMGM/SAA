@@ -31,8 +31,6 @@ export type NewsletterEdition = {
   pdfHref?: string;
 };
 
-const CDN = "https://cdn.prod.website-files.com/68cbab439f39b47b759e0048";
-
 export const newsletterEditions: NewsletterEdition[] = [
   {
     id: "sep-2026",
@@ -41,7 +39,7 @@ export const newsletterEditions: NewsletterEdition[] = [
     sortKey: "2026-09",
     excerpt:
       "A special edition featuring our September Holiday Workshops, student experiences and what's next at the centre.",
-    coverSrc: `${CDN}/6ad9c4dc3dcda66bd5306ca4_Joyful%20Classroom%20Presentation.png`,
+    coverSrc: "/images/site/joyful-classroom-presentation.png",
     coverAlt: "Classroom presentation moment illustrating the September newsletter",
     isCurrent: true,
     status: "coming-soon",
@@ -53,7 +51,7 @@ export const newsletterEditions: NewsletterEdition[] = [
     sortKey: "2026-07",
     excerpt:
       "Two programmes. Six days of learning, expression and confident speaking.",
-    coverSrc: `${CDN}/6ad9c1943e55a1ef4db41e95_Collaborative%20Classroom%20Learning%20Duo.png`,
+    coverSrc: "/images/site/collaborative-classroom-learning-duo.png",
     coverAlt: "Collaborative classroom learning for the June holidays edition",
     isCurrent: false,
     status: "coming-soon",
@@ -65,7 +63,7 @@ export const newsletterEditions: NewsletterEdition[] = [
     sortKey: "2026-03",
     excerpt:
       "Celebrating our students' growth, recent activities and highlights from the term.",
-    coverSrc: `${CDN}/6ad9c5cfc44d8a494049cc32_Confident%20Classroom%20Presentation.png`,
+    coverSrc: "/images/site/confident-classroom-presentation.png",
     coverAlt: "Confident classroom presentation for the Passage of Hope edition",
     isCurrent: false,
     status: "coming-soon",

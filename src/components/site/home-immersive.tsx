@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import {
+  Fragment,
   useCallback,
   useEffect,
   useMemo,
@@ -151,7 +152,8 @@ export function HomeImmersive() {
           />
           <div ref={heroCopy} className="imm-hero-copy">
             <p className="imm-eyebrow mb-[26px]">{hero.eyebrow}</p>
-            <h1 className="max-w-[700px] font-heading text-[clamp(44px,5.9vw,93px)] font-semibold leading-[1.075] tracking-[-0.043em] text-foreground">
+            {/* Sized for the longer keyword headline (SEO plan 2.1). */}
+            <h1 className="max-w-[640px] font-heading text-[clamp(36px,4.3vw,68px)] font-semibold leading-[1.08] tracking-[-0.043em] text-foreground">
               {hero.titleBefore}
               <em className="not-italic text-primary">{hero.titleEmphasis}</em>
               {hero.titleAfter}
@@ -426,9 +428,13 @@ export function HomeImmersive() {
             <p className="imm-eyebrow mb-[15px]">
               {opportunities2027.beforeEyebrow}
             </p>
-            <h2 className="font-heading text-[clamp(65px,13vw,200px)] leading-none tracking-[-0.08em] text-border">
+            {/* Decorative numeral, not a heading: the section's real H2 follows. */}
+            <p
+              aria-hidden
+              className="font-heading text-[clamp(65px,13vw,200px)] leading-none tracking-[-0.08em] text-border"
+            >
               2027
-            </h2>
+            </p>
             <p className="absolute bottom-[7%] px-4 text-[12px] font-bold tracking-[0.09em] text-muted-foreground sm:text-[13px]">
               {opportunities2027.beforeHint}
             </p>
@@ -640,12 +646,18 @@ export function HomeImmersive() {
               {contact.supporting}
             </p>
             <div className="mt-[18px] border-t border-border pt-[17px]">
-              <b className="mb-1.5 block text-[10px] tracking-[0.15em] text-primary uppercase">
+              <h3 className="mb-1.5 font-sans text-[10px] font-bold tracking-[0.15em] text-primary uppercase">
                 {contact.visitLabel}
-              </b>
-              <span className="text-[13px] text-foreground">
+              </h3>
+              <p className="text-[13px] text-foreground">
                 {siteConfig.contact.address}
-              </span>
+              </p>
+              <p className="text-[13px] text-muted-foreground">
+                Nearest MRT: {siteConfig.contact.nearestMrt}
+              </p>
+              <p className="mt-1.5 text-[13px] text-muted-foreground">
+                {siteConfig.contact.serviceAreas}
+              </p>
             </div>
             <div className="mt-[18px] border-t border-border pt-[17px]">
               <b className="mb-1.5 block text-[10px] tracking-[0.15em] text-primary uppercase">
@@ -668,8 +680,28 @@ export function HomeImmersive() {
             </div>
             <div className="mt-[18px] border-t border-border pt-[17px]">
               <b className="mb-1.5 block text-[10px] tracking-[0.15em] text-primary uppercase">
+                {contact.hoursLabel}
+              </b>
+              <dl className="grid max-w-[340px] grid-cols-[auto_1fr] gap-x-5 text-[13px]">
+                {siteConfig.contact.hours.map(({ day, time }) => (
+                  <Fragment key={day}>
+                    <dt className="text-muted-foreground">{day}</dt>
+                    <dd className="text-foreground">{time}</dd>
+                  </Fragment>
+                ))}
+              </dl>
+            </div>
+            <div className="mt-[18px] border-t border-border pt-[17px]">
+              <b className="mb-2.5 block text-[10px] tracking-[0.15em] text-primary uppercase">
                 {contact.findLabel}
               </b>
+              <iframe
+                src={siteConfig.contact.mapEmbedUrl}
+                title="Map showing Speech Academy Asia Upper Thomson at 215H Upper Thomson Road"
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                className="mb-2.5 block aspect-[16/10] w-full max-w-[440px] border border-border bg-blush"
+              />
               <a
                 href={siteConfig.contact.mapsUrl}
                 target="_blank"

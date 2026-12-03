@@ -35,6 +35,12 @@ export const siteConfig = {
     nearestMrt: "Upper Thomson (TEL)",
     mapsUrl:
       "https://www.google.com/maps/search/?api=1&query=215H+Upper+Thomson+Rd+Singapore+574349",
+    /** Keyless Google Maps embed of the centre listing (SEO plan 2.5). */
+    mapEmbedUrl:
+      "https://www.google.com/maps?q=Speech+Academy+Asia+Upper+Thomson,+215H+Upper+Thomson+Rd,+Singapore+574349&z=16&output=embed",
+    /** Nearby estates (SEO plan 2.4); client to confirm wording. */
+    serviceAreas:
+      "Serving families in Upper Thomson, Bishan, Sin Ming, Marymount and Ang Mo Kio.",
     /** Centre opening hours from live site footer */
     hours: [
       { day: "Monday", time: "9:30 am–6:30 pm" },
@@ -108,11 +114,19 @@ export function getPrimaryNav(): NavItem[] {
 
 export const footerLinkGroups = [
   {
-    title: "Explore",
+    // Crawlable links to programme pages from every page (SEO plan 2.2);
+    // the homepage pathway sheet only renders its links after a click.
+    title: "Programmes",
     links: [
-      { label: "Our Programmes", href: "#" },
-      { label: "Getting Started", href: "#" },
-      { label: "Contact Us", href: "#" },
+      { label: "Public Speaking (Ages 7–12)", href: "/programmes/public-speaking-english-intermediate" },
+      { label: "Public Speaking (Ages 13–16)", href: "/programmes/public-speaking-english-advanced" },
+      { label: "Chinese Public Speaking", href: "/programmes/public-speaking-chinese" },
+      { label: "PSLE & Secondary English Oral", href: "/programmes/psle-secondary-english-oral" },
+      { label: "Academic Enrichment", href: "/programmes/academic-enrichment-subject-coaching" },
+      { label: "DSA Coaching", href: "/programmes/dsa-coaching-primary" },
+      { label: "Junior Literacy", href: "/programmes/junior-literacy" },
+      { label: "FutureReady Leaders", href: "/programmes/futureready-leaders" },
+      { label: "All programmes", href: "/#programmes" },
     ],
   },
   {

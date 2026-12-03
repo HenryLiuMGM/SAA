@@ -8,6 +8,7 @@ import {
   programmeCategories,
   type ProgrammeRecord,
 } from "@/lib/programmes";
+import { programmeSeo } from "@/lib/seo";
 import { siteConfig } from "@/lib/site";
 
 type ProgrammeDetailProps = {
@@ -61,7 +62,7 @@ export function ProgrammeDetail({ programme }: ProgrammeDetailProps) {
             </Reveal>
             <Reveal delay={100}>
               <h1 className="mb-5 max-w-[18ch] font-heading text-[40px] font-semibold leading-[1.06] tracking-[-0.04em] text-foreground max-sm:text-[32px]">
-                {programme.title}
+                {programmeSeo[programme.slug]?.h1 ?? programme.title}
               </h1>
             </Reveal>
             <Reveal delay={140}>
