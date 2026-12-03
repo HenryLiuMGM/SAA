@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { logInfo } from "@/lib/logger";
-import { absoluteSeo, gettingStartedSeo } from "@/lib/seo";
+import { gettingStartedSeo, pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = absoluteSeo(gettingStartedSeo);
+export const metadata: Metadata = pageMetadata(gettingStartedSeo, "/getting-started");
 
 /** Temporarily paused — redirect home until the page ships again. */
 export default function GettingStartedPage() {

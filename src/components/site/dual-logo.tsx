@@ -42,7 +42,8 @@ export function DualLogo({
           "h-10 w-auto object-contain sm:h-12",
           !isHeader && "h-12 sm:h-14",
         )}
-        priority={priority}
+        loading={priority ? "eager" : "lazy"}
+        fetchPriority={priority ? "high" : "auto"}
       />
       <span
         aria-hidden
@@ -60,7 +61,8 @@ export function DualLogo({
           "h-9 w-auto object-contain sm:h-11",
           !isHeader && "h-11 sm:h-12",
         )}
-        priority={priority}
+        loading={priority ? "eager" : "lazy"}
+        fetchPriority={priority ? "high" : "auto"}
       />
     </Link>
   );

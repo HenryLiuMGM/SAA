@@ -48,7 +48,15 @@ If the App Passwords page says it's unavailable, the Google Workspace admin must
 - [ ] GTM: Publish the container
 - [ ] GA4 Admin → Events: mark `generate_lead` and `whatsapp_click` as key events
 
-## 4. Cutover
+## 4. Search & local SEO (right after launch)
+
+- [ ] Google Search Console: submit `https://www.speechacademyasiaupperthomson.com/sitemap.xml`
+- [ ] Rich Results Test (<https://search.google.com/test/rich-results>) on the homepage and one programme page: business and Course markup detected, no errors
+- [ ] Google Business Profile: add the website link; make Monday hours match the site (9:30 am). Name, address and phone in `src/lib/site.ts` must match the profile exactly
+- [ ] Check the map pin: `contact.geo` in `src/lib/site.ts` comes from the Google listing; confirm it's on the building
+- [ ] After ~28 days: check real-user Core Web Vitals in Search Console (programme pages had a simulated mobile LCP of ~3.6 s in local Lighthouse tests)
+
+## 5. Cutover
 
 - [ ] Inner pages un-paused and nav/footer `#` links pointed at real pages
 - [ ] Export Webflow form submissions (Webflow → Site settings → Forms) before cancelling anything

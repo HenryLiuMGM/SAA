@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { JsonLd } from "@/components/site/json-ld";
 import { ProgrammeDetail } from "@/components/site/programme-detail";
-import { logError, logInfo } from "@/lib/logger";
+import { logInfo } from "@/lib/logger";
 import {
   getProgrammeBySlug,
   programmes,
 } from "@/lib/programmes";
-import { absoluteSeo, programmeSeo } from "@/lib/seo";
+import { pageMetadata, programmeSeo } from "@/lib/seo";
+import { courseJsonLd } from "@/lib/structured-data";
 
 type ProgrammePageProps = {
   params: Promise<{ slug: string }>;
@@ -28,30 +30,33 @@ export async function generateMetadata({
     };
   }
 
-  const seo = programmeSeo[programme.slug];
-  return seo
-    ? absoluteSeo(seo)
-    : { title: programme.title, description: programme.cardSummary };
+  return pageMetadata(
+    programmeSeo[programme.slug] ?? {
+      title: programme.title,
+      description: programme.cardSummary,
+    },
+    `/programmes/${programme.slug}`,
+  );
 }
 
 export default async function ProgrammePage({ params }: ProgrammePageProps) {
   const { slug } = await params;
 
-  try {
-    const programme = getProgrammeBySlug(slug);
-    if (!programme) {
-      logInfo("programme-detail.notFound", { slug });
-      notFound();
-    }
-
-    logInfo("programme-detail.view", {
-      slug: programme.slug,
-      categoryId: programme.categoryId,
-    });
-
-    return <ProgrammeDetail programme={programme} />;
-  } catch (error) {
-    logError("programme-detail.view", error, { slug });
-    throw error;
+  const programme = getProgrammeBySlug(slug);
+  if (!programme) {
+    logInfo("programme-detail.notFound", { slug });
+    notFound();
   }
+
+  logInfo("programme-detail.view", {
+    slug: programme.slug,
+    categoryId: programme.categoryId,
+  });
+
+  return (
+    <>
+      <JsonLd data={courseJsonLd(programme)} />
+      <ProgrammeDetail programme={programme} />
+    </>
+  );
 }

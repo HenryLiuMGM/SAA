@@ -86,7 +86,7 @@ export function EnquiryForm({
     ? "border-white/25 bg-white text-foreground placeholder:text-muted-foreground"
     : undefined;
   const labelClass = isBrand ? "text-white" : undefined;
-  const helperClass = isBrand ? "text-white/70" : "text-muted-foreground";
+  const helperClass = isBrand ? "text-white/85" : "text-muted-foreground"; // white/85 ≈ 5.2:1 on brand red (AA)
   const headingClass = isBrand ? "text-white" : "text-foreground";
   const linkClass = isBrand
     ? "font-medium text-white underline-offset-4 hover:underline"

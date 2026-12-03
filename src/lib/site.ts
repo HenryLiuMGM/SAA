@@ -5,6 +5,8 @@
  */
 
 export const siteConfig = {
+  /** Canonical origin used for canonical URLs, sitemap and structured data. */
+  url: "https://www.speechacademyasiaupperthomson.com",
   brands: {
     primary: {
       name: "Speech Academy Asia Upper Thomson",
@@ -32,13 +34,19 @@ export const siteConfig = {
     emailHref:
       "mailto:admin@speechacademyasiaupperthomson.com?subject=Enquiry%20About%20Your%20Programmes",
     address: "215H Upper Thomson Rd, Singapore 574349",
+    /** Structured-data address parts; keep identical to the Google Business Profile. */
+    streetAddress: "215H Upper Thomson Rd",
+    postalCode: "574349",
+    /** Pin of the Google Business listing (from its Maps embed). */
+    geo: { latitude: 1.352442, longitude: 103.834904 },
     nearestMrt: "Upper Thomson (TEL)",
     mapsUrl:
       "https://www.google.com/maps/search/?api=1&query=215H+Upper+Thomson+Rd+Singapore+574349",
     /** Keyless Google Maps embed of the centre listing (SEO plan 2.5). */
     mapEmbedUrl:
       "https://www.google.com/maps?q=Speech+Academy+Asia+Upper+Thomson,+215H+Upper+Thomson+Rd,+Singapore+574349&z=16&output=embed",
-    /** Nearby estates (SEO plan 2.4); client to confirm wording. */
+    /** Nearby estates (SEO plan 2.4); client to confirm. Also used as schema areaServed. */
+    nearbyAreas: ["Upper Thomson", "Bishan", "Sin Ming", "Marymount", "Ang Mo Kio"],
     serviceAreas:
       "Serving families in Upper Thomson, Bishan, Sin Ming, Marymount and Ang Mo Kio.",
     /** Centre opening hours from live site footer */

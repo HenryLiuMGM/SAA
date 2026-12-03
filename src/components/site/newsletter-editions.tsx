@@ -108,7 +108,8 @@ function EditionCard({
               ? "(max-width: 768px) 100vw, 55vw"
               : "(max-width: 768px) 100vw, 33vw"
           }
-          priority={featured}
+          loading={featured ? "eager" : "lazy"}
+          fetchPriority={featured ? "high" : "auto"}
         />
       </div>
       <div
