@@ -17,14 +17,14 @@ export function SiteFooter() {
   const legalGroup = footerLinkGroups.find((g) => g.title === "Legal");
 
   return (
-    <footer className="relative mt-auto overflow-hidden rounded-t-[40px] bg-wine text-white sm:rounded-t-[56px]">
+    <footer className="relative z-10 -mt-10 overflow-hidden rounded-t-[40px] bg-wine text-white sm:-mt-14 sm:rounded-t-[56px]">
       <div
         aria-hidden
         className="blob -top-40 -right-40 size-[520px] opacity-60"
         style={{ "--blob-color": "var(--brand)" } as CSSProperties}
       />
-      <div className="shell relative grid gap-12 pt-16 pb-10 sm:pt-20 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr] lg:gap-10">
-        <div className="space-y-6">
+      <div className="shell relative grid grid-cols-2 gap-x-6 gap-y-12 pt-16 pb-10 sm:pt-20 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr] lg:gap-10">
+        <div className="col-span-2 space-y-6 lg:col-span-1">
           <div className="inline-flex rounded-full bg-white px-5 py-3">
             <DualLogo size="header" />
           </div>
@@ -69,7 +69,7 @@ export function SiteFooter() {
           </ul>
         </div>
 
-        <div>
+        <div className="col-span-2 lg:col-span-1">
           <h2 className="mb-4 font-heading text-[18px] font-semibold tracking-[-0.01em] text-white">
             Visit us
           </h2>

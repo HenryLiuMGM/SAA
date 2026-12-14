@@ -15,6 +15,8 @@ type EnquireCtaProps = {
   className?: string;
   /** Adds the round arrow chip at the end of the pill. */
   withArrow?: boolean;
+  /** Runs on click, e.g. to close the mobile menu. */
+  onNavigate?: () => void;
 };
 
 export function EnquireCta({
@@ -24,6 +26,7 @@ export function EnquireCta({
   size = "default",
   className,
   withArrow = false,
+  onNavigate,
 }: EnquireCtaProps) {
   let href = "/contact-us#enquire";
 
@@ -43,6 +46,7 @@ export function EnquireCta({
               programme: programme ?? null,
               href,
             });
+            onNavigate?.();
           }}
         />
       }

@@ -257,6 +257,7 @@
 
 .kicker::before {
   content: "";
+  flex-shrink: 0;
   width: 8px;
   height: 8px;
   border-radius: 999px;
@@ -349,6 +350,15 @@
   box-shadow: none;
 }
 
+/* ——— Select chevron (a data URI with spaces can't live in a utility class) ——— */
+
+.select-chevron {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%237e0d24' stroke-width='2.25'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-position: right 1rem center;
+  background-repeat: no-repeat;
+  background-size: 1.1rem;
+}
+
 /* ——— Marquee ——— */
 
 .marquee {
@@ -431,6 +441,17 @@ html.lenis body {
   pointer-events: none;
 }
 
+/* ——— Programme filter: follows the header, moves up when it tucks away ——— */
+
+.filter-bar {
+  top: calc(var(--header-h) - 4px);
+  transition: top 0.4s var(--ease-out-soft);
+}
+
+[data-header-tucked] .filter-bar {
+  top: 4px;
+}
+
 /* ——— Pinned horizontal showcase ——— */
 
 .hscroll {
@@ -439,14 +460,18 @@ html.lenis body {
 
 @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
   .hscroll {
-    height: var(--hscroll-height, auto);
+    /* one screen + however far the track overflows (its side padding included) */
+    height: calc(
+      100svh + max(0px, var(--track-length) + 2 * max(40px, (100vw - 1320px) / 2) - 100vw)
+    );
   }
 
   .hscroll__stage {
     position: sticky;
     top: 0;
     height: 100svh;
-    overflow: hidden;
+    /* clip, not hidden: focusing the last card must not scroll this box sideways */
+    overflow: clip;
     display: flex;
     flex-direction: column;
     justify-content: center;

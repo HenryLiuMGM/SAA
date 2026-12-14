@@ -3,10 +3,10 @@
 import {
   motion,
   useMotionValueEvent,
-  useReducedMotion,
   useScroll,
 } from "motion/react";
-import { useState } from "react";
+import { usePrefersReducedMotion } from "@/hooks/use-prefers-reduced-motion";
+import { useEffect, useState } from "react";
 import { DualLogo } from "@/components/site/dual-logo";
 import { EnquireCta } from "@/components/site/enquire-cta";
 import { MobileNav } from "@/components/site/mobile-nav";
@@ -19,7 +19,7 @@ import { cn } from "@/lib/utils";
  */
 export function SiteHeader() {
   const { scrollY } = useScroll();
-  const reduce = useReducedMotion();
+  const reduce = usePrefersReducedMotion();
   const [hidden, setHidden] = useState(false);
   const [raised, setRaised] = useState(false);
 
@@ -31,12 +31,22 @@ export function SiteHeader() {
     setHidden(latest > 320 && delta > 0);
   });
 
+  const tucked = hidden && !reduce;
+
+  // Lets other sticky bars (programme filter) slide into the freed space.
+  useEffect(() => {
+    const root = document.documentElement;
+    root.toggleAttribute("data-header-tucked", tucked);
+    return () => root.removeAttribute("data-header-tucked");
+  }, [tucked]);
+
   return (
     <motion.header
       className="pointer-events-none fixed inset-x-0 top-0 z-[200] flex h-[var(--header-h)] items-center"
       initial={false}
-      animate={{ y: hidden && !reduce ? "-110%" : "0%" }}
+      animate={{ y: tucked ? "-170%" : "0%" }}
       transition={{ type: "spring", stiffness: 380, damping: 36 }}
+      onFocusCapture={() => setHidden(false)}
     >
       <div
         className={cn(

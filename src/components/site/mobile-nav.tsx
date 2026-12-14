@@ -111,6 +111,8 @@ export function MobileNav() {
   const pathname = usePathname();
   const panelId = useId();
   const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const openButtonRef = useRef<HTMLButtonElement>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
   const items = getPrimaryNav();
   const lenis = useLenis();
 
@@ -122,7 +124,29 @@ export function MobileNav() {
     lenis?.stop();
 
     function onKeyDown(event: KeyboardEvent) {
-      if (event.key === "Escape") setOpen(false);
+      if (event.key === "Escape") {
+        setOpen(false);
+        openButtonRef.current?.focus();
+        return;
+      }
+      if (event.key !== "Tab" || !dialogRef.current) return;
+      // Keep Tab inside the open menu.
+      const focusable = dialogRef.current.querySelectorAll<HTMLElement>("a[href], button");
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last?.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first?.focus();
+      }
+    }
+
+    // The menu is hidden from lg up, so never leave the page locked behind it.
+    const desktop = window.matchMedia("(min-width: 1024px)");
+    function onDesktop() {
+      if (desktop.matches) setOpen(false);
     }
 
     try {
@@ -132,10 +156,12 @@ export function MobileNav() {
     }
 
     document.addEventListener("keydown", onKeyDown);
+    desktop.addEventListener("change", onDesktop);
     return () => {
       document.body.style.overflow = previousOverflow;
       lenis?.start();
       document.removeEventListener("keydown", onKeyDown);
+      desktop.removeEventListener("change", onDesktop);
     };
   }, [open, lenis]);
 
@@ -144,6 +170,7 @@ export function MobileNav() {
       {open ? (
         <motion.div
           key="mobile-menu"
+          ref={dialogRef}
           id={panelId}
           role="dialog"
           aria-modal="true"
@@ -162,7 +189,10 @@ export function MobileNav() {
               type="button"
               className="grid size-12 place-items-center rounded-full bg-white text-wine shadow-[0_10px_24px_-12px_rgb(126_13_36/0.5)]"
               aria-label="Close menu"
-              onClick={() => setOpen(false)}
+              onClick={() => {
+                setOpen(false);
+                openButtonRef.current?.focus();
+              }}
             >
               <span aria-hidden className="relative block size-4">
                 <span className="absolute top-1/2 left-0 h-0.5 w-4 -translate-y-1/2 rotate-45 rounded-full bg-current" />
@@ -189,7 +219,7 @@ export function MobileNav() {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0, transition: { delay: 0.35, type: "spring", stiffness: 260, damping: 26 } }}
           >
-            <EnquireCta className="w-full" label="Enquire now" size="lg" withArrow />
+            <EnquireCta className="w-full" label="Enquire now" size="lg" withArrow onNavigate={() => setOpen(false)} />
             <div className="grid grid-cols-2 gap-3">
               <a
                 href={buildWhatsAppUrl()}
@@ -217,6 +247,7 @@ export function MobileNav() {
   return (
     <div className="lg:hidden">
       <button
+        ref={openButtonRef}
         type="button"
         className="group grid size-11 place-items-center rounded-full bg-wine text-white transition-transform duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:scale-105 active:scale-95"
         aria-expanded={open}

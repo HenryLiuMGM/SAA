@@ -18,7 +18,7 @@ export function isActivePath(pathname: string, href?: string) {
 const PILL_SPRING = { type: "spring", stiffness: 420, damping: 34 } as const;
 
 const linkClass =
-  "relative z-10 inline-flex h-10 items-center gap-1 rounded-full px-4 text-[15px] font-medium text-cocoa transition-colors duration-200 hover:text-wine focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/40";
+  "relative z-10 inline-flex h-10 items-center gap-1 rounded-full px-2.5 text-[14px] font-medium whitespace-nowrap text-cocoa transition-colors duration-200 hover:text-wine xl:px-4 xl:text-[15px] focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/40";
 
 /** Petal pill that glides between links under the pointer. */
 function HoverPill({ show, layoutId }: { show: boolean; layoutId: string }) {
@@ -81,7 +81,6 @@ function NavGroup({
         className={cn(linkClass, (open || childActive) && "text-wine")}
         aria-expanded={open}
         aria-controls={menuId}
-        aria-haspopup="true"
         onClick={() => setOpen((value) => !value)}
       >
         <HoverPill show={hovered || open} layoutId={pillId} />
@@ -98,7 +97,6 @@ function NavGroup({
         {open ? (
           <motion.div
             id={menuId}
-            role="menu"
             initial={{ opacity: 0, scale: 0.92, y: -6 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: -4 }}
@@ -112,7 +110,6 @@ function NavGroup({
                 <Link
                   key={child.label}
                   href={child.href}
-                  role="menuitem"
                   className={cn(
                     "block rounded-[14px] px-4 py-3 text-[15px] font-medium text-cocoa transition-colors hover:bg-petal hover:text-wine",
                     active && "bg-petal text-wine",
