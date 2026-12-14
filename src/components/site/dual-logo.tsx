@@ -16,8 +16,6 @@ export function DualLogo({
   priority = false,
 }: DualLogoProps) {
   const isHeader = size === "header";
-  const saaHeight = isHeader ? 48 : 56;
-  const maaHeight = isHeader ? 44 : 52;
 
   const saaSrc = isHeader
     ? siteConfig.brands.primary.logoSrc
@@ -27,7 +25,7 @@ export function DualLogo({
     <Link
       href="/"
       className={cn(
-        "inline-flex items-center gap-4 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 sm:gap-5",
+        "inline-flex items-center gap-2 rounded-md min-[375px]:gap-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 sm:gap-5",
         !isHeader && "focus-visible:ring-offset-foreground",
         className,
       )}
@@ -36,8 +34,8 @@ export function DualLogo({
       <Image
         src={saaSrc}
         alt={siteConfig.brands.primary.logoAlt}
-        width={isHeader ? 160 : 180}
-        height={saaHeight}
+        width={isHeader ? 114 : 132}
+        height={isHeader ? 48 : 56}
         className={cn(
           "h-10 w-auto object-contain sm:h-12",
           !isHeader && "h-12 sm:h-14",
@@ -55,8 +53,8 @@ export function DualLogo({
       <Image
         src={siteConfig.brands.partner.logoSrc}
         alt={siteConfig.brands.partner.logoAlt}
-        width={isHeader ? 140 : 160}
-        height={maaHeight}
+        width={isHeader ? 92 : 101}
+        height={isHeader ? 44 : 48}
         className={cn(
           "h-9 w-auto object-contain sm:h-11",
           !isHeader && "h-11 sm:h-12",

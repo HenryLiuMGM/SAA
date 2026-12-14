@@ -21,7 +21,7 @@ export function WhatsAppFab({ className, programme }: WhatsAppFabProps) {
       return buildWhatsAppUrl({ programme: programme ?? fromQuery });
     } catch (error) {
       logError("WhatsAppFab.buildUrl", error);
-      return "/#contact";
+      return "/contact-us";
     }
   }, [programme, searchParams]);
 
@@ -36,11 +36,12 @@ export function WhatsAppFab({ className, programme }: WhatsAppFabProps) {
         });
       }}
       className={cn(
-        "fixed bottom-5 right-5 z-50 inline-flex h-12 min-h-12 items-center gap-2 rounded-pill bg-[#25D366] px-4 text-sm font-semibold text-white shadow-[0_8px_20px_rgba(0,0,0,0.12)] transition hover:brightness-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
+        "fixed right-4 bottom-4 z-50 inline-flex h-12 min-h-12 w-12 items-center justify-center gap-2 rounded-full bg-[#1f9e55] sm:w-auto sm:pr-5 sm:pl-4 text-[14px] font-semibold text-white shadow-[0_18px_40px_-18px_rgba(31,158,85,0.7)] transition-[transform,background-color] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-0.5 hover:bg-[#188a49] sm:right-6 sm:bottom-6",
         className,
       )}
       aria-label="WhatsApp Us"
       data-track-location="whatsapp-fab"
+      data-fab
     >
       <MessageCircle className="size-5" aria-hidden />
       <span className="hidden sm:inline">WhatsApp</span>

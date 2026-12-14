@@ -1,23 +1,25 @@
 import type { Metadata } from "next";
-import { Playfair_Display, Quicksand } from "next/font/google";
+import { Figtree, Fraunces } from "next/font/google";
 import { GoogleTagManager } from "@next/third-parties/google";
 import { Suspense } from "react";
 import { SiteAnalytics } from "@/components/site/analytics";
+import { SiteLoader } from "@/components/site/site-loader";
 import { GTM_ID } from "@/lib/analytics";
 import { homeSeo, SHARE_IMAGE, SITE_NAME } from "@/lib/seo";
 import { siteConfig } from "@/lib/site";
 import "./globals.css";
 
-const playfair = Playfair_Display({
-  variable: "--font-playfair",
+const fraunces = Fraunces({
+  variable: "--font-fraunces",
   subsets: ["latin"],
-  weight: ["600", "700"],
+  axes: ["SOFT", "WONK", "opsz"],
+  display: "swap",
 });
 
-const quicksand = Quicksand({
-  variable: "--font-quicksand",
+const figtree = Figtree({
+  variable: "--font-figtree",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -41,10 +43,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${playfair.variable} ${quicksand.variable} h-full antialiased`}
+      className={`${fraunces.variable} ${figtree.variable} h-full antialiased`}
     >
       {GTM_ID ? <GoogleTagManager gtmId={GTM_ID} /> : null}
       <body className="flex min-h-full flex-col font-sans">
+        <SiteLoader />
         {children}
         <Suspense fallback={null}>
           <SiteAnalytics />

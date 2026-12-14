@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { PageTransition } from "@/components/editorial/page-transition";
 import { JsonLd } from "@/components/site/json-ld";
 import { ProgrammeDetail } from "@/components/site/programme-detail";
 import { logInfo } from "@/lib/logger";
@@ -56,7 +57,9 @@ export default async function ProgrammePage({ params }: ProgrammePageProps) {
   return (
     <>
       <JsonLd data={courseJsonLd(programme)} />
-      <ProgrammeDetail programme={programme} />
+      <PageTransition>
+        <ProgrammeDetail programme={programme} />
+      </PageTransition>
     </>
   );
 }

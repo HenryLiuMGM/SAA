@@ -12,8 +12,6 @@ export const insideStoryPageCopy = {
     "Newsletters, holiday programme highlights and centre news from Speech Academy Asia Upper Thomson, with the latest edition always at the top.",
 } as const;
 
-export type NewsletterEditionStatus = "available" | "coming-soon";
-
 export type NewsletterEdition = {
   id: string;
   title: string;
@@ -24,11 +22,8 @@ export type NewsletterEdition = {
   coverSrc: string;
   coverAlt: string;
   isCurrent: boolean;
-  status: NewsletterEditionStatus;
-  /** Webpage or story URL when published */
-  href?: string;
-  /** PDF download when offered — label clearly as PDF in UI */
-  pdfHref?: string;
+  /** Two photos shown inside the edition. */
+  photos: readonly { src: string; alt: string }[];
 };
 
 export const newsletterEditions: NewsletterEdition[] = [
@@ -39,10 +34,13 @@ export const newsletterEditions: NewsletterEdition[] = [
     sortKey: "2026-09",
     excerpt:
       "A special edition featuring our September Holiday Workshops, student experiences and what's next at the centre.",
-    coverSrc: "/images/site/joyful-classroom-presentation.png",
-    coverAlt: "Classroom presentation moment illustrating the September newsletter",
+    coverSrc: "/images/site/discover-our-story-2.webp",
+    coverAlt: "Students presenting on stage at a centre showcase",
     isCurrent: true,
-    status: "coming-soon",
+    photos: [
+      { src: "/images/site/whatsapp-image-2026-10-21-at-1-06-47-pm-1.jpeg", alt: "A learner presenting to classmates around the room" },
+      { src: "/images/site/whatsapp-image-2026-10-21-at-1-06-42-pm-1.jpeg", alt: "A learner writing on the whiteboard in front of the class" },
+    ],
   },
   {
     id: "jul-2026",
@@ -51,10 +49,13 @@ export const newsletterEditions: NewsletterEdition[] = [
     sortKey: "2026-07",
     excerpt:
       "Two programmes. Six days of learning, expression and confident speaking.",
-    coverSrc: "/images/site/collaborative-classroom-learning-duo.png",
-    coverAlt: "Collaborative classroom learning for the June holidays edition",
+    coverSrc: "/images/site/discover-our-story-3.webp",
+    coverAlt: "A row of smiling learners waiting for their turn",
     isCurrent: false,
-    status: "coming-soon",
+    photos: [
+      { src: "/images/site/whatsapp-image-2026-10-21-at-1-06-53-pm-1.jpeg", alt: "Three learners listening during a class discussion" },
+      { src: "/images/site/whatsapp-image-2026-10-21-at-1-06-50-pm-2.jpeg", alt: "Two learners practising a conversation" },
+    ],
   },
   {
     id: "mar-2026",
@@ -63,10 +64,13 @@ export const newsletterEditions: NewsletterEdition[] = [
     sortKey: "2026-03",
     excerpt:
       "Celebrating our students' growth, recent activities and highlights from the term.",
-    coverSrc: "/images/site/confident-classroom-presentation.png",
-    coverAlt: "Confident classroom presentation for the Passage of Hope edition",
+    coverSrc: "/images/site/vibrant-left.webp",
+    coverAlt: "Two learners on stage with their speaking trophies",
     isCurrent: false,
-    status: "coming-soon",
+    photos: [
+      { src: "/images/site/vibrant-journey-bottom-right.webp", alt: "Learners posing with their notes before a showcase" },
+      { src: "/images/site/whatsapp-image-2026-10-21-at-1-06-45-pm.jpeg", alt: "An educator explaining an idea at the whiteboard" },
+    ],
   },
 ];
 
@@ -86,4 +90,12 @@ export function getArchiveEditions(
   return editions
     .filter((edition) => edition.id !== current?.id)
     .sort((a, b) => b.sortKey.localeCompare(a.sortKey));
+}
+
+export function getEdition(id: string): NewsletterEdition | undefined {
+  return newsletterEditions.find((edition) => edition.id === id);
+}
+
+export function editionHref(edition: NewsletterEdition): string {
+  return `/the-inside-story/${edition.id}`;
 }

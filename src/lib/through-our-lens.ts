@@ -37,8 +37,9 @@ export type LensMediaItem = {
   featured?: boolean;
 };
 
-function youtubePoster(id: string) {
-  return `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+/** Full-size poster; unlike hqdefault it has no black bars. */
+export function getYoutubePoster(id: string) {
+  return `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`;
 }
 
 export const lensMediaItems: LensMediaItem[] = [
@@ -46,11 +47,11 @@ export const lensMediaItems: LensMediaItem[] = [
     id: "students-on-air-sep-2026",
     type: "video",
     category: "highlights",
-    title: "Students On Air · September Holidays 2026",
+    title: "Students On Air",
     dateLabel: "Sep 2026",
     caption:
-      "Holiday programme highlight — student emcees, a junior reporter and a radio DJ introduce creative writing and Silat sessions on camera.",
-    imageSrc: youtubePoster("24_cmrLDiR4"),
+      "Student emcees, a junior reporter and a radio DJ introduce creative writing and Silat sessions on camera.",
+    imageSrc: getYoutubePoster("24_cmrLDiR4"),
     imageAlt: "Students hosting an on-air holiday programme segment",
     videoUrl: "https://www.youtube.com/watch?v=24_cmrLDiR4",
     youtubeId: "24_cmrLDiR4",
@@ -59,10 +60,10 @@ export const lensMediaItems: LensMediaItem[] = [
     id: "national-day-aug-2026",
     type: "video",
     category: "highlights",
-    title: "Happy National Day, Singapore! · August 2026",
+    title: "Happy National Day, Singapore!",
     dateLabel: "Aug 2026",
     caption:
-      "Featured event — National Day celebration with students dancing together at the Upper Thomson centre.",
+      "Students dance together to celebrate National Day at the Upper Thomson centre.",
     imageSrc: "/images/site/independence-day-dance.jpg",
     imageAlt: "Students dancing during a National Day celebration",
     videoUrl: "https://www.youtube.com/watch?v=VtnWYdGDMkM",
@@ -73,10 +74,10 @@ export const lensMediaItems: LensMediaItem[] = [
     id: "voices-debate-jun-2026",
     type: "video",
     category: "showcase",
-    title: "Voices in Action · Debate",
+    title: "Voices in Action: Debate",
     dateLabel: "Jun 2026",
     caption:
-      "June showcase — live debate on whether homework should be banned, presented before parents, teachers and judges.",
+      "A live debate at the June showcase on whether homework should be banned, presented before parents, teachers and judges.",
     imageSrc: "/images/site/thumbnail-debate-4.png",
     imageAlt: "Students presenting debate points on stage",
     videoUrl: "https://www.youtube.com/shorts/OWnoSNIUfJE",
@@ -86,10 +87,10 @@ export const lensMediaItems: LensMediaItem[] = [
     id: "voices-reporter-jun-2026",
     type: "video",
     category: "showcase",
-    title: "Voices in Action · Reporter",
+    title: "Voices in Action: Reporter",
     dateLabel: "Jun 2026",
     caption:
-      "June showcase — young reporters deliver a news segment with focus, expression and confidence.",
+      "Young reporters deliver a news segment at the June showcase with focus, expression and confidence.",
     imageSrc: "/images/site/june-showcase-2026-thumbnail.jpg",
     imageAlt: "Young reporters presenting a news segment on stage",
     videoUrl: "https://www.youtube.com/shorts/ZNwf-US7xcc",
@@ -99,10 +100,10 @@ export const lensMediaItems: LensMediaItem[] = [
     id: "voices-storytelling-jun-2026",
     type: "video",
     category: "showcase",
-    title: "Voices in Action · Storytelling",
+    title: "Voices in Action: Storytelling",
     dateLabel: "Jun 2026",
     caption:
-      "June showcase — storytellers perform The Lost Backpack for parents and judges.",
+      "Storytellers perform The Lost Backpack for parents and judges at the June showcase.",
     imageSrc: "/images/site/upp-cover-reel.png",
     imageAlt: "Students performing a storytelling piece on stage",
     videoUrl: "https://www.youtube.com/shorts/Nf2qtiVwpgQ",

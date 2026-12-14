@@ -96,18 +96,17 @@ export type NavItem = {
 export function getPrimaryNav(): NavItem[] {
   const items: NavItem[] = [
     { label: "Home", href: "/" },
-    /** Placeholder `#` while standalone pages are paused — avoids section jumps. */
-    { label: "Our Programmes", href: "#" },
+    { label: "Our Programmes", href: "/our-programmes" },
     {
       label: "Inside Our World",
       children: [
-        { label: "About Us", href: "#" },
-        { label: "The Inside Story", href: "#" },
-        { label: "Through Our Lens", href: "#" },
+        { label: "About Us", href: "/about-us" },
+        { label: "The Inside Story", href: "/the-inside-story" },
+        { label: "Through Our Lens", href: "/through-our-lens" },
       ],
     },
-    { label: "Getting Started", href: "#" },
-    { label: "Contact Us", href: "#" },
+    { label: "Getting Started", href: "/getting-started" },
+    { label: "Contact Us", href: "/contact-us" },
   ];
 
   if (siteConfig.holidayProgrammesEnabled) {
@@ -134,15 +133,15 @@ export const footerLinkGroups = [
       { label: "DSA Coaching", href: "/programmes/dsa-coaching-primary" },
       { label: "Junior Literacy", href: "/programmes/junior-literacy" },
       { label: "FutureReady Leaders", href: "/programmes/futureready-leaders" },
-      { label: "All programmes", href: "/#programmes" },
+      { label: "All programmes", href: "/our-programmes" },
     ],
   },
   {
     title: "Inside Our World",
     links: [
-      { label: "About Us", href: "#" },
-      { label: "The Inside Story", href: "#" },
-      { label: "Through Our Lens", href: "#" },
+      { label: "About Us", href: "/about-us" },
+      { label: "The Inside Story", href: "/the-inside-story" },
+      { label: "Through Our Lens", href: "/through-our-lens" },
     ],
   },
   {
