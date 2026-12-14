@@ -15,21 +15,16 @@ export function ContactPage() {
       <section className="ed-container pt-14 pb-14 sm:pt-20 sm:pb-20">
         <div className="grid lg:grid-cols-[1.25fr_1fr] lg:items-center lg:gap-20">
           <div>
-            <p className="ed-kicker hero-fade mb-6" style={{ "--d": "0ms" } as CSSProperties}>
-              Contact us
-            </p>
             <Lines
               as="h1"
               mode="hero"
               className="ed-display text-[clamp(2.75rem,7vw,6.5rem)] text-ink"
               lines={[
-                "Lorem ipsum",
                 <>
-                  dolor sit{" "}
+                  Contact{" "}
                   <Scribble auto delay={900}>
-                    amet
+                    us
                   </Scribble>
-                  .
                 </>,
               ]}
             />

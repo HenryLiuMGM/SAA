@@ -13,6 +13,8 @@ import {
 
 type Visual = {
   audience: string;
+  /** Tailwind object-position for tight crops. */
+  position?: string;
   image: { src: string; alt: string };
 };
 
@@ -25,28 +27,30 @@ export const categoryVisuals: Record<ProgrammeCategoryId, Visual> = {
     },
   },
   "confident-communicators": {
-    audience: "Ages 5 – adult",
+    audience: "Ages 6 – 19",
     image: {
       src: "/images/site/discover-our-story-2.webp",
       alt: "Students presenting at the June showcase",
     },
   },
   "academic-growth": {
-    audience: "Primary & secondary",
+    audience: "Primary – Junior College",
     image: {
       src: "/images/site/whatsapp-image-2026-10-21-at-1-06-45-pm.jpeg",
       alt: "An educator explaining an idea at the whiteboard",
     },
   },
   "talent-milestones": {
-    audience: "Milestone preparation",
+    audience: "Primary 1 and up",
+    position: "object-[50%_20%]",
     image: {
       src: "/images/site/vibrant-left.webp",
       alt: "Two learners on stage with their speaking trophies",
     },
   },
   "future-skills": {
-    audience: "Teens & adults",
+    audience: "Ages 7 – adult",
+    position: "object-[50%_45%]",
     image: {
       src: "/images/site/vibrant-journey-bottom-right.webp",
       alt: "Learners posing with their notes before a showcase",
@@ -143,7 +147,7 @@ export function getProgrammePhoto(programme: ProgrammeRecord): Visual["image"] {
   return programmePhotos[programme.slug] ?? programme.image;
 }
 
-/** Frame shapes cycled across cards so the rail feels hand-arranged. */
+/** Frame shapes cycled across cards so a page feels hand-arranged. */
 export const frameShapes = [
   "rounded-[32px] rounded-tr-[160px]",
   "pebble-arch",
@@ -151,13 +155,40 @@ export const frameShapes = [
   "rounded-[160px_32px_160px_32px]",
 ] as const;
 
+/** Compact age labels; the full `suitableFor` text stays on each programme page. */
+const shortAges: Record<string, string> = {
+  playgroup: "18 months – 2 years",
+  "6sense-mandarin": "18 months – 7 years",
+  "junior-literacy": "Ages 2 – 6",
+  "p1-preparatory": "Ages 5 – 6",
+  "public-speaking-english-junior": "Age 6",
+  "public-speaking-english-intermediate": "Ages 7 – 12",
+  "public-speaking-english-advanced": "Ages 13 – 16",
+  "public-speaking-young-adults": "Ages 17 – 19",
+  "public-speaking-chinese": "Ages 7 – 16",
+  "academic-enrichment-subject-coaching": "Primary – Junior College",
+  "psle-secondary-english-oral": "Ages 9 – 16",
+  "dsa-coaching-primary": "Primary 5 – 6",
+  "dsa-coaching-secondary": "Secondary 3 – 4",
+  "trinity-communication-skills": "Ages 7 and up",
+  "national-youth-orator-championship": "Primary 1 and up",
+  "futureready-leaders": "Ages 7 – 16",
+  "marketing-minds": "Ages 13 – adult",
+};
+
+/** Pathways with every programme in them, for the homepage directory. */
 export function getPathwayCards() {
-  return programmeCategories.map((category, index) => ({
+  return programmeCategories.map((category) => ({
     id: category.id,
     title: category.title,
     href: `/our-programmes#${category.id}`,
-    count: getProgrammesByCategory(category.id).length,
-    shape: frameShapes[index % frameShapes.length],
+    programmes: getProgrammesByCategory(category.id).map((programme) => ({
+      slug: programme.slug,
+      // "Marketing Minds: Branding, …" reads better here without its subtitle.
+      name: programme.title.split(":")[0],
+      ages: shortAges[programme.slug] ?? programme.suitableFor,
+      image: getProgrammePhoto(programme),
+    })),
     ...categoryVisuals[category.id],
   }));
 }

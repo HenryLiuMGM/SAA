@@ -227,24 +227,6 @@
   text-wrap: pretty;
 }
 
-.ed-kicker {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 14px;
-  font-weight: 600;
-  letter-spacing: 0.01em;
-  color: var(--ink-soft);
-}
-
-.ed-kicker::before {
-  content: "";
-  width: 7px;
-  height: 7px;
-  border-radius: 999px;
-  background: var(--brand);
-}
-
 .ed-body {
   color: var(--ink-soft);
   max-width: 60ch;
@@ -329,6 +311,18 @@
 
 .hero-copy {
   padding-top: 28px;
+}
+
+.hero-title {
+  font-size: clamp(2.75rem, 6vw, 6rem);
+}
+
+.hero-lede {
+  margin-top: 24px;
+}
+
+.hero-actions {
+  margin-top: 28px;
 }
 
 .hero-figure {
@@ -420,8 +414,9 @@
     display: flex;
     flex-direction: column;
     justify-content: center;
-    min-height: clamp(600px, calc(100svh - var(--header-h)), 860px);
-    padding-block: 32px;
+    /* Fills the first screen exactly; gaps and type flex with its height. */
+    min-height: max(500px, calc(100svh - var(--header-h)));
+    padding-block: clamp(16px, 3svh, 40px);
   }
 
   .hero-hill {
@@ -437,6 +432,18 @@
     padding-top: 0;
   }
 
+  .hero-title {
+    font-size: clamp(3rem, min(6.2vw, 11svh), 6.5rem);
+  }
+
+  .hero-lede {
+    margin-top: clamp(14px, 2.8svh, 28px);
+  }
+
+  .hero-actions {
+    margin-top: clamp(18px, 3.8svh, 40px);
+  }
+
   .hero-figure {
     /* eased out past the text column so the pair fills the width */
     --speaker: min(47vw, 740px, calc((100svh - var(--header-h)) * 0.88));
@@ -448,11 +455,19 @@
 
   .hero-facts {
     width: min(42%, 440px);
-    margin: 40px 0 0;
-    padding: 22px 0 0;
+    margin: clamp(20px, 4.2svh, 48px) 0 0;
+    padding: clamp(14px, 2.2svh, 22px) 0 0;
     border-top: 1px solid var(--line);
     border-bottom: 0;
     background: none;
+  }
+}
+
+/* Tall, wide monitors: let the speaker grow outwards, away from the text. */
+@media (min-width: 1800px) and (min-height: 1000px) {
+  .hero-figure {
+    --speaker: min(42vw, 920px, calc((100svh - var(--header-h)) * 0.88));
+    right: calc(700px - var(--speaker));
   }
 }
 
@@ -525,6 +540,9 @@
   /* room for descenders and scribble marks inside the mask */
   padding-block: 0.24em;
   margin-block: -0.24em;
+  /* and for marks that run slightly past the first or last letter */
+  padding-inline: 0.12em;
+  margin-inline: -0.12em;
 }
 
 /* adjoining negative margins collapse, so take both lines' padding back here */
@@ -747,34 +765,6 @@
   .parallax-layer,
   .journey-fill {
     transform: none !important;
-  }
-}
-
-/* Horizontal rail */
-.rail {
-  display: flex;
-  gap: clamp(14px, 1.8vw, 24px);
-  overflow-x: auto;
-  overscroll-behavior-x: contain;
-  scroll-snap-type: x mandatory;
-  scroll-padding-inline: var(--gutter);
-  padding-inline: var(--gutter);
-  scrollbar-width: none;
-}
-
-.rail::-webkit-scrollbar {
-  display: none;
-}
-
-.rail > * {
-  scroll-snap-align: start;
-  flex: 0 0 auto;
-}
-
-@media (min-width: 1448px) {
-  .rail {
-    padding-inline: calc((100% - 1320px) / 2);
-    scroll-padding-inline: calc((100% - 1320px) / 2);
   }
 }
 

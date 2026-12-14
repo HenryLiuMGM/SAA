@@ -20,18 +20,15 @@ export function ProgrammesPage() {
     <>
       <section className="ed-container grid gap-12 pt-14 pb-16 sm:pt-20 sm:pb-24 lg:grid-cols-[1.25fr_1fr] lg:items-end lg:gap-20">
         <div>
-          <p className="ed-kicker hero-fade mb-6" style={{ "--d": "0ms" } as CSSProperties}>
-            Our programmes
-          </p>
           <Lines
             as="h1"
             mode="hero"
             className="ed-display text-[clamp(2.75rem,7vw,6.5rem)] text-ink"
             lines={[
-              "Lorem ipsum",
-              <>
-                dolor sit <Scribble variant="circle" auto delay={900}>amet</Scribble>.
-              </>,
+              "Our",
+              <Scribble key="s" variant="underline" auto delay={900}>
+                programmes
+              </Scribble>,
             ]}
           />
           <p

@@ -30,14 +30,11 @@ export function HomeHero() {
 
       <div className="ed-container hero-layout">
         <div className="hero-copy">
-          <p className="ed-kicker hero-fade mb-5" style={delay(0)}>
-            Speech &amp; enrichment, Upper Thomson
-          </p>
           <Lines
             as="h1"
             id="hero-heading"
             mode="hero"
-            className="ed-display text-[clamp(2.75rem,6vw,6rem)] text-ink"
+            className="ed-display hero-title text-ink"
             lines={[
               "Lorem ipsum",
               <>
@@ -51,12 +48,12 @@ export function HomeHero() {
             ]}
           />
           <p
-            className="ed-body hero-fade mt-6 max-w-[44ch] text-[17px] leading-relaxed sm:text-[18px]"
+            className="ed-body hero-lede hero-fade max-w-[44ch] text-[17px] leading-relaxed sm:text-[18px]"
             style={delay(450)}
           >
             {loremSentence(16, 3)}
           </p>
-          <div className="hero-fade mt-7 flex flex-wrap items-center gap-2.5 sm:mt-9 sm:gap-3" style={delay(600)}>
+          <div className="hero-actions hero-fade flex flex-wrap items-center gap-2.5 sm:gap-3" style={delay(600)}>
             <Button
               render={<Link href="/our-programmes" />}
               nativeButton={false}

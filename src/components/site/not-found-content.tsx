@@ -14,19 +14,14 @@ const popularProgrammes =
 
 /** Branded 404 body (SEO plan 3.5): routes lost visitors to programmes, enquiry or WhatsApp. */
 export function NotFoundContent({
-  eyebrow = "Page not found",
   title = "Sorry, we couldn’t find that page.",
   description = "The link may be out of date, or the page may have moved. Here are some good places to continue.",
 }: {
-  eyebrow?: string;
   title?: string;
   description?: string;
 }) {
   return (
     <section className="ed-container py-20 sm:py-28">
-      <p className="ed-kicker hero-fade mb-6" style={{ "--d": "0ms" } as CSSProperties}>
-        {eyebrow}
-      </p>
       <Lines
         as="h1"
         mode="hero"

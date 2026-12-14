@@ -165,7 +165,7 @@ export function MenuOverlay({ open, onClose, pathname }: MenuOverlayProps) {
 
             <div className="flex flex-col gap-10 lg:pt-2">
               <motion.div {...fade(0.45)}>
-                <p className="ed-kicker mb-4">Programme pathways</p>
+                <p className="text-[14px] font-semibold text-ink-soft mb-4">Programme pathways</p>
                 <ul className="grid gap-1">
                   {programmeCategories.map((category) => (
                     <li key={category.id}>
@@ -183,7 +183,7 @@ export function MenuOverlay({ open, onClose, pathname }: MenuOverlayProps) {
 
               <motion.div {...fade(0.55)} className="grid gap-6 sm:grid-cols-2 lg:grid-cols-1">
                 <div>
-                  <p className="ed-kicker mb-3">Visit</p>
+                  <p className="text-[14px] font-semibold text-ink-soft mb-3">Visit</p>
                   <a
                     href={siteConfig.contact.mapsUrl}
                     target="_blank"
@@ -197,7 +197,7 @@ export function MenuOverlay({ open, onClose, pathname }: MenuOverlayProps) {
                   </p>
                 </div>
                 <div>
-                  <p className="ed-kicker mb-3">Talk to us</p>
+                  <p className="text-[14px] font-semibold text-ink-soft mb-3">Talk to us</p>
                   <a
                     href={buildWhatsAppUrl()}
                     target="_blank"

@@ -7,7 +7,7 @@ import { HomeHero } from "@/components/editorial/home-hero";
 import { ArrowRight, Sparkle } from "@/components/editorial/icons";
 import { Journey } from "@/components/editorial/journey";
 import { Lines } from "@/components/editorial/lines";
-import { ProgrammeRail } from "@/components/editorial/programme-rail";
+import { ProgrammeDirectory } from "@/components/editorial/programme-directory";
 import { Scribble } from "@/components/editorial/scribble";
 import { EnquireCta } from "@/components/site/enquire-cta";
 import { EnquiryForm } from "@/components/site/enquiry-form";
@@ -125,26 +125,23 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* Programme pathways rail */}
+      {/* All programmes, grouped by pathway */}
       <section
         id="programmes"
-        className="overflow-hidden rounded-[clamp(28px,4vw,56px)] bg-blush py-20 sm:py-28"
+        className="rounded-[clamp(28px,4vw,56px)] bg-blush py-20 sm:py-28"
         aria-labelledby="programmes-heading"
       >
-        <div className="ed-container mb-12 flex flex-wrap items-end justify-between gap-8 sm:mb-16">
+        <div className="ed-container mb-10 flex flex-wrap items-end justify-between gap-8 sm:mb-14">
           <div className="max-w-2xl">
-            <p className="ed-kicker mb-5">Programme pathways</p>
             <Lines
               id="programmes-heading"
               className="ed-display text-[clamp(2.4rem,5.4vw,4.75rem)] text-ink"
               lines={[
-                "Lorem ipsum dolor",
                 <>
-                  sit amet{" "}
+                  Our{" "}
                   <Scribble key="s" variant="swash">
-                    elit
+                    programmes
                   </Scribble>
-                  .
                 </>,
               ]}
             />
@@ -152,12 +149,22 @@ export function HomePage() {
           <div className="max-w-sm" suppressHydrationWarning data-reveal="fade">
             <p className="mb-5 text-[16px] leading-relaxed text-ink-soft">{loremSentence(18, 9)}</p>
             <Link href="/our-programmes" className="ed-link">
-              View all programmes
+              Compare in detail
               <ArrowRight className="size-4" />
             </Link>
           </div>
         </div>
-        <ProgrammeRail cards={cards} />
+        <div className="ed-container">
+          <ProgrammeDirectory cards={cards} />
+          <div
+            className="mt-10 flex flex-wrap items-center justify-center gap-x-6 gap-y-4 text-center sm:mt-12"
+            suppressHydrationWarning
+            data-reveal="fade"
+          >
+            <p className="text-[17px] text-ink">Not sure which programme fits?</p>
+            <EnquireCta label="Ask our team" />
+          </div>
+        </div>
       </section>
 
       {/* Approach: alternating editorial rows */}
@@ -222,18 +229,14 @@ export function HomePage() {
       >
         <div className="ed-container grid gap-14 lg:grid-cols-[1fr_1.15fr] lg:gap-24">
           <div className="lg:sticky lg:top-[calc(var(--header-h)+48px)] lg:self-start">
-            <p className="ed-kicker mb-5">Getting started</p>
             <Lines
               id="journey-heading"
               className="ed-display text-[clamp(2.4rem,5vw,4.5rem)] text-ink"
               lines={[
-                "Lorem ipsum",
-                <>
-                  <Scribble key="s" variant="circle">
-                    dolor
-                  </Scribble>{" "}
-                  sit.
-                </>,
+                "Getting",
+                <Scribble key="s" variant="circle">
+                  started
+                </Scribble>,
               ]}
             />
             <p className="ed-body mt-7" suppressHydrationWarning data-reveal="fade">
@@ -263,11 +266,10 @@ export function HomePage() {
       >
         <div className="mb-12 flex flex-wrap items-end justify-between gap-6 sm:mb-16">
           <div>
-            <p className="ed-kicker mb-5">Inside our world</p>
             <Lines
               id="world-heading"
               className="ed-display text-[clamp(2.2rem,4.6vw,4rem)] text-ink"
-              lines={["Ut enim ad minim"]}
+              lines={["Inside our world"]}
             />
           </div>
           <p
@@ -331,14 +333,12 @@ export function HomePage() {
       >
         <div className="ed-container grid gap-14 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
           <div>
-            <p className="ed-kicker mb-5">Enquire</p>
             <Lines
               id="contact-heading"
               className="ed-display text-[clamp(2.4rem,5vw,4.5rem)] text-ink"
               lines={[
-                "Lorem ipsum",
                 <>
-                  dolor sit <Scribble key="s">amet</Scribble>.
+                  Contact <Scribble key="s">us</Scribble>
                 </>,
               ]}
             />
