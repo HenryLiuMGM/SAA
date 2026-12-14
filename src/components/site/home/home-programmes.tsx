@@ -28,10 +28,11 @@ export function HomeProgrammes() {
   useEffect(() => {
     const groups = [...(listRef.current?.querySelectorAll("[data-pathway]") ?? [])];
     const observer = new IntersectionObserver(
-      (entries) => {
-        const entry = entries.find((item) => item.isIntersecting);
-        if (!entry) return;
-        setPathway(groups.indexOf(entry.target));
+      () => {
+        // Last heading above the line; the first pathway when none is yet.
+        const line = window.innerHeight * 0.4;
+        const passed = groups.filter((group) => group.getBoundingClientRect().top < line);
+        setPathway(Math.max(passed.length - 1, 0));
         setPointed(null);
       },
       { rootMargin: "-40% 0px -59% 0px" },
