@@ -774,3 +774,38 @@ html.lenis body {
     transform: none !important;
   }
 }
+
+/* Loading screen (components/site/site-loader.tsx). Hidden unless its script runs. */
+.site-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: none;
+  place-items: center;
+  overflow: hidden;
+  background: #fff;
+  cursor: pointer;
+  touch-action: none;
+  transition: opacity 0.45s ease;
+}
+
+.site-loader[data-state="playing"],
+.site-loader[data-state="leaving"] {
+  display: grid;
+}
+
+.site-loader[data-state="leaving"] {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.site-loader img {
+  width: min(88vw, 760px);
+  max-width: none;
+  height: auto;
+}
+
+/* Hold the hero entrance until the loading screen starts to clear. */
+.site-loader[data-state="playing"] ~ * :is(.hero-rise .line-inner, .hero-fade, .hero-zoom, .scribble--auto path) {
+  animation-play-state: paused;
+}
