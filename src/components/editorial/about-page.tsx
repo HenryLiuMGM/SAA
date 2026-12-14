@@ -47,6 +47,8 @@ const principles = [
   },
 ];
 
+const founder = { name: "Ming Yang Chan", title: "Founder & Director" };
+
 /** Placeholders until the client sends approved names, roles and portraits. */
 const team = [
   { tone: "blush", shape: "pebble-arch" },
@@ -176,8 +178,20 @@ export function AboutPage() {
         aria-labelledby="founder-heading"
       >
         <div className="relative mx-auto w-full max-w-[400px]">
-          <PortraitPlaceholder className="pebble-arch aspect-[4/5]" />
-          <Doodle variant="star" className="right-0 bottom-6 w-20 lg:-right-8 lg:w-24" />
+          <div
+            className="pebble-arch relative aspect-[4/5] overflow-hidden bg-[#fbe4e7]"
+            suppressHydrationWarning
+            data-reveal="curtain"
+          >
+            <Image
+              src="/images/site/ming-yang-chan.webp"
+              alt={`${founder.name}, ${founder.title}`}
+              fill
+              sizes="(min-width: 1024px) 400px, 90vw"
+              className="object-cover object-bottom"
+            />
+          </div>
+          <Doodle variant="burst" className="-top-2 right-2 w-16 lg:-right-4 lg:w-20" />
         </div>
         <div>
           <Lines
@@ -196,8 +210,8 @@ export function AboutPage() {
             <p>{loremParagraph(2, 15)}</p>
           </div>
           <p className="mt-8 border-t border-line pt-6 text-[16px] text-ink" suppressHydrationWarning data-reveal="fade">
-            <span className="block font-semibold">Founder’s name</span>
-            <span className="text-ink-soft">Title to be confirmed</span>
+            <span className="block font-display text-[1.5rem] leading-[1.2]">{founder.name}</span>
+            <span className="mt-1 block text-ink-soft">{founder.title}</span>
           </p>
         </div>
       </section>
