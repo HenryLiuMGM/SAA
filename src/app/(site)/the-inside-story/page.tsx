@@ -1,12 +1,17 @@
 import type { Metadata } from "next";
-import { redirect } from "next/navigation";
+import { InsideStoryPage } from "@/components/editorial/inside-story-page";
+import { PageTransition } from "@/components/editorial/page-transition";
 import { logInfo } from "@/lib/logger";
 import { insideStorySeo, pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata(insideStorySeo, "/the-inside-story");
 
-/** Temporarily paused — redirect home until the page ships again. */
-export default function TheInsideStoryPage() {
-  logInfo("the-inside-story.redirect", { to: "/" });
-  redirect("/");
+export default function Page() {
+  logInfo("the-inside-story.view", {});
+
+  return (
+    <PageTransition>
+      <InsideStoryPage />
+    </PageTransition>
+  );
 }

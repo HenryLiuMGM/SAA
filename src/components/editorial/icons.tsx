@@ -39,3 +39,15 @@ export function Sparkle({ className }: IconProps) {
     </svg>
   );
 }
+
+/** Rounded play triangle, nudged right so it looks centred in a circle. */
+export function PlayIcon({ className }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden focusable="false" className={className}>
+      <path
+        d="M8.2 5.4c0-1 1.1-1.6 2-1.1l9.6 6.4c.8.5.8 1.8 0 2.3l-9.6 6.5c-.9.6-2-.1-2-1.1V5.4Z"
+        fill="currentColor"
+      />
+    </svg>
+  );
+}

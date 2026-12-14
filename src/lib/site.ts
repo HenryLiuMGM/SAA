@@ -99,14 +99,13 @@ export function getPrimaryNav(): NavItem[] {
     { label: "Our Programmes", href: "/our-programmes" },
     {
       label: "Inside Our World",
-      // Standalone pages are still paused; these land on the homepage section.
       children: [
-        { label: "About Us", href: "/#our-world" },
-        { label: "The Inside Story", href: "/#our-world" },
-        { label: "Through Our Lens", href: "/#our-world" },
+        { label: "About Us", href: "/about-us" },
+        { label: "The Inside Story", href: "/the-inside-story" },
+        { label: "Through Our Lens", href: "/through-our-lens" },
       ],
     },
-    { label: "Getting Started", href: "/#getting-started" },
+    { label: "Getting Started", href: "/getting-started" },
     { label: "Contact Us", href: "/contact-us" },
   ];
 
@@ -140,9 +139,9 @@ export const footerLinkGroups = [
   {
     title: "Inside Our World",
     links: [
-      { label: "About Us", href: "/#our-world" },
-      { label: "The Inside Story", href: "/#our-world" },
-      { label: "Through Our Lens", href: "/#our-world" },
+      { label: "About Us", href: "/about-us" },
+      { label: "The Inside Story", href: "/the-inside-story" },
+      { label: "Through Our Lens", href: "/through-our-lens" },
     ],
   },
   {

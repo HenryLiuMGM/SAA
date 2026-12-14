@@ -41,7 +41,7 @@ const approachRows = [
     },
     shape: "pebble-arch",
     doodle: { variant: "burst", className: "-top-4 right-2 w-14 lg:right-8 lg:-top-2 lg:w-24" },
-    link: { label: "See how it works", href: "/#getting-started" },
+    link: { label: "See how it works", href: "/getting-started" },
     lines: [
       "Sed do eiusmod",
       <>
@@ -77,17 +77,20 @@ const approachRows = [
 const worldTiles = [
   {
     title: "About Us",
-    image: { src: "/images/site/discover-out-story.webp", alt: "Students smiling in class" },
+    href: "/about-us",
+    image: { src: "/images/site/discover-out-story.webp", alt: "Learners cheering outside the centre" },
   },
   {
     title: "The Inside Story",
+    href: "/the-inside-story",
     image: {
-      src: "/images/site/joyful-classroom-presentation.png",
-      alt: "A joyful classroom moment",
+      src: "/images/site/discover-our-story-2.webp",
+      alt: "Students presenting at the June showcase",
     },
   },
   {
     title: "Through Our Lens",
+    href: "/through-our-lens",
     image: {
       src: "/images/site/vibrant-journey-bottom-right.webp",
       alt: "Learners posing with their notes before a showcase",
@@ -283,25 +286,33 @@ export function HomePage() {
         <ul className="grid gap-10 md:grid-cols-3 md:gap-6">
           {worldTiles.map((tile, index) => (
             <li key={tile.title} className={index === 1 ? "md:mt-20" : undefined}>
-              <EdImage
-                src={tile.image.src}
-                alt={tile.image.alt}
-                sizes="(min-width: 768px) 33vw, 100vw"
-                parallax={6}
-                delay={index * 120}
-                className={index === 1 ? "pebble-arch aspect-[4/5]" : "aspect-[4/5] rounded-[32px]"}
-              />
-              <div className="mt-6 flex items-start justify-between gap-4 md:max-lg:flex-col-reverse md:max-lg:gap-3">
-                <div>
-                  <h3 className="font-display text-[1.75rem] text-ink">{tile.title}</h3>
-                  <p className="mt-2 text-[15px] leading-relaxed text-ink-soft">
-                    {loremSentence(12, index * 3 + 30)}
-                  </p>
+              <Link href={tile.href} className="group block focus-visible:outline-offset-8">
+                <EdImage
+                  src={tile.image.src}
+                  alt={tile.image.alt}
+                  sizes="(min-width: 768px) 50vw, 100vw"
+                  parallax={6}
+                  delay={index * 120}
+                  imageClassName="transition-transform duration-[1400ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.05]"
+                  className={index === 1 ? "pebble-arch aspect-[4/5]" : "aspect-[4/5] rounded-[32px]"}
+                />
+                <div className="mt-6 flex items-start justify-between gap-4">
+                  <div>
+                    <h3 className="font-display text-[1.75rem] text-ink transition-colors duration-500 group-hover:text-brand">
+                      {tile.title}
+                    </h3>
+                    <p className="mt-2 text-[15px] leading-relaxed text-ink-soft">
+                      {loremSentence(12, index * 3 + 30)}
+                    </p>
+                  </div>
+                  <span
+                    aria-hidden
+                    className="mt-1 flex size-11 shrink-0 items-center justify-center rounded-full bg-blush text-brand transition-[background-color,color,transform] duration-700 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:scale-110 group-hover:bg-brand group-hover:text-white"
+                  >
+                    <ArrowRight className="size-5" />
+                  </span>
                 </div>
-                <span className="mt-1.5 shrink-0 rounded-full bg-blush px-3 py-1 text-[13px] font-semibold text-ink-soft">
-                  Coming soon
-                </span>
-              </div>
+              </Link>
             </li>
           ))}
         </ul>

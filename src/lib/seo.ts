@@ -30,7 +30,7 @@ export const homeSeo: PageSeo = {
     "Public speaking and confidence classes for kids at Upper Thomson, near Bishan and Sin Ming, plus early learning, academic coaching and future skills.",
 };
 
-/** Webflow "/academics" row → /our-programmes (paused; ready for when it ships). */
+/** Webflow "/academics" row → /our-programmes. */
 export const ourProgrammesSeo: PageSeo = {
   title: "Enrichment Classes & PSLE Oral Prep | Upper Thomson",
   description:
@@ -44,21 +44,28 @@ export const contactSeo: PageSeo = {
     "Speak with Speech Academy Asia Upper Thomson and M & A Education about programmes, availability or a visit to our centre at 215H Upper Thomson Road.",
 };
 
-/** Webflow "/admissions" row → /getting-started (paused). */
+/** Webflow "/admissions" row → /getting-started. */
 export const gettingStartedSeo: PageSeo = {
   title: "Admissions & Enrolment | Speech Academy Asia Upper Thomson",
   description:
     "How to enrol at Speech Academy Asia Upper Thomson: tell us about the learner, explore a suitable programme, confirm the practical details, then begin.",
 };
 
-/** Webflow "/the-inside-story" row (paused). */
+/** Webflow "/the-inside-story" row. */
 export const insideStorySeo: PageSeo = {
   title: `The Inside Story | ${SITE_NAME}`,
   description:
     "Newsletters, classroom highlights, student activities and centre updates from Speech Academy Asia Upper Thomson, with the latest edition at the top.",
 };
 
-/** Webflow "/through-our-lens" row (paused). */
+/** /about-us. */
+export const aboutSeo: PageSeo = {
+  title: `About Us | ${SITE_NAME}`,
+  description:
+    "Get to know Speech Academy Asia Upper Thomson and our collaboration with M & A Education: communication, early learning, academics and future skills.",
+};
+
+/** Webflow "/through-our-lens" row. */
 export const throughOurLensSeo: PageSeo = {
   title: `Through Our Lens | ${SITE_NAME}`,
   description:

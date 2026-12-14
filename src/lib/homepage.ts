@@ -107,7 +107,7 @@ export const homepageCopy = {
         tag: "Our story",
         title: "About Us",
         linkLabel: "Discover our centre and collaboration",
-        href: "#",
+        href: "/about-us",
         image: {
           src: "/images/site/discover-out-story.webp",
           alt: "Students smiling during a public speaking class",
@@ -117,7 +117,7 @@ export const homepageCopy = {
         tag: "Ideas & insights",
         title: "The Inside Story",
         linkLabel: "Discover the stories behind learning",
-        href: "#",
+        href: "/the-inside-story",
         image: {
           src: "/images/site/discover-our-story-2.webp",
           alt: "An educator guiding students",
@@ -127,7 +127,7 @@ export const homepageCopy = {
         tag: "Life at our centre",
         title: "Through Our Lens",
         linkLabel: "See learning moments",
-        href: "#",
+        href: "/through-our-lens",
         image: {
           src: "/images/site/vibrant-journey-bottom-right.webp",
           alt: "A moment of learning and participation",

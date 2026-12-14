@@ -8,8 +8,10 @@ import { footerLinkGroups, siteConfig } from "@/lib/site";
 const exploreLinks = [
   { label: "Home", href: "/" },
   { label: "Our Programmes", href: "/our-programmes" },
-  { label: "Getting Started", href: "/#getting-started" },
-  { label: "Inside Our World", href: "/#our-world" },
+  { label: "Getting Started", href: "/getting-started" },
+  { label: "About Us", href: "/about-us" },
+  { label: "The Inside Story", href: "/the-inside-story" },
+  { label: "Through Our Lens", href: "/through-our-lens" },
   { label: "Contact Us", href: "/contact-us" },
 ];
 

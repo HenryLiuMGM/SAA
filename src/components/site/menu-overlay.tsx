@@ -141,13 +141,17 @@ export function MenuOverlay({ open, onClose, pathname }: MenuOverlayProps) {
                             >
                               {item.label}
                             </p>
-                            <ul className="mt-3 flex flex-wrap gap-2">
+                            <ul className="mt-2 flex flex-wrap gap-x-7">
                               {item.children?.map((child) => (
                                 <li key={child.label}>
                                   <Link
                                     href={child.href}
                                     onClick={navigate}
-                                    className="inline-flex h-9 items-center rounded-full border border-ink/15 bg-white/60 px-4 text-[14px] font-medium text-ink transition-colors hover:border-brand hover:text-brand"
+                                    aria-current={isActive(pathname, child.href) ? "page" : undefined}
+                                    className={cn(
+                                      "ed-link min-h-11 text-[17px] font-medium",
+                                      isActive(pathname, child.href) && "text-brand",
+                                    )}
                                   >
                                     {child.label}
                                   </Link>

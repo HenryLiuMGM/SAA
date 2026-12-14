@@ -836,58 +836,10 @@ html.lenis body {
 }
 
 /* Legacy helpers still used by secondary components */
-.home-eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 18px;
-  color: var(--ink-soft);
-  font-size: 14px;
-  font-weight: 600;
-}
-
-.home-eyebrow::before {
-  content: "";
-  width: 7px;
-  height: 7px;
-  border-radius: 999px;
-  background: var(--brand);
-}
-
 .home-surface-warm,
 .home-surface-cream,
 .home-surface-blush {
   background: var(--blush);
-}
-
-.editorial-edge {
-  position: relative;
-}
-
-.reveal-base {
-  opacity: 0;
-  transform: translateY(22px);
-  transition:
-    opacity 0.9s var(--ease-silk),
-    transform 0.9s var(--ease-silk);
-  transition-delay: var(--reveal-delay, 0ms);
-}
-
-.reveal-visible {
-  opacity: 1;
-  transform: none;
-}
-
-.animate-shell-fade {
-  animation: soft-fade 0.3s ease-out both;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .reveal-base {
-    transition: none !important;
-    opacity: 1 !important;
-    transform: none !important;
-  }
 }
 
 /* Loading screen (components/site/site-loader.tsx). Hidden unless its script runs. */
@@ -945,4 +897,118 @@ html.lenis body {
   border: 4px solid transparent;
   border-radius: 999px;
   background: #e2c3c8 content-box;
+}
+
+/* 404 page: "4 [microphone] 4" on the hero's pink hill */
+.lost-stage {
+  display: flex;
+  align-items: center;
+  min-height: calc(100svh - var(--header-h));
+  padding-block: 40px 56px;
+}
+
+.lost-stage .hero-hill {
+  right: -20%;
+  bottom: -12%;
+  width: 140%;
+  height: 52%;
+  border-radius: 50% 50% 0 0 / 70% 70% 0 0;
+}
+
+@media (max-width: 767px) {
+  .lost-stage .hero-hill {
+    right: -90%;
+    width: 280%;
+    height: 60%;
+  }
+}
+
+.lost-number {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.06em;
+  font-size: clamp(8rem, min(24vw, 32svh), 19rem);
+  line-height: 0.8;
+  color: var(--ink);
+}
+
+.lost-number > span {
+  display: block;
+}
+
+.lost-zero {
+  position: relative;
+  width: 0.58em;
+  height: 0.84em;
+  border-radius: 999px;
+  background: var(--brand);
+}
+
+.lost-mic {
+  position: absolute;
+  inset: 0;
+  width: 84%;
+  height: 84%;
+  margin: auto;
+  transform-origin: 50% 85%;
+}
+
+.lost-bubble {
+  position: absolute;
+  top: -0.1em;
+  right: -0.24em;
+  width: 0.36em;
+}
+
+.lost-bubble svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+
+.lost-dot {
+  fill: var(--brand);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .lost-mic {
+    animation: lost-sway 4.5s var(--ease-soft) 1.4s infinite;
+  }
+
+  .lost-dot {
+    animation: lost-dot 1.5s ease-in-out 1.6s infinite;
+  }
+
+  .lost-dot:nth-of-type(2) {
+    animation-delay: 1.78s;
+  }
+
+  .lost-dot:nth-of-type(3) {
+    animation-delay: 1.96s;
+  }
+}
+
+@keyframes lost-sway {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(-7deg);
+  }
+  75% {
+    transform: rotate(7deg);
+  }
+}
+
+@keyframes lost-dot {
+  0%,
+  60%,
+  100% {
+    opacity: 0.35;
+  }
+  30% {
+    opacity: 1;
+  }
 }

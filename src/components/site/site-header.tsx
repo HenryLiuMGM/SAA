@@ -12,7 +12,7 @@ import { cn } from "@/lib/utils";
 /** Always-visible quick links; the full map lives in the menu overlay. */
 const quickLinks = [
   { label: "Programmes", href: "/our-programmes" },
-  { label: "Getting started", href: "/#getting-started" },
+  { label: "Getting started", href: "/getting-started" },
   { label: "Contact", href: "/contact-us" },
 ];
 
