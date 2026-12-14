@@ -12,7 +12,9 @@ import { loremParagraph, loremSentence } from "@/lib/lorem";
 import { programmes } from "@/lib/programmes";
 import { siteConfig } from "@/lib/site";
 
-const launching = programmes.filter((item) => item.availabilityLabel.startsWith("Launching"));
+const launching = programmes.filter((item) =>
+  item.availabilityLabel.startsWith("Launching"),
+);
 const openCount = programmes.length - launching.length;
 
 const partners = [
@@ -78,28 +80,46 @@ export function AboutPage() {
           {
             src: "/images/site/vibrant-journey-bottom-left-resized.webp",
             alt: "Two young learners sharing a script",
-            className: "pebble-arch bottom-0 left-0 h-[240px] w-[40%] border-[6px] border-white",
+            className:
+              "pebble-arch bottom-0 left-0 h-[240px] w-[40%] border-[6px] border-white",
             imageClassName: "object-[78%_50%]",
           },
         ]}
         phonePhoto
-        doodle={{ variant: "speech", className: "top-0 left-[2%] w-28 -scale-x-100" }}
+        doodle={{
+          variant: "speech",
+          className: "top-0 left-[2%] w-28 -scale-x-100",
+        }}
       />
 
       {/* Who we are */}
-      <section className="ed-container grid gap-10 pb-20 sm:pb-28 lg:grid-cols-[0.7fr_1.3fr] lg:gap-20" aria-labelledby="who-heading">
+      <section
+        className="ed-container grid gap-10 pb-20 sm:pb-28 lg:grid-cols-[0.7fr_1.3fr] lg:gap-20"
+        aria-labelledby="who-heading"
+      >
         <Lines
           id="who-heading"
           className="ed-display text-[clamp(2.2rem,4.4vw,3.75rem)] text-ink"
           lines={["Who we are"]}
         />
         <div>
-          <p className="ed-lead text-[clamp(1.4rem,2.2vw,1.9rem)] text-ink" suppressHydrationWarning data-reveal="fade">
+          <p
+            className="ed-lead text-[clamp(1.4rem,2.2vw,1.9rem)] text-ink"
+            suppressHydrationWarning
+            data-reveal="fade"
+          >
             {loremParagraph(2, 6)}
           </p>
-          <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:gap-5" suppressHydrationWarning data-reveal="stagger">
+          <ul
+            className="mt-12 grid gap-4 sm:grid-cols-2 lg:gap-5"
+            suppressHydrationWarning
+            data-reveal="stagger"
+          >
             {partners.map((partner, index) => (
-              <li key={partner.name} className="rounded-[28px] border border-line p-7 sm:p-8">
+              <li
+                key={partner.name}
+                className="rounded-[28px] border border-line p-7 sm:p-8"
+              >
                 <Image
                   src={partner.logoSrc}
                   alt=""
@@ -107,7 +127,9 @@ export function AboutPage() {
                   height={partner.height}
                   className={`${partner.className} w-auto object-contain`}
                 />
-                <h3 className="mt-7 font-display text-[1.5rem] leading-[1.15] text-ink">{partner.name}</h3>
+                <h3 className="mt-7 font-display text-[1.5rem] leading-[1.15] text-ink">
+                  {partner.name}
+                </h3>
                 <p className="mt-3 text-[16px] leading-relaxed text-ink-soft">
                   {loremSentence(18, index * 5 + 3)}
                 </p>
@@ -120,7 +142,10 @@ export function AboutPage() {
       {/* Collaboration */}
       <section className="ed-container" aria-labelledby="collaboration-heading">
         <div className="relative isolate overflow-hidden rounded-[clamp(28px,4vw,56px)] bg-brand px-6 py-14 text-white sm:px-14 sm:py-20 lg:px-20">
-          <span aria-hidden className="pebble-b absolute -right-24 -bottom-32 -z-10 size-[340px] bg-white/8 sm:size-[460px]" />
+          <span
+            aria-hidden
+            className="pebble-b absolute -right-24 -bottom-32 -z-10 size-[340px] bg-white/8 sm:size-[460px]"
+          />
           <div className="grid gap-12 lg:grid-cols-[1.1fr_1fr] lg:gap-20">
             <div>
               <Lines
@@ -136,13 +161,19 @@ export function AboutPage() {
                 {loremParagraph(2, 11)}
               </p>
             </div>
-            <div className="self-end" suppressHydrationWarning data-reveal="fade">
+            <div
+              className="self-end"
+              suppressHydrationWarning
+              data-reveal="fade"
+            >
               <Link
                 href="/our-programmes"
                 className="group flex items-center justify-between gap-6 border-t border-white/25 py-6"
               >
                 <span>
-                  <span className="block text-[15px] text-white/85">Open for enquiries</span>
+                  <span className="block text-[15px] text-white/85">
+                    Open for enquiries
+                  </span>
                   <span className="mt-1 block font-display text-[1.75rem] leading-[1.1]">
                     {openCount} programmes
                   </span>
@@ -150,7 +181,9 @@ export function AboutPage() {
                 <RoundArrow />
               </Link>
               <div className="border-t border-white/25 pt-6">
-                <p className="text-[15px] text-white/85">Launching January 2027</p>
+                <p className="text-[15px] text-white/85">
+                  Launching January 2027
+                </p>
                 <ul className="mt-2">
                   {launching.map((item) => (
                     <li key={item.slug}>
@@ -191,7 +224,10 @@ export function AboutPage() {
               className="object-cover object-bottom"
             />
           </div>
-          <Doodle variant="burst" className="-top-2 right-2 w-16 lg:-right-4 lg:w-20" />
+          <Doodle
+            variant="burst"
+            className="-top-2 right-2 w-16 lg:-right-4 lg:w-20"
+          />
         </div>
         <div>
           <Lines
@@ -200,24 +236,51 @@ export function AboutPage() {
             lines={[
               "A message from",
               <>
-                our <Scribble key="s" variant="swash">founder</Scribble>
+                our{" "}
+                <Scribble key="s" variant="swash">
+                  founder
+                </Scribble>
               </>,
             ]}
           />
-          <div className="mt-8 grid max-w-[60ch] gap-5 text-[17px] leading-relaxed text-ink-soft" suppressHydrationWarning data-reveal="fade">
-            <p className="ed-lead text-[1.45rem] text-ink">{loremSentence(16, 4)}</p>
-            <p>{loremParagraph(3, 9)}</p>
-            <p>{loremParagraph(2, 15)}</p>
+          <div
+            className="mt-8 grid max-w-[60ch] gap-5 text-[17px] leading-relaxed text-ink-soft"
+            suppressHydrationWarning
+            data-reveal="fade"
+          >
+            <p className="ed-lead text-[1.45rem] text-ink">
+              At Speech Academy Asia Upper Thomson, we believe that every child
+              has a unique voice waiting to be nurtured.
+            </p>
+            <p>
+              Our mission is to provide a balanced learning environment that
+              builds strong communication skills while developing character and
+              confidence.
+            </p>
+            <p>
+              Through structured training and personalised guidance, we empower
+              our students to express themselves clearly, think critically, and
+              shine in every stage of life.
+            </p>
           </div>
-          <p className="mt-8 border-t border-line pt-6 text-[16px] text-ink" suppressHydrationWarning data-reveal="fade">
-            <span className="block font-display text-[1.5rem] leading-[1.2]">{founder.name}</span>
+          <p
+            className="mt-8 border-t border-line pt-6 text-[16px] text-ink"
+            suppressHydrationWarning
+            data-reveal="fade"
+          >
+            <span className="block font-display text-[1.5rem] leading-[1.2]">
+              {founder.name}
+            </span>
             <span className="mt-1 block text-ink-soft">{founder.title}</span>
           </p>
         </div>
       </section>
 
       {/* Approach */}
-      <section className="rounded-[clamp(28px,4vw,56px)] bg-blush py-20 sm:py-28" aria-labelledby="approach-heading">
+      <section
+        className="rounded-[clamp(28px,4vw,56px)] bg-blush py-20 sm:py-28"
+        aria-labelledby="approach-heading"
+      >
         <div className="ed-container">
           <Lines
             id="approach-heading"
@@ -234,7 +297,10 @@ export function AboutPage() {
           />
           <ul className="mt-12 grid gap-12 sm:mt-16 md:grid-cols-3 md:gap-6 lg:gap-8">
             {principles.map((item, index) => (
-              <li key={item.title} className={index === 1 ? "md:mt-16" : undefined}>
+              <li
+                key={item.title}
+                className={index === 1 ? "md:mt-16" : undefined}
+              >
                 <EdImage
                   src={item.image.src}
                   alt={item.image.alt}
@@ -243,7 +309,9 @@ export function AboutPage() {
                   delay={index * 120}
                   className={`${item.shape} aspect-[4/5] max-md:aspect-[5/4]`}
                 />
-                <h3 className="mt-6 font-display text-[1.75rem] leading-[1.12] text-ink">{item.title}</h3>
+                <h3 className="mt-6 font-display text-[1.75rem] leading-[1.12] text-ink">
+                  {item.title}
+                </h3>
                 <p className="mt-2.5 max-w-[40ch] text-[16px] leading-relaxed text-ink-soft">
                   {loremSentence(16, index * 6 + 2)}
                 </p>
@@ -254,7 +322,10 @@ export function AboutPage() {
       </section>
 
       {/* Team */}
-      <section className="ed-container py-24 sm:py-32" aria-labelledby="team-heading">
+      <section
+        className="ed-container py-24 sm:py-32"
+        aria-labelledby="team-heading"
+      >
         <div className="mb-12 flex flex-wrap items-end justify-between gap-6 sm:mb-16">
           <Lines
             id="team-heading"
@@ -265,16 +336,31 @@ export function AboutPage() {
               </>,
             ]}
           />
-          <p className="max-w-sm text-[16px] leading-relaxed text-ink-soft" suppressHydrationWarning data-reveal="fade">
+          <p
+            className="max-w-sm text-[16px] leading-relaxed text-ink-soft"
+            suppressHydrationWarning
+            data-reveal="fade"
+          >
             {loremSentence(16, 19)}
           </p>
         </div>
-        <ul className="grid grid-cols-2 gap-x-4 gap-y-10 lg:grid-cols-4 lg:gap-6" suppressHydrationWarning data-reveal="stagger">
+        <ul
+          className="grid grid-cols-2 gap-x-4 gap-y-10 lg:grid-cols-4 lg:gap-6"
+          suppressHydrationWarning
+          data-reveal="stagger"
+        >
           {team.map((member, index) => (
             <li key={index}>
-              <PortraitPlaceholder tone={member.tone} className={`${member.shape} aspect-[4/5]`} />
-              <h3 className="mt-5 font-display text-[1.4rem] leading-[1.15] text-ink">Educator’s name</h3>
-              <p className="mt-1 text-[15px] text-ink-soft">Role to be confirmed</p>
+              <PortraitPlaceholder
+                tone={member.tone}
+                className={`${member.shape} aspect-[4/5]`}
+              />
+              <h3 className="mt-5 font-display text-[1.4rem] leading-[1.15] text-ink">
+                Educator’s name
+              </h3>
+              <p className="mt-1 text-[15px] text-ink-soft">
+                Role to be confirmed
+              </p>
             </li>
           ))}
         </ul>
@@ -288,7 +374,12 @@ export function AboutPage() {
             className="ed-display text-[clamp(2.4rem,5vw,4.5rem)] text-ink"
             lines={["A glimpse of", "our centre"]}
           />
-          <Link href="/through-our-lens" className="ed-link" suppressHydrationWarning data-reveal="fade">
+          <Link
+            href="/through-our-lens"
+            className="ed-link"
+            suppressHydrationWarning
+            data-reveal="fade"
+          >
             See more through our lens
             <ArrowRight className="size-4" />
           </Link>
@@ -321,7 +412,12 @@ export function AboutPage() {
 
       <CtaBand
         seed={8}
-        lines={["Lorem ipsum dolor", <>sit amet <Scribble key="s">elit</Scribble>?</>]}
+        lines={[
+          "Lorem ipsum dolor",
+          <>
+            sit amet <Scribble key="s">elit</Scribble>?
+          </>,
+        ]}
       />
     </>
   );
