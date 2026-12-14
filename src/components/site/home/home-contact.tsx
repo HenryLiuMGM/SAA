@@ -1,32 +1,32 @@
-import { Reveal } from "@/components/motion/reveal";
-import { CentreMap, ContactDetails } from "@/components/site/contact-details";
+import { CentreMap, ContactDetails, OpeningHours } from "@/components/site/contact-details";
 import { EnquiryForm } from "@/components/site/enquiry-form";
 import { lorem } from "@/lib/design";
 
-/** Homepage enquiry block: contact details + map on red, form on white. */
+/** Closing block: how to reach the centre on red, the enquiry form beside it. */
 export function HomeContact() {
   return (
-    <section id="contact" aria-labelledby="contact-heading" className="pt-4 pb-20 sm:pb-28">
-      <div className="shell">
-        <Reveal>
-          <div className="mesh-deep relative grid gap-10 overflow-hidden rounded-[40px] p-5 sm:rounded-[56px] sm:p-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14 lg:p-14">
-            <div className="px-2 pt-6 sm:px-0 sm:pt-0">
-              <p className="kicker kicker--light">Contact us</p>
-              <h2 id="contact-heading" className="mt-5 max-w-[12ch] text-white">
-                Lorem ipsum dolor sit amet.
-              </h2>
-              <p className="mt-5 max-w-[44ch] text-[18px] leading-relaxed text-white/85">{lorem.medium}</p>
-              <ContactDetails tone="light" className="mt-10" />
-              <CentreMap className="mt-6 h-[260px]" />
-            </div>
-            <EnquiryForm
-              source="homepage"
-              title="Lorem ipsum dolor"
-              description={lorem.short}
-              className="self-start"
-            />
-          </div>
-        </Reveal>
+    <section
+      id="contact"
+      data-contact-area
+      aria-labelledby="contact-heading"
+      className="mesh-deep rounded-t-[40px] pt-20 pb-28 sm:rounded-t-[56px] sm:pt-28 sm:pb-44"
+    >
+      <div className="shell grid grid-cols-1 gap-x-24 gap-y-12 lg:grid-cols-[1fr_1.1fr] lg:grid-rows-[auto_1fr] lg:gap-y-10">
+        <div>
+          <h2 id="contact-heading" className="text-white">
+            Contact us
+          </h2>
+          <p className="mt-4 max-w-[44ch] text-[18px] text-white/85">{lorem.short}</p>
+          <ContactDetails tone="light" className="mt-10" />
+        </div>
+        <EnquiryForm
+          source="homepage"
+          className="self-start lg:col-start-2 lg:row-span-2 lg:row-start-1"
+        />
+        <div>
+          <OpeningHours tone="light" />
+          <CentreMap className="mt-10 h-[280px]" />
+        </div>
       </div>
     </section>
   );

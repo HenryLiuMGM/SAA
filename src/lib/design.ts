@@ -7,16 +7,9 @@
 import type { ProgrammeCategoryId, ProgrammeRecord } from "@/lib/programmes";
 
 export type PathwayTheme = {
-  /** Tile background */
-  bg: string;
-  /** Text on the tile */
-  fg: string;
-  /** Muted text on the tile */
-  fgSoft: string;
-  /** Sticker / chip background on the tile */
-  chip: string;
-  chipFg: string;
-  /** Short age range for stickers */
+  /** Wash behind this pathway's programme pages */
+  tint: string;
+  /** Short age range */
   ages: string;
   image: { src: string; alt: string };
 };
@@ -24,11 +17,7 @@ export type PathwayTheme = {
 /** Every pathway gets its own tint of the one brand red. */
 export const pathwayThemes: Record<ProgrammeCategoryId, PathwayTheme> = {
   "little-explorers": {
-    bg: "#ffe1e6",
-    fg: "#7e0d24",
-    fgSoft: "rgb(126 13 36 / 0.78)",
-    chip: "#ffffff",
-    chipFg: "#7e0d24",
+    tint: "#ffe1e6",
     ages: "18 months to 7",
     image: {
       src: "/images/site/vibrant-journey-bottom-left-resized.webp",
@@ -36,11 +25,7 @@ export const pathwayThemes: Record<ProgrammeCategoryId, PathwayTheme> = {
     },
   },
   "confident-communicators": {
-    bg: "#b51232",
-    fg: "#ffffff",
-    fgSoft: "rgb(255 255 255 / 0.84)",
-    chip: "#ffffff",
-    chipFg: "#b51232",
+    tint: "#b51232",
     ages: "Ages 6 to 19",
     image: {
       src: "/images/site/joyful-classroom-presentation.png",
@@ -48,11 +33,7 @@ export const pathwayThemes: Record<ProgrammeCategoryId, PathwayTheme> = {
     },
   },
   "academic-growth": {
-    bg: "#f6c3cc",
-    fg: "#5e0a1b",
-    fgSoft: "rgb(94 10 27 / 0.8)",
-    chip: "#ffffff",
-    chipFg: "#7e0d24",
+    tint: "#f6c3cc",
     ages: "Primary to JC",
     image: {
       src: "/images/site/collaborative-classroom-learning-duo.png",
@@ -60,11 +41,7 @@ export const pathwayThemes: Record<ProgrammeCategoryId, PathwayTheme> = {
     },
   },
   "talent-milestones": {
-    bg: "#7e0d24",
-    fg: "#ffffff",
-    fgSoft: "rgb(255 225 230 / 0.86)",
-    chip: "#ffe1e6",
-    chipFg: "#7e0d24",
+    tint: "#7e0d24",
     ages: "Ages 7 and up",
     image: {
       src: "/images/site/vibrant-journey-left.webp",
@@ -72,11 +49,7 @@ export const pathwayThemes: Record<ProgrammeCategoryId, PathwayTheme> = {
     },
   },
   "future-skills": {
-    bg: "#e8768a",
-    fg: "#4a0815",
-    fgSoft: "rgb(74 8 21 / 0.82)",
-    chip: "#ffffff",
-    chipFg: "#7e0d24",
+    tint: "#e8768a",
     ages: "Ages 7 to adult",
     image: {
       src: "/images/site/whatsapp-image-2026-10-21-at-1-06-45-pm.jpeg",
@@ -106,6 +79,11 @@ const programmeImages: Record<string, string> = {
   "marketing-minds": "/images/site/whatsapp-image-2026-10-21-at-1-06-49-pm.jpeg",
 };
 
+/** Lesson lengths that need shortening to fit a list row. */
+const shortLessons: Record<string, string> = {
+  "6sense-mandarin": "60 or 90 minutes",
+};
+
 const shortAges: Record<string, string> = {
   playgroup: "18 months to 2",
   "6sense-mandarin": "18 months to 7",
@@ -127,12 +105,12 @@ const shortAges: Record<string, string> = {
 };
 
 export function programmeVisual(programme: ProgrammeRecord) {
-  const [name, subtitle] = programme.title.split(/:\s*/);
+  const [name] = programme.title.split(/:\s*/);
   return {
     image: programmeImages[programme.slug] ?? programme.image.src,
     ages: shortAges[programme.slug] ?? programme.suitableFor,
+    lesson: shortLessons[programme.slug] ?? programme.details.lessonDuration,
     name,
-    subtitle: subtitle ?? null,
   };
 }
 
@@ -143,7 +121,6 @@ export const lorem = {
   medium:
     "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
   long: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
-  card: "Lorem ipsum dolor sit amet, consectetur adipiscing elit sed do eiusmod.",
   list: [
     "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
     "Sed do eiusmod tempor incididunt ut labore et dolore.",
