@@ -931,3 +931,18 @@ html.lenis body {
   stroke-dashoffset: 1;
   transition: none;
 }
+
+/* Dropdown list (components/ui/select.tsx): our own slim scrollbar */
+.select-list::-webkit-scrollbar {
+  width: 12px;
+}
+
+.select-list::-webkit-scrollbar-track {
+  margin-block: 10px;
+}
+
+.select-list::-webkit-scrollbar-thumb {
+  border: 4px solid transparent;
+  border-radius: 999px;
+  background: #e2c3c8 content-box;
+}

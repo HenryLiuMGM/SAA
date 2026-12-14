@@ -50,8 +50,8 @@ export function EnquiryForm({
     enquiryInitialState,
   );
 
-  // React doesn't re-apply a <select>'s defaultValue on update, so the selects
-  // below are keyed on these values to remount with the right default.
+  // Select only reads defaultValue when it mounts, so the ones below are keyed
+  // on these values to remount with the right default.
   const submitted = state.status === "error" ? state.values : undefined;
 
   // Each successful submission returns a new state object, so this fires once per lead.
@@ -276,15 +276,10 @@ export function EnquiryForm({
               name="contactMethod"
               required
               defaultValue={submitted?.contactMethod ?? "WhatsApp"}
+              options={contactMethodOptions}
               className={fieldClass}
               aria-invalid={Boolean(state.fieldErrors?.contactMethod)}
-            >
-              {contactMethodOptions.map((option) => (
-                <option key={option} value={option}>
-                  {option}
-                </option>
-              ))}
-            </Select>
+            />
             {state.fieldErrors?.contactMethod ? (
               <p
                 className={cn(
@@ -340,18 +335,10 @@ export function EnquiryForm({
             name="learnerStage"
             required
             defaultValue={submitted?.learnerStage ?? ""}
+            options={learnerStageOptions}
             className={fieldClass}
             aria-invalid={Boolean(state.fieldErrors?.learnerStage)}
-          >
-            <option value="" disabled>
-              Select an option
-            </option>
-            {learnerStageOptions.map((option) => (
-              <option key={option} value={option}>
-                {option}
-              </option>
-            ))}
-          </Select>
+          />
           {state.fieldErrors?.learnerStage ? (
             <p
               className={cn(
@@ -374,15 +361,10 @@ export function EnquiryForm({
             name="programme"
             required
             defaultValue={submitted?.programme ?? defaultProgramme}
+            options={programmeChoices}
             className={fieldClass}
             aria-invalid={Boolean(state.fieldErrors?.programme)}
-          >
-            {programmeChoices.map((option) => (
-              <option key={option} value={option}>
-                {option}
-              </option>
-            ))}
-          </Select>
+          />
           {state.fieldErrors?.programme ? (
             <p
               className={cn(
