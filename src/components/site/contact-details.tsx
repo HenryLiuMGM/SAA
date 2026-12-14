@@ -36,7 +36,7 @@ export function ContactDetails({
               {contact.address}
             </a>
             <p className={cn("mt-1 flex items-center gap-1.5 text-[15px]", soft)}>
-              <TrainFront className="size-4" aria-hidden />
+              <TrainFront className="size-4 shrink-0" aria-hidden />
               Nearest MRT: {contact.nearestMrt}
             </p>
           </div>

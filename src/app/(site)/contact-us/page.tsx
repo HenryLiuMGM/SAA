@@ -76,13 +76,17 @@ export default function ContactUsPage() {
           <h1 className="mt-6 max-w-[12ch] text-cocoa">Let&rsquo;s talk about your child</h1>
           <p className="lede mt-6">{lorem.medium}</p>
 
-          <Stagger as="ul" className="mt-12 grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4">
-            {channels.map((channel) => (
-              <StaggerItem as="li" key={channel.label}>
+          <ul className="mt-12 grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4">
+            {channels.map((channel, index) => (
+              <li
+                key={channel.label}
+                className="animate-welcome-fade-up"
+                style={{ animationDelay: `${index * 70}ms` }}
+              >
                 <a
                   href={channel.href}
                   {...(channel.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                  className="group flex h-full min-h-[150px] flex-col justify-between rounded-[28px] p-5 transition-transform duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-1 hover:rotate-[-1.5deg] motion-reduce:transition-none sm:min-h-[180px] sm:rounded-[32px] sm:p-6"
+                  className="group flex h-full min-h-[164px] flex-col justify-between gap-5 rounded-[28px] p-5 transition-transform duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-1 hover:rotate-[-1.5deg] motion-reduce:transition-none sm:min-h-[180px] sm:rounded-[32px] sm:p-6"
                   style={{ background: channel.tone.bg, color: channel.tone.fg }}
                 >
                   <span className="grid size-12 place-items-center rounded-full bg-white/90 text-brand transition-transform duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:scale-110">
@@ -95,45 +99,46 @@ export default function ContactUsPage() {
                     <span className="mt-1.5 block text-[14px] opacity-85">{channel.detail}</span>
                   </span>
                 </a>
-              </StaggerItem>
+              </li>
             ))}
-          </Stagger>
+          </ul>
         </div>
       </section>
 
-      <section
-        id="enquire"
-        aria-label="Enquiry form"
-        className="shell grid gap-10 py-16 sm:py-24 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16"
-      >
-        <div className="lg:order-2">
-          <Reveal>
-            <h2 className="text-cocoa">What happens next</h2>
-          </Reveal>
-          <Stagger as="ol" className="mt-8 grid gap-3">
-            {nextSteps.map((step, index) => (
-              <StaggerItem as="li" key={step} className="flex gap-4 rounded-[26px] bg-blush p-5">
-                <span className="grid size-11 shrink-0 place-items-center rounded-full bg-brand font-heading text-[18px] font-semibold text-white">
-                  {index + 1}
-                </span>
-                <span>
-                  <span className="block font-heading text-[19px] font-semibold text-cocoa">{step}</span>
-                  <span className="mt-1 block text-[15px] leading-relaxed text-cocoa-soft">{lorem.card}</span>
-                </span>
-              </StaggerItem>
-            ))}
-          </Stagger>
-          <Reveal className="mt-12">
-            <ContactDetails />
-          </Reveal>
-        </div>
+      <section aria-label="Enquiry form" className="shell pt-14 pb-28 sm:pt-20 sm:pb-40">
+        <div className="grid gap-14 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
+          {/* Landing target for every "Enquire" button on the site */}
+          <div id="enquire">
+            <Suspense fallback={<ContactEnquiryFormFallback />}>
+              <ContactEnquiryForm />
+            </Suspense>
+          </div>
 
-        <div className="lg:order-1">
-          <Suspense fallback={<ContactEnquiryFormFallback />}>
-            <ContactEnquiryForm />
-          </Suspense>
-          <CentreMap className="mt-6 h-[320px]" />
+          <div>
+            <Reveal>
+              <h2 className="text-cocoa">What happens next</h2>
+            </Reveal>
+            <Stagger as="ol" className="mt-8 grid gap-3">
+              {nextSteps.map((step, index) => (
+                <StaggerItem as="li" key={step} className="flex gap-4 rounded-[26px] bg-blush p-5">
+                  <span className="grid size-11 shrink-0 place-items-center rounded-full bg-brand font-heading text-[18px] font-semibold text-white">
+                    {index + 1}
+                  </span>
+                  <span>
+                    <span className="block font-heading text-[19px] font-semibold text-cocoa">{step}</span>
+                    <span className="mt-1 block text-[15px] leading-relaxed text-cocoa-soft">{lorem.card}</span>
+                  </span>
+                </StaggerItem>
+              ))}
+            </Stagger>
+            <Reveal className="mt-10">
+              <ContactDetails />
+            </Reveal>
+          </div>
         </div>
+        <Reveal className="mt-14 lg:mt-20">
+          <CentreMap className="h-[320px] rounded-[36px] sm:h-[420px] sm:rounded-[48px]" />
+        </Reveal>
       </section>
     </>
   );

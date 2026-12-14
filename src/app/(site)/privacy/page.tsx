@@ -25,7 +25,7 @@ export default function PrivacyPage() {
         the website enquiry form at Speech Academy Asia Upper Thomson.
       </p>
 
-      <div className="space-y-8 text-[16px] leading-relaxed text-muted-foreground">
+      <div className="space-y-8 text-[16px] leading-relaxed wrap-anywhere text-muted-foreground">
         <div>
           <h2 className="mb-2 text-[22px] text-cocoa">
             What we collect
