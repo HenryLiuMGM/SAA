@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import type { CSSProperties } from "react";
 import { Blob, Floating } from "@/components/motion/floating";
 import { EnquireBand } from "@/components/site/enquire-band";
@@ -25,12 +26,40 @@ export default function OurProgrammesPage() {
           </p>
           <h1 className="mt-6 max-w-[13ch] text-cocoa">Find your learning pathway</h1>
           <p className="lede mt-6">{lorem.long}</p>
-          <Floating className="top-6 right-0 hidden lg:block" speed={-70} drift={14}>
-            <span className="sticker sticker--red text-[17px]" style={{ "--tilt": "6deg" } as CSSProperties}>
-              <Sparkle className="size-4" />
-              New for 2027
-            </span>
-          </Floating>
+
+          {/* Photo discs — desktop only, so phones get straight to the list */}
+          <div className="absolute inset-y-0 right-0 hidden w-[420px] lg:block">
+            <Floating className="top-0 right-4 size-[300px]" speed={-60} drift={16}>
+              <div className="relative size-full overflow-hidden rounded-full border-[8px] border-white bg-petal shadow-[0_40px_80px_-40px_rgb(126_13_36/0.6)]">
+                <Image
+                  src="/images/site/vibrant-journey-left.webp"
+                  alt=""
+                  fill
+                  loading="eager"
+                  sizes="300px"
+                  className="object-cover object-[60%_50%]"
+                />
+              </div>
+            </Floating>
+            <Floating className="bottom-0 left-0 size-[168px]" speed={-110} drift={13} driftDelay={-5}>
+              <div className="relative size-full overflow-hidden rounded-full border-[6px] border-white bg-petal shadow-[0_30px_60px_-30px_rgb(126_13_36/0.6)]">
+                <Image
+                  src="/images/site/joyful-classroom-presentation.png"
+                  alt=""
+                  fill
+                  loading="eager"
+                  sizes="168px"
+                  className="object-cover object-[60%_30%]"
+                />
+              </div>
+            </Floating>
+            <Floating className="right-0 bottom-6" speed={-160} drift={14} driftDelay={-3}>
+              <span className="sticker sticker--red" style={{ "--tilt": "5deg" } as CSSProperties}>
+                <Sparkle className="size-4" />
+                Ages 18 months to 19
+              </span>
+            </Floating>
+          </div>
         </div>
       </section>
 

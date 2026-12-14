@@ -15,12 +15,20 @@ import {
   getProgrammesByCategory,
   isOutcomeGroup,
   programmeCategories,
+  programmes,
   type ProgrammeRecord,
 } from "@/lib/programmes";
 import { programmeSeo } from "@/lib/seo";
 
 type ProgrammeDetailProps = {
   programme: ProgrammeRecord;
+};
+
+/** Fills the rest of the "More in…" row when a pathway has few programmes. */
+const allTileSpan: Record<number, string> = {
+  1: "lg:col-span-3",
+  2: "sm:col-span-2",
+  3: "",
 };
 
 export function ProgrammeDetail({ programme }: ProgrammeDetailProps) {
@@ -47,7 +55,7 @@ export function ProgrammeDetail({ programme }: ProgrammeDetailProps) {
     <article>
       {/* Hero — tinted with this pathway's red */}
       <section
-        className="relative isolate overflow-hidden pt-[calc(var(--header-h)+28px)] pb-16 sm:pb-24"
+        className="relative isolate overflow-hidden pt-[calc(var(--header-h)+28px)] pb-20 sm:pb-28 lg:pt-[calc(var(--header-h)+44px)]"
         style={{
           background: `radial-gradient(60% 70% at 90% 10%, color-mix(in srgb, ${theme.bg} 70%, white) 0%, transparent 70%), radial-gradient(50% 60% at 0% 100%, var(--petal) 0%, transparent 70%), var(--blush)`,
         }}
@@ -99,13 +107,13 @@ export function ProgrammeDetail({ programme }: ProgrammeDetailProps) {
             </div>
           </div>
 
-          <div className="relative mx-auto w-full max-w-[520px] lg:mr-0">
+          <div className="relative mx-auto w-full max-w-[480px] lg:mr-4">
             <div
               aria-hidden
               className="absolute inset-0 translate-x-4 translate-y-4 rotate-[4deg] rounded-[44px]"
               style={{ background: theme.bg }}
             />
-            <div className="relative aspect-[4/5] -rotate-2 overflow-hidden rounded-[44px] bg-petal shadow-[0_40px_80px_-40px_rgb(126_13_36/0.55)]">
+            <div className="relative aspect-square -rotate-2 lg:aspect-[8/9] overflow-hidden rounded-[44px] bg-petal shadow-[0_40px_80px_-40px_rgb(126_13_36/0.55)]">
               <Image
                 src={visual.image}
                 alt={programme.image.alt}
@@ -116,7 +124,7 @@ export function ProgrammeDetail({ programme }: ProgrammeDetailProps) {
                 className="object-cover"
               />
             </div>
-            <Floating className="-top-5 -left-3 sm:-left-8" speed={-80} drift={13}>
+            <Floating className="bottom-10 -left-2 sm:-left-8" speed={-50} drift={13}>
               <span className="sticker" style={{ "--tilt": "-7deg" } as CSSProperties}>
                 <Sparkle className="size-4 text-brand" />
                 {category?.title}
@@ -127,19 +135,19 @@ export function ProgrammeDetail({ programme }: ProgrammeDetailProps) {
       </section>
 
       {/* At a glance */}
-      <section aria-labelledby="facts-heading" className="shell -mt-8 sm:-mt-12">
+      <section aria-labelledby="facts-heading" className="shell relative z-10 -mt-10 sm:-mt-14">
         <h2 id="facts-heading" className="sr-only">
           At a glance
         </h2>
-        <Stagger as="dl" className="grid gap-3 rounded-[36px] bg-white p-3 shadow-[0_30px_60px_-40px_rgb(126_13_36/0.5)] ring-1 ring-line sm:grid-cols-2 lg:grid-cols-3">
+        <Stagger as="dl" className="grid grid-cols-2 gap-2 rounded-[36px] bg-white p-2.5 shadow-[0_30px_60px_-40px_rgb(126_13_36/0.5)] ring-1 ring-line sm:gap-3 sm:p-3 lg:grid-cols-3">
           {facts.map((fact) => (
-            <StaggerItem key={fact.label} className="flex gap-4 rounded-[26px] bg-blush p-5">
+            <StaggerItem key={fact.label} className="flex flex-col gap-3 rounded-[26px] bg-blush p-4 sm:flex-row sm:gap-4 sm:p-5">
               <span className="grid size-11 shrink-0 place-items-center rounded-full bg-white text-brand">
                 <fact.icon className="size-5" aria-hidden />
               </span>
               <div>
                 <dt className="text-[14px] font-semibold text-cocoa-soft">{fact.label}</dt>
-                <dd className="mt-0.5 font-heading text-[17px] leading-snug font-semibold text-cocoa">
+                <dd className="mt-0.5 font-heading text-[16px] leading-snug sm:text-[17px] font-semibold text-cocoa">
                   {fact.value}
                 </dd>
               </div>
@@ -211,8 +219,8 @@ export function ProgrammeDetail({ programme }: ProgrammeDetailProps) {
           </section>
         </div>
 
-        {/* Sticky enquiry card */}
-        <aside className="lg:sticky lg:top-[calc(var(--header-h)+24px)] lg:self-start">
+        {/* Sticky enquiry card — desktop only; phones get the closing band instead */}
+        <aside className="hidden lg:sticky lg:block lg:top-[calc(var(--header-h)+24px)] lg:self-start">
           <div
             className="relative overflow-hidden rounded-[36px] p-7"
             style={{ background: theme.bg, color: theme.fg }}
@@ -286,6 +294,24 @@ export function ProgrammeDetail({ programme }: ProgrammeDetailProps) {
                   </StaggerItem>
                 );
               })}
+              {related.length < 4 ? (
+                <StaggerItem as="li" className={allTileSpan[related.length]}>
+                  <Link
+                    href="/our-programmes"
+                    className="group relative flex h-full min-h-[200px] flex-col justify-between overflow-hidden rounded-[30px] p-7"
+                    style={{ background: theme.bg, color: theme.fg }}
+                  >
+                    <Sparkle className="absolute -right-10 -bottom-12 size-48 opacity-15 transition-transform duration-700 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:rotate-45 motion-reduce:transition-none" />
+                    <span className="relative max-w-[14ch] font-heading text-[28px] leading-[1.05] font-semibold tracking-[-0.03em]">
+                      See every pathway
+                    </span>
+                    <span className="relative mt-8 inline-flex items-center gap-2 font-heading text-[15px] font-semibold">
+                      All {programmes.length} programmes
+                      <ChevronRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden />
+                    </span>
+                  </Link>
+                </StaggerItem>
+              ) : null}
             </Stagger>
           </div>
         </section>

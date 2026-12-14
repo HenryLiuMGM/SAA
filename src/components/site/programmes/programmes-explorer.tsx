@@ -3,10 +3,14 @@
 import { AnimatePresence, LayoutGroup, motion } from "motion/react";
 import Image from "next/image";
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import { ArrowRight } from "lucide-react";
-import { useCallback, useSyncExternalStore, type CSSProperties } from "react";
+import { useLenis } from "lenis/react";
+import { Suspense, useCallback, useEffect, useRef, useSyncExternalStore, type CSSProperties } from "react";
 import { TiltCard } from "@/components/motion/tilt-card";
+import { Sparkle } from "@/components/site/seal";
 import { lorem, pathwayThemes, programmeVisual } from "@/lib/design";
+import { buildContactHref } from "@/lib/enquiry";
 import { logInfo } from "@/lib/logger";
 import {
   getProgrammesByCategory,
@@ -39,8 +43,20 @@ function readFilter(): Filter {
   return value && (categoryIds as string[]).includes(value) ? (value as ProgrammeCategoryId) : "all";
 }
 
+/** Router navigations (e.g. the header link while a filter is on) don't fire
+    popstate, so nudge the store whenever Next reports new search params. */
+function FilterUrlSync() {
+  const searchParams = useSearchParams();
+  useEffect(() => {
+    window.dispatchEvent(new Event(FILTER_EVENT));
+  }, [searchParams]);
+  return null;
+}
+
 const LAYOUT_SPRING = { type: "spring", stiffness: 260, damping: 30, mass: 0.8 } as const;
 
+/** Colour-block divider for a pathway: big count, no photo, so the programme
+    cards around it carry the imagery. */
 function CategoryTile({ id }: { id: ProgrammeCategoryId }) {
   const category = programmeCategories.find((c) => c.id === id)!;
   const theme = pathwayThemes[id];
@@ -48,23 +64,21 @@ function CategoryTile({ id }: { id: ProgrammeCategoryId }) {
 
   return (
     <div
-      className="relative flex h-full min-h-[300px] flex-col overflow-hidden rounded-[32px] p-6 sm:rounded-[36px] sm:p-8"
+      className="relative flex h-full min-h-[240px] flex-col overflow-hidden rounded-[32px] p-6 sm:min-h-[300px] sm:rounded-[36px] sm:p-8"
       style={{ background: theme.bg, color: theme.fg }}
     >
-      <div
-        aria-hidden
-        className="blob -right-16 -bottom-24 size-72 opacity-60"
-        style={{ "--blob-color": "rgb(255 255 255 / 0.7)" } as CSSProperties}
-      />
-      <div className="absolute top-6 right-6 aspect-square w-[38%] max-w-[220px] rotate-[4deg] overflow-hidden rounded-full border-[5px] border-white/80 sm:top-8 sm:right-8">
-        <Image src={theme.image.src} alt="" fill sizes="220px" className="object-cover" />
-      </div>
-      <div className="relative flex flex-wrap items-center gap-2 pr-[42%]">
+      <Sparkle className="spin-slow absolute -right-12 -bottom-14 size-44 opacity-15 sm:size-56" />
+      <div className="relative flex items-start justify-between gap-4">
         <span className="sticker" style={{ background: theme.chip, color: theme.chipFg }}>
           {theme.ages}
         </span>
-        <span className="text-[14px] font-semibold" style={{ color: theme.fgSoft }}>
-          {count} programmes
+        <span className="flex items-baseline gap-2">
+          <span className="font-heading text-[clamp(56px,6vw,88px)] leading-[0.75] font-bold tracking-[-0.05em]">
+            {count}
+          </span>
+          <span className="text-[14px] font-semibold" style={{ color: theme.fgSoft }}>
+            programmes
+          </span>
         </span>
       </div>
       <div className="relative mt-auto pt-10">
@@ -85,30 +99,33 @@ function ProgrammeTile({ programme }: { programme: ProgrammeRecord }) {
     <TiltCard className="h-full" cursorLabel="View" tilt={5}>
       <Link
         href={`/programmes/${programme.slug}`}
-        className="group/card flex h-full flex-col overflow-hidden rounded-[32px] bg-white p-3 shadow-[0_24px_48px_-36px_rgb(126_13_36/0.55)] ring-1 ring-line"
+        className="group/card flex h-full overflow-hidden rounded-[28px] bg-white p-2.5 shadow-[0_24px_48px_-36px_rgb(126_13_36/0.55)] ring-1 ring-line sm:flex-col sm:rounded-[32px] sm:p-3"
       >
-        <div className="relative aspect-[4/3] overflow-hidden rounded-[24px]" style={{ background: theme.bg }}>
+        <div className="relative min-h-[132px] w-[38%] shrink-0 overflow-hidden rounded-[20px] sm:aspect-[4/3] sm:min-h-0 sm:w-full sm:rounded-[24px]" style={{ background: theme.bg }}>
           <Image
             src={visual.image}
             alt=""
             fill
-            sizes="(max-width: 640px) 90vw, (max-width: 1024px) 45vw, 320px"
+            sizes="(max-width: 640px) 38vw, (max-width: 1024px) 45vw, 320px"
             className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/card:scale-[1.06]"
           />
-          <span
-            className="sticker absolute top-3 left-3 text-[13px]"
-            style={{ background: theme.bg, color: theme.fg, "--tilt": "-3deg" } as CSSProperties}
-          >
-            {visual.ages}
+          <span className="absolute top-3 left-3 max-sm:hidden">
+            <span
+              className="sticker"
+              style={{ background: theme.bg, color: theme.fg, "--tilt": "-3deg" } as CSSProperties}
+            >
+              {visual.ages}
+            </span>
           </span>
         </div>
-        <div className="flex flex-1 flex-col px-3 pt-5 pb-3">
-          <h3 className="text-[22px] leading-[1.1] text-cocoa">{visual.name}</h3>
+        <div className="flex min-w-0 flex-1 flex-col py-2 pr-2 pl-4 sm:px-3 sm:pt-5 sm:pb-3">
+          <p className="mb-1.5 text-[13px] font-semibold text-wine sm:hidden">{visual.ages}</p>
+          <h3 className="text-[19px] sm:text-[22px] leading-[1.1] text-cocoa">{visual.name}</h3>
           {visual.subtitle ? (
-            <p className="mt-1 text-[14px] font-medium text-wine">{visual.subtitle}</p>
+            <p className="mt-1 text-[14px] font-medium text-wine max-sm:hidden">{visual.subtitle}</p>
           ) : null}
-          <p className="mt-3 text-[15px] leading-relaxed text-cocoa-soft">{lorem.card}</p>
-          <span className="mt-auto inline-flex items-center gap-2 pt-5 font-heading text-[15px] font-semibold text-brand">
+          <p className="mt-3 text-[15px] leading-relaxed text-cocoa-soft max-sm:hidden">{lorem.card}</p>
+          <span className="mt-auto inline-flex items-center gap-2 pt-3 font-heading text-[15px] sm:pt-5 font-semibold text-brand">
             View programme
             <span
               aria-hidden
@@ -123,17 +140,73 @@ function ProgrammeTile({ programme }: { programme: ProgrammeRecord }) {
   );
 }
 
+/** Soft prompt that squares off a row the programmes leave short. */
+function AskTile() {
+  return (
+    <Link
+      href={buildContactHref()}
+      className="group/ask relative flex h-full min-h-[200px] flex-col justify-between overflow-hidden rounded-[32px] border-2 border-dashed border-rose bg-blush p-6 transition-colors duration-300 hover:border-coral hover:bg-petal"
+    >
+      <Sparkle className="size-9 text-brand transition-transform duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover/ask:scale-125 group-hover/ask:rotate-45 motion-reduce:transition-none" />
+      <span>
+        <span className="block max-w-[14ch] font-heading text-[26px] leading-[1.05] font-semibold tracking-[-0.03em] text-wine">
+          Not sure which fits best?
+        </span>
+        <span className="mt-4 inline-flex items-center gap-2 font-heading text-[15px] font-semibold text-brand">
+          Ask our team
+          <ArrowRight className="size-4 transition-transform duration-300 group-hover/ask:translate-x-1" aria-hidden />
+        </span>
+      </span>
+    </Link>
+  );
+}
+
+/* Where the grid (2 columns from sm, 4 from lg) would leave empty cells. */
+const askAfter: Record<Filter, Partial<Record<ProgrammeCategoryId, string>>> = {
+  all: {
+    "confident-communicators": "hidden sm:block lg:hidden",
+    "talent-milestones": "hidden lg:block",
+  },
+  "little-explorers": { "little-explorers": "hidden lg:col-span-2 lg:block" },
+  "confident-communicators": { "confident-communicators": "hidden sm:block" },
+  "academic-growth": {},
+  "talent-milestones": { "talent-milestones": "hidden lg:col-span-2 lg:block" },
+  "future-skills": {},
+};
+
 export function ProgrammesExplorer() {
   const filter = useSyncExternalStore(subscribe, readFilter, () => "all" as Filter);
+  const topRef = useRef<HTMLDivElement>(null);
+  const barRef = useRef<HTMLDivElement>(null);
+  const lenis = useLenis();
+
+  // Keep the chosen chip in view on narrow screens, where the bar scrolls.
+  useEffect(() => {
+    const bar = barRef.current;
+    const chip = bar?.querySelector<HTMLElement>("[aria-pressed=true]");
+    if (!bar || !chip) return;
+    bar.scrollTo({
+      left: chip.offsetLeft - (bar.clientWidth - chip.offsetWidth) / 2,
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+    });
+  }, [filter]);
 
   const setFilter = useCallback((next: Filter) => {
     const url = new URL(window.location.href);
     if (next === "all") url.searchParams.delete("pathway");
     else url.searchParams.set("pathway", next);
-    window.history.replaceState(window.history.state, "", url);
+
+    // Filtering from deep in the list: start the new set at its first card.
+    const top = topRef.current;
+    if (top && top.getBoundingClientRect().top < 0) {
+      if (lenis) lenis.scrollTo(top, { immediate: true, force: true });
+      else top.scrollIntoView();
+    }
+    // `null` state: Next only syncs its own search params for calls it didn't make.
+    window.history.replaceState(null, "", url);
     window.dispatchEvent(new Event(FILTER_EVENT));
     logInfo("programmes.filter", { pathway: next });
-  }, []);
+  }, [lenis]);
 
   const visibleCategories = filter === "all" ? categoryIds : [filter];
   const chips: { id: Filter; label: string; count: number }[] = [
@@ -147,53 +220,60 @@ export function ProgrammesExplorer() {
 
   return (
     <LayoutGroup>
-      <div className="sticky top-[calc(var(--header-h)-4px)] z-30 -mx-5 px-5 py-3 sm:mx-0 sm:px-0">
-        <div
-          role="toolbar"
-          aria-label="Filter programmes by pathway"
-          className="flex gap-1.5 overflow-x-auto rounded-full bg-white/85 p-1.5 shadow-[0_18px_40px_-28px_rgb(126_13_36/0.55)] ring-1 ring-line backdrop-blur-xl [scrollbar-width:none] sm:inline-flex sm:max-w-full [&::-webkit-scrollbar]:hidden"
-          data-lenis-prevent-horizontal
-        >
-          {chips.map((chip) => {
-            const active = filter === chip.id;
-            const dot = chip.id === "all" ? "var(--brand)" : pathwayThemes[chip.id].bg;
-            return (
-              <button
-                key={chip.id}
-                type="button"
-                aria-pressed={active}
-                onClick={() => setFilter(chip.id)}
-                className={cn(
-                  "relative inline-flex h-11 shrink-0 items-center gap-2 rounded-full px-4 text-[15px] font-medium whitespace-nowrap transition-colors duration-200",
-                  active ? "text-white" : "text-cocoa hover:bg-petal",
-                )}
-              >
-                {active ? (
-                  <motion.span
-                    layoutId="programme-filter-pill"
-                    className="absolute inset-0 rounded-full bg-brand"
-                    transition={{ type: "spring", stiffness: 420, damping: 32 }}
-                  />
-                ) : null}
-                {chip.id !== "all" ? (
-                  <span
-                    aria-hidden
-                    className="relative size-3 rounded-full ring-2 ring-white/80"
-                    style={{ background: dot }}
-                  />
-                ) : null}
-                <span className="relative">{chip.label}</span>
-                <span
+      <Suspense fallback={null}>
+        <FilterUrlSync />
+      </Suspense>
+      <div ref={topRef} className="scroll-mt-[calc(var(--header-h)-4px)]" />
+      <div className="filter-bar sticky z-30 py-3">
+        <div className="overflow-hidden rounded-full bg-white/90 shadow-[0_18px_40px_-28px_rgb(126_13_36/0.55)] ring-1 ring-line backdrop-blur-xl sm:inline-block sm:max-w-full">
+          <div
+            ref={barRef}
+            role="group"
+            aria-label="Filter programmes by pathway"
+            className="relative flex gap-1.5 overflow-x-auto p-1.5 [scrollbar-width:none] max-xl:[mask-image:linear-gradient(90deg,#000_calc(100%-32px),transparent)] max-xl:pr-9 [&::-webkit-scrollbar]:hidden"
+            data-lenis-prevent-horizontal
+          >
+            {chips.map((chip) => {
+              const active = filter === chip.id;
+              const dot = chip.id === "all" ? "var(--brand)" : pathwayThemes[chip.id].bg;
+              return (
+                <button
+                  key={chip.id}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => setFilter(chip.id)}
                   className={cn(
-                    "relative rounded-full px-2 py-0.5 text-[12px] font-semibold",
-                    active ? "bg-white/20" : "bg-petal text-wine",
+                    "relative inline-flex h-11 shrink-0 items-center gap-2 rounded-full px-4 text-[15px] font-medium whitespace-nowrap transition-colors duration-200",
+                    active ? "text-white" : "text-cocoa hover:bg-petal",
                   )}
                 >
-                  {chip.count}
-                </span>
-              </button>
-            );
-          })}
+                  {active ? (
+                    <motion.span
+                      layoutId="programme-filter-pill"
+                      className="absolute inset-0 rounded-full bg-brand"
+                      transition={{ type: "spring", stiffness: 420, damping: 32 }}
+                    />
+                  ) : null}
+                  {chip.id !== "all" ? (
+                    <span
+                      aria-hidden
+                      className="relative size-3 rounded-full ring-2 ring-white/80"
+                      style={{ background: dot }}
+                    />
+                  ) : null}
+                  <span className="relative">{chip.label}</span>
+                  <span
+                    className={cn(
+                      "relative rounded-full px-2 py-0.5 text-[12px] font-semibold",
+                      active ? "bg-white/20" : "bg-petal text-wine",
+                    )}
+                  >
+                    {chip.count}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
         </div>
       </div>
 
@@ -203,7 +283,7 @@ export function ProgrammesExplorer() {
           : `Showing ${getProgrammesByCategory(filter).length} ${programmeCategories.find((c) => c.id === filter)?.title} programmes`}
       </p>
 
-      <motion.ul layout className="mt-8 grid gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4">
+      <motion.ul layout className="mt-6 grid gap-3 sm:mt-8 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4">
         <AnimatePresence mode="popLayout" initial={false}>
           {visibleCategories.flatMap((id) => [
             <motion.li
@@ -229,6 +309,19 @@ export function ProgrammesExplorer() {
                 <ProgrammeTile programme={programme} />
               </motion.li>
             )),
+            askAfter[filter][id] ? (
+              <motion.li
+                key={`ask-${id}`}
+                layout
+                initial={{ opacity: 0, scale: 0.9 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.9, transition: { duration: 0.18 } }}
+                transition={LAYOUT_SPRING}
+                className={askAfter[filter][id]}
+              >
+                <AskTile />
+              </motion.li>
+            ) : null,
           ])}
         </AnimatePresence>
       </motion.ul>
