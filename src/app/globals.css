@@ -306,56 +306,153 @@
 
 }
 
-/* Hero: one rounded photo. From 640px a white "notch" panel is cut into its
- * bottom-left corner and carries the headline; on phones it stacks below. */
-.hero-frame {
+/* Homepage hero: copy on the left, cut-out speaker over shapes on the right.
+ * Below 1024px it stacks: copy, speaker, then the facts on the hill. */
+.hero-stage {
   position: relative;
-  overflow: hidden;
-  border-radius: var(--frame-r) var(--frame-r) var(--frame-r) 120px;
-  background: var(--stone);
   isolation: isolate;
+  overflow: hidden;
+  background: var(--paper);
 }
 
-.hero-notch {
+.hero-hill {
+  position: absolute;
+  z-index: -1;
+  right: -45%;
+  bottom: -90px;
+  width: 190%;
+  height: 420px;
+  border-radius: 50% 50% 0 0 / 62% 62% 0 0;
+  background: #fbe4e7;
+  transform-origin: 60% 100%;
+}
+
+.hero-copy {
+  padding-top: 28px;
+}
+
+.hero-figure {
+  --speaker: min(88vw, 400px);
   position: relative;
-  z-index: 2;
+  width: var(--speaker);
+  height: calc(var(--speaker) * 1.06);
+  margin: 12px auto 0;
 }
 
-@media (min-width: 640px) {
-  .hero-frame {
-    border-radius: var(--frame-r);
+.hero-arch {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 74%;
+  height: 94%;
+  translate: -48% 0;
+  border-radius: 999px 999px 0 0;
+  background: var(--brand);
+  transform-origin: 50% 100%;
+}
+
+.hero-speaker {
+  position: absolute;
+  /* 2px past the edge so no sliver of arch shows under the shirt */
+  inset: auto 0 -2px;
+  height: 89%;
+}
+
+.hero-facts {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 0.8fr;
+  gap: 16px;
+  margin-inline: calc(var(--gutter) * -1);
+  padding: 20px var(--gutter) 24px;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+}
+
+.hero-chip {
+  position: absolute;
+  display: block;
+}
+
+.hero-chip--ring {
+  width: 11%;
+  aspect-ratio: 1;
+  top: 12%;
+  right: 1%;
+  border: 2.5px solid var(--brand);
+  border-radius: 32%;
+  rotate: 12deg;
+}
+
+.hero-chip--dot {
+  width: 7%;
+  aspect-ratio: 1;
+  top: 27%;
+  right: -3%;
+  border-radius: 999px;
+  background: #f0aeb9;
+}
+
+.hero-chip--star {
+  width: 13%;
+  aspect-ratio: 1;
+  left: 1%;
+  bottom: 34%;
+  color: #f0aeb9;
+}
+
+.doodle.hero-doodle-speech {
+  top: 4%;
+  left: -2%;
+  width: 24%;
+}
+
+.doodle.hero-doodle-burst {
+  top: 40%;
+  right: -5%;
+  width: 15%;
+  rotate: 34deg;
+}
+
+@media (min-width: 1024px) {
+  .hero-layout {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: clamp(600px, calc(100svh - var(--header-h)), 860px);
+    padding-block: 32px;
   }
 
-  .hero-notch {
+  .hero-hill {
+    right: -8%;
+    bottom: -14%;
+    width: 66%;
+    height: 74%;
+    border-radius: 50% 50% 0 0 / 88% 88% 0 0;
+  }
+
+  .hero-copy {
+    width: 54%;
+    padding-top: 0;
+  }
+
+  .hero-figure {
+    /* eased out past the text column so the pair fills the width */
+    --speaker: min(47vw, 740px, calc((100svh - var(--header-h)) * 0.88));
     position: absolute;
-    left: 0;
+    right: -2%;
     bottom: 0;
-    background: var(--paper);
-    border-top-right-radius: var(--frame-r);
+    margin: 0;
   }
 
-  .hero-notch::before,
-  .hero-notch::after {
-    content: "";
-    position: absolute;
-    width: var(--frame-r);
-    height: var(--frame-r);
-    background: radial-gradient(
-      circle at 100% 0,
-      transparent calc(var(--frame-r) - 0.5px),
-      var(--paper) var(--frame-r)
-    );
-    pointer-events: none;
-  }
-
-  .hero-notch::before {
-    left: 0;
-    bottom: 100%;
-  }
-
-  .hero-notch::after {
-    left: 100%;
-    bottom: 0;
+  .hero-facts {
+    width: min(42%, 440px);
+    margin: 40px 0 0;
+    padding: 22px 0 0;
+    border-top: 1px solid var(--line);
+    border-bottom: 0;
+    background: none;
   }
 }
 
@@ -416,17 +513,6 @@
   stroke-linejoin: round;
 }
 
-/* Rotating stamp badge */
-.stamp-spin {
-  animation: stamp-spin 30s linear infinite;
-}
-
-@keyframes stamp-spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
 /* —— Motion system ——
  * Hidden "before" states only apply when scripting is on and the visitor has
  * not asked for reduced motion, so content is always visible without JS.
@@ -464,6 +550,20 @@
 
   .hero-zoom {
     animation: hero-zoom 2s var(--ease-silk) both;
+  }
+
+  .hero-grow {
+    animation: hero-grow 1.2s var(--ease-silk) both;
+    animation-delay: var(--d, 0ms);
+  }
+
+  .hero-speaker {
+    animation: hero-speaker 1.3s var(--ease-silk) 220ms both;
+  }
+
+  .hero-pop {
+    animation: hero-pop 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+    animation-delay: var(--d, 600ms);
   }
 
   .scribble--auto path {
@@ -604,6 +704,35 @@
   }
 }
 
+@keyframes hero-grow {
+  from {
+    transform: translate3d(0, 40%, 0) scale(0.7);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes hero-speaker {
+  from {
+    transform: translate3d(0, 22%, 0);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes hero-pop {
+  from {
+    opacity: 0;
+    transform: scale(0) rotate(-40deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 @keyframes scribble-draw {
   from {
     stroke-dashoffset: 1;
@@ -614,10 +743,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .stamp-spin {
-    animation: none;
-  }
-
   /* Scroll-linked layers hold still; the journey thread shows fully drawn. */
   .parallax-layer,
   .journey-fill {
@@ -806,6 +931,13 @@ html.lenis body {
 }
 
 /* Hold the hero entrance until the loading screen starts to clear. */
-.site-loader[data-state="playing"] ~ * :is(.hero-rise .line-inner, .hero-fade, .hero-zoom, .scribble--auto path) {
+.site-loader[data-state="playing"] ~ * :is(.hero-rise .line-inner, .hero-fade, .hero-zoom, .hero-grow, .hero-speaker, .hero-pop, .scribble--auto path) {
   animation-play-state: paused;
+}
+
+/* Same for the hero's pen doodles, which reveal by transition. */
+.site-loader[data-state="playing"] ~ * .hero-stage svg[data-reveal="draw"] path {
+  opacity: 0;
+  stroke-dashoffset: 1;
+  transition: none;
 }

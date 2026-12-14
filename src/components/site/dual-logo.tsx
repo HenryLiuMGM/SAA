@@ -25,7 +25,7 @@ export function DualLogo({
     <Link
       href="/"
       className={cn(
-        "inline-flex items-center gap-4 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 sm:gap-5",
+        "inline-flex items-center gap-2 rounded-md min-[375px]:gap-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 sm:gap-5",
         !isHeader && "focus-visible:ring-offset-foreground",
         className,
       )}

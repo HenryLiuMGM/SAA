@@ -1,22 +1,20 @@
-import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import { ContactDetails } from "@/components/editorial/blocks";
 import { Doodle } from "@/components/editorial/doodle";
 import { EdImage } from "@/components/editorial/ed-image";
+import { HomeHero } from "@/components/editorial/home-hero";
 import { ArrowRight, Sparkle } from "@/components/editorial/icons";
 import { Journey } from "@/components/editorial/journey";
 import { Lines } from "@/components/editorial/lines";
 import { ProgrammeRail } from "@/components/editorial/programme-rail";
 import { Scribble } from "@/components/editorial/scribble";
-import { Stamp } from "@/components/editorial/stamp";
 import { EnquireCta } from "@/components/site/enquire-cta";
 import { EnquiryForm } from "@/components/site/enquiry-form";
 import { Button } from "@/components/ui/button";
 import { getPathwayCards } from "@/lib/editorial-content";
 import { homepageCopy } from "@/lib/homepage";
 import { loremParagraph, loremSentence } from "@/lib/lorem";
-import { programmes } from "@/lib/programmes";
 
 const approachRows = [
   {
@@ -37,8 +35,9 @@ const approachRows = [
   },
   {
     image: {
-      src: "/images/site/confident-classroom-presentation.png",
-      alt: "A student presenting confidently to the class",
+      src: "/images/site/vibrant-journey-left.webp",
+      alt: "An educator listening alongside his students",
+      position: "object-[58%_50%]",
     },
     shape: "pebble-arch",
     doodle: { variant: "burst", className: "-top-4 right-2 w-14 lg:right-8 lg:-top-2 lg:w-24" },
@@ -105,70 +104,7 @@ export function HomePage() {
 
   return (
     <>
-      {/* Hero */}
-      <section
-        id="home"
-        className="px-[var(--hero-pad)] pt-1 [--hero-pad:10px] sm:[--hero-pad:16px] lg:[--hero-pad:20px]"
-        aria-labelledby="hero-heading"
-      >
-        <div className="relative">
-          <div className="relative">
-            <div className="hero-frame h-[42svh] min-h-[280px] sm:h-[calc(100svh-var(--header-h)-12px)] sm:max-h-[980px] sm:min-h-[600px]">
-              <div className="hero-zoom absolute inset-0">
-                <Image
-                  src={homepageCopy.hero.image.src}
-                  alt={homepageCopy.hero.image.alt}
-                  fill
-                  preload
-                  loading="eager"
-                  fetchPriority="high"
-                  sizes="100vw"
-                  className="object-cover object-[70%_30%] sm:object-[62%_30%]"
-                />
-              </div>
-            </div>
-            <Stamp
-              href="/contact-us"
-              label="Enquire about 2027 places"
-              text="Enquire for 2027 · Enquire for 2027 · "
-              className="hero-fade absolute right-3 -bottom-10 z-[3] sm:top-8 sm:right-8 sm:bottom-auto"
-            />
-          </div>
-
-          <div className="hero-notch pt-9 pl-[calc(var(--gutter)-var(--hero-pad))] sm:w-fit sm:max-w-[70%] sm:pt-10 sm:pr-12 sm:pb-1 sm:pl-[calc(max(var(--gutter),(100%+2*var(--hero-pad)-1320px)/2)-var(--hero-pad))] lg:pt-12 lg:pr-16">
-            <p className="ed-kicker hero-fade mb-5" style={{ "--d": "0ms" } as CSSProperties}>
-              Upper Thomson, Singapore
-            </p>
-            <Lines
-              as="h1"
-              id="hero-heading"
-              mode="hero"
-              className="ed-display text-[clamp(2.75rem,7.2vw,7rem)] text-ink"
-              lines={[
-                "Lorem ipsum",
-                <>
-                  dolor sit{" "}
-                  <Scribble variant="underline" auto delay={950}>
-                    amet
-                  </Scribble>
-                  ,
-                </>,
-                "consectetur elit.",
-              ]}
-            />
-            <div
-              className="hero-fade mt-8 flex flex-wrap items-center gap-3 sm:mt-10"
-              style={{ "--d": "650ms" } as CSSProperties}
-            >
-              <Button render={<Link href="/our-programmes" />} nativeButton={false} size="lg">
-                Explore programmes
-                <ArrowRight />
-              </Button>
-              <EnquireCta label="Book a visit" variant="outline" size="lg" />
-            </div>
-          </div>
-        </div>
-      </section>
+      <HomeHero />
 
       {/* Intro statement */}
       <section className="ed-container grid gap-12 py-24 sm:py-32 lg:grid-cols-[1.6fr_1fr] lg:gap-24">
@@ -186,22 +122,6 @@ export function HomePage() {
           style={{ "--d": "150ms" } as CSSProperties}
         >
           <p className="ed-body">{loremParagraph(2, 4)}</p>
-          <dl className="grid grid-cols-[1.35fr_1fr_0.8fr] gap-x-4 border-t border-line pt-6 text-[14px]">
-            <div>
-              <dt className="text-ink-soft">Ages</dt>
-              <dd className="mt-1 font-display text-[22px] whitespace-nowrap text-ink">
-                18m – adult
-              </dd>
-            </div>
-            <div>
-              <dt className="text-ink-soft">Programmes</dt>
-              <dd className="mt-1 font-display text-[22px] text-ink">{programmes.length}</dd>
-            </div>
-            <div>
-              <dt className="text-ink-soft">Pathways</dt>
-              <dd className="mt-1 font-display text-[22px] text-ink">{cards.length}</dd>
-            </div>
-          </dl>
         </div>
       </section>
 
