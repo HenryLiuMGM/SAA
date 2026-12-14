@@ -21,16 +21,13 @@ const buttonVariants = cva(
         /** White CTA for brand-red panels */
         onBrand:
           "bg-white text-brand shadow-[0_12px_24px_-12px_rgb(74_8_21/0.6)] hover:scale-[1.04] hover:bg-petal focus-visible:ring-white/50",
-        /** Outline CTA for brand-red panels */
-        onBrandOutline:
-          "border-white/60 bg-transparent text-white hover:scale-[1.04] hover:border-white hover:bg-white/12 focus-visible:ring-white/40",
       },
       size: {
         default:
-          "h-12 min-h-12 gap-2.5 px-6 text-[15px] has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-3",
+          "h-12 min-h-12 gap-2.5 px-6 text-[15px]",
         xs: "h-8 min-h-8 gap-1 px-3 text-xs [&_svg:not([class*='size-'])]:size-3",
-        sm: "h-10 min-h-10 gap-1.5 px-4 text-[14px] has-data-[icon=inline-end]:pr-1.5 [&_svg:not([class*='size-'])]:size-3.5",
-        lg: "h-14 min-h-14 gap-3 px-7 text-[16px] has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-4",
+        sm: "h-11 min-h-11 gap-1.5 px-5 text-[15px] [&_svg:not([class*='size-'])]:size-3.5",
+        lg: "h-14 min-h-14 gap-3 px-7 text-[16px]",
         icon: "size-11",
         "icon-xs": "size-8 [&_svg:not([class*='size-'])]:size-3",
         "icon-sm": "size-9 [&_svg:not([class*='size-'])]:size-3.5",

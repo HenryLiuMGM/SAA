@@ -13,10 +13,7 @@ export const metadata: Metadata = {
 export default function PrivacyPage() {
   return (
     <section className="mesh-soft">
-     <div className="shell max-w-3xl pt-[calc(var(--header-h)+48px)] pb-20 sm:pb-28">
-      <p className="kicker mb-6">
-        {siteConfig.brands.primary.shortName} + {siteConfig.brands.partner.shortName}
-      </p>
+     <div className="shell max-w-3xl pt-[calc(var(--header-h)+48px)] pb-28 sm:pb-40">
       <h1 className="mb-5 text-[clamp(38px,5vw,64px)] text-cocoa">
         Privacy Notice
       </h1>
