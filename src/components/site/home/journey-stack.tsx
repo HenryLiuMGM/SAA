@@ -2,11 +2,11 @@
 
 import {
   motion,
-  useReducedMotion,
   useScroll,
   useTransform,
   type MotionValue,
 } from "motion/react";
+import { usePrefersReducedMotion } from "@/hooks/use-prefers-reduced-motion";
 import { CalendarCheck, Compass, MessageCircleHeart, Sparkles, type LucideIcon } from "lucide-react";
 import { useRef } from "react";
 import { EnquireCta } from "@/components/site/enquire-cta";
@@ -38,7 +38,7 @@ function StepCard({
   total: number;
   progress: MotionValue<number>;
 }) {
-  const reduce = useReducedMotion();
+  const reduce = usePrefersReducedMotion();
   // As later cards slide over this one, it settles back a little.
   const start = index / total;
   const scale = useTransform(progress, [start, 1], [1, 1 - (total - 1 - index) * 0.05]);

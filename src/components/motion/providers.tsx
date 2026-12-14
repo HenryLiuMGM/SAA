@@ -18,7 +18,8 @@ export function MotionProviders({ children }: { children: ReactNode }) {
         options={{
           lerp: 0.1,
           wheelMultiplier: 1,
-          anchors: { offset: -96 },
+          // Targets carry their own scroll-margin-top for the floating header.
+          anchors: true,
           stopInertiaOnNavigate: true,
         }}
       />

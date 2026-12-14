@@ -3,10 +3,10 @@
 import {
   motion,
   useMotionValue,
-  useReducedMotion,
   useSpring,
   useTransform,
 } from "motion/react";
+import { usePrefersReducedMotion } from "@/hooks/use-prefers-reduced-motion";
 import { useState, type CSSProperties, type PointerEvent, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
@@ -40,7 +40,7 @@ export function TiltCard({
   cursorLabel,
   cursorClassName,
 }: TiltCardProps) {
-  const reduce = useReducedMotion();
+  const reduce = usePrefersReducedMotion();
   const [hovered, setHovered] = useState(false);
 
   const px = useMotionValue(0.5);

@@ -2,11 +2,11 @@
 
 import {
   motion,
-  useReducedMotion,
   useScroll,
   useSpring,
   useTransform,
 } from "motion/react";
+import { usePrefersReducedMotion } from "@/hooks/use-prefers-reduced-motion";
 import type { CSSProperties, ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
@@ -40,7 +40,7 @@ export function Floating({
   driftDelay = 0,
   decorative = true,
 }: FloatingProps) {
-  const reduce = useReducedMotion();
+  const reduce = usePrefersReducedMotion();
   const { scrollY } = useScroll();
   const smooth = useSpring(scrollY, { stiffness: 120, damping: 30, mass: 0.6 });
   const y = useTransform(smooth, (v) => (reduce ? 0 : (v / 1000) * speed));

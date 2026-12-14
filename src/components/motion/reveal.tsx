@@ -5,6 +5,11 @@ import type { ReactNode } from "react";
 
 const SPRING = { type: "spring", stiffness: 170, damping: 22, mass: 0.9 } as const;
 
+/* Reveal once an element clears the bottom 12% of the screen. The huge top
+   margin also counts anything already above the viewport, so content skipped by
+   a fast scroll or an anchor jump is never left hidden. */
+const PASSED_MARGIN = "100000px 0px -12% 0px";
+
 const itemVariants: Variants = {
   hidden: { opacity: 0, y: 32, scale: 0.97 },
   shown: { opacity: 1, y: 0, scale: 1, transition: SPRING },
@@ -29,7 +34,7 @@ export function Reveal({ children, className, delay = 0, as = "div" }: RevealPro
       className={className}
       initial="hidden"
       whileInView="shown"
-      viewport={{ once: true, margin: "0px 0px -12% 0px" }}
+      viewport={{ once: true, margin: PASSED_MARGIN }}
       variants={{
         hidden: itemVariants.hidden,
         shown: { ...itemVariants.shown, transition: { ...SPRING, delay } },
@@ -58,7 +63,7 @@ export function Stagger({
       className={className}
       initial="hidden"
       whileInView="shown"
-      viewport={{ once: true, margin: "0px 0px -10% 0px" }}
+      viewport={{ once: true, margin: PASSED_MARGIN }}
       variants={{ hidden: {}, shown: { transition: { staggerChildren: stagger } } }}
     >
       {children}
