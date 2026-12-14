@@ -309,11 +309,10 @@ export function HomePage() {
               lines={[
                 "Lorem ipsum",
                 <>
-                  in four{" "}
                   <Scribble key="s" variant="circle">
-                    steps
-                  </Scribble>
-                  .
+                    dolor
+                  </Scribble>{" "}
+                  sit.
                 </>,
               ]}
             />
@@ -343,11 +342,14 @@ export function HomePage() {
         aria-labelledby="world-heading"
       >
         <div className="mb-12 flex flex-wrap items-end justify-between gap-6 sm:mb-16">
-          <Lines
-            id="world-heading"
-            className="ed-display text-[clamp(2.2rem,4.6vw,4rem)] text-ink"
-            lines={["Inside our world"]}
-          />
+          <div>
+            <p className="ed-kicker mb-5">Inside our world</p>
+            <Lines
+              id="world-heading"
+              className="ed-display text-[clamp(2.2rem,4.6vw,4rem)] text-ink"
+              lines={["Ut enim ad minim"]}
+            />
+          </div>
           <p
             className="max-w-sm text-[16px] leading-relaxed text-ink-soft"
             suppressHydrationWarning
