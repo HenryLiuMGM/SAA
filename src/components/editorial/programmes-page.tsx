@@ -105,7 +105,8 @@ export function ProgrammesPage() {
                   src={visual.image.src}
                   alt={visual.image.alt}
                   sizes="(min-width: 1024px) 34vw, 100vw"
-                  className={`${frameShapes[categoryIndex % frameShapes.length]} mt-10 aspect-[3/2] w-full max-w-[420px]`}
+                  parallax={3}
+                  className={`${frameShapes[categoryIndex % frameShapes.length]} mt-10 aspect-[4/3] w-full max-w-[420px]`}
                 />
               </div>
 

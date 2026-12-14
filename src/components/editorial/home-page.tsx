@@ -26,7 +26,7 @@ const approachRows = [
       position: "object-[78%_50%]",
     },
     shape: "pebble-a",
-    doodle: { variant: "speech", className: "-top-3 right-0 w-20 sm:-right-4 sm:top-4 sm:w-32" },
+    doodle: { variant: "speech", className: "-top-3 right-0 w-20 lg:-right-4 lg:top-4 lg:w-32" },
     link: { label: "See all programmes", href: "/our-programmes" },
     lines: [
       "Lorem ipsum dolor",
@@ -41,7 +41,7 @@ const approachRows = [
       alt: "A student presenting confidently to the class",
     },
     shape: "pebble-arch",
-    doodle: { variant: "burst", className: "-top-4 right-2 w-14 sm:right-8 sm:-top-2 sm:w-24" },
+    doodle: { variant: "burst", className: "-top-4 right-2 w-14 lg:right-8 lg:-top-2 lg:w-24" },
     link: { label: "See how it works", href: "/#getting-started" },
     lines: [
       "Sed do eiusmod",
@@ -60,7 +60,7 @@ const approachRows = [
       alt: "Two learners collaborating on a task",
     },
     shape: "pebble-c",
-    doodle: { variant: "star", className: "right-1 bottom-2 w-16 sm:right-4 sm:bottom-10 sm:w-24" },
+    doodle: { variant: "star", className: "right-1 bottom-2 w-16 lg:right-4 lg:bottom-10 lg:w-24" },
     link: { label: "Plan a visit", href: "/contact-us" },
     lines: [
       "Ut enim ad minim",
@@ -90,8 +90,8 @@ const worldTiles = [
   {
     title: "Through Our Lens",
     image: {
-      src: "/images/site/whatsapp-image-2026-10-21-at-1-06-50-pm-2.jpeg",
-      alt: "Two learners practising a conversation in class",
+      src: "/images/site/vibrant-journey-bottom-right.webp",
+      alt: "Learners posing with their notes before a showcase",
     },
   },
 ];
@@ -175,7 +175,7 @@ export function HomePage() {
         <div suppressHydrationWarning data-reveal="fade">
           <p className="ed-lead text-ink">
             Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do{" "}
-            <Scribble variant="circle">eiusmod</Scribble> tempor incididunt ut labore et dolore
+            <Scribble variant="circle" className="mr-[0.13em]!">eiusmod</Scribble> tempor incididunt ut labore et dolore
             magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation.
           </p>
         </div>
@@ -367,7 +367,7 @@ export function HomePage() {
                 delay={index * 120}
                 className={index === 1 ? "pebble-arch aspect-[4/5]" : "aspect-[4/5] rounded-[32px]"}
               />
-              <div className="mt-6 flex items-start justify-between gap-4">
+              <div className="mt-6 flex items-start justify-between gap-4 md:max-lg:flex-col-reverse md:max-lg:gap-3">
                 <div>
                   <h3 className="font-display text-[1.75rem] text-ink">{tile.title}</h3>
                   <p className="mt-2 text-[15px] leading-relaxed text-ink-soft">

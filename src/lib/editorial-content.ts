@@ -108,10 +108,6 @@ const PHOTOS = {
     src: "/images/site/whatsapp-image-2026-10-21-at-1-06-50-pm-2.jpeg",
     alt: "Two learners practising a conversation",
   },
-  groupwork: {
-    src: "/images/site/whatsapp-image-2026-10-21-at-1-06-45-pm-2.jpeg",
-    alt: "A group of learners solving a task at the whiteboard",
-  },
   seminar: {
     src: "/images/site/whatsapp-image-2026-10-21-at-1-06-47-pm-1.jpeg",
     alt: "A learner presenting to classmates around the room",
@@ -138,8 +134,8 @@ const programmePhotos: Record<string, Visual["image"]> = {
   "dsa-coaching-secondary": PHOTOS.mentor,
   "trinity-communication-skills": PHOTOS.seminar,
   "national-youth-orator-championship": PHOTOS.stage,
-  "futureready-leaders": PHOTOS.groupwork,
-  "marketing-minds": PHOTOS.notes,
+  "futureready-leaders": PHOTOS.notes,
+  "marketing-minds": PHOTOS.whiteboard,
 };
 
 /** Photo shown on a programme's page and cards. */
