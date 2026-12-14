@@ -1,121 +1,73 @@
 "use client";
 
-import { useEffect, useId, useRef, useState } from "react";
+import { AnimatePresence, motion, type Variants } from "motion/react";
+import { useLenis } from "lenis/react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ChevronDown, Menu, X } from "lucide-react";
+import { useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
+import { createPortal } from "react-dom";
 import { EnquireCta } from "@/components/site/enquire-cta";
-import { getPrimaryNav, type NavItem } from "@/lib/site";
+import { isActivePath } from "@/components/site/site-nav";
+import { buildWhatsAppUrl } from "@/lib/enquiry";
 import { logError } from "@/lib/logger";
+import { getPrimaryNav, siteConfig } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
-function isActivePath(pathname: string, href?: string) {
-  if (!href) return false;
-  if (href === "/") return pathname === "/";
-  return pathname === href || pathname.startsWith(`${href}/`);
-}
+const noopSubscribe = () => () => {};
 
-function MobileNavItem({
-  item,
-  pathname,
-  onNavigate,
-}: {
-  item: NavItem;
-  pathname: string;
-  onNavigate: () => void;
-}) {
-  const [expanded, setExpanded] = useState(false);
-  const panelId = useId();
+const listVariants: Variants = {
+  closed: {},
+  open: { transition: { staggerChildren: 0.05, delayChildren: 0.12 } },
+};
 
-  if (item.children?.length) {
-    const childActive = item.children.some((child) =>
-      isActivePath(pathname, child.href),
-    );
-
-    return (
-      <div className="border-b border-border">
-        <button
-          type="button"
-          className={cn(
-            "flex w-full items-center justify-between px-1 py-3 text-left text-base font-semibold text-foreground",
-            (expanded || childActive) && "text-primary",
-          )}
-          aria-expanded={expanded}
-          aria-controls={panelId}
-          onClick={() => setExpanded((value) => !value)}
-        >
-          {item.label}
-          <ChevronDown
-            className={cn(
-              "size-5 transition-transform",
-              expanded && "rotate-180",
-            )}
-            aria-hidden
-          />
-        </button>
-        {expanded ? (
-          <div id={panelId} className="pb-3 pl-3">
-            {item.children.map((child) => {
-              const active = isActivePath(pathname, child.href);
-              return (
-                <Link
-                  key={child.label}
-                  href={child.href}
-                  className={cn(
-                    "block rounded-md px-2 py-2.5 text-sm font-medium text-foreground hover:bg-muted hover:text-primary",
-                    active && "bg-muted text-primary",
-                  )}
-                  aria-current={active ? "page" : undefined}
-                  onClick={onNavigate}
-                >
-                  {child.label}
-                </Link>
-              );
-            })}
-          </div>
-        ) : null}
-      </div>
-    );
-  }
-
-  if (!item.href) return null;
-
-  const active = isActivePath(pathname, item.href);
-
-  return (
-    <Link
-      href={item.href}
-      className={cn(
-        "block border-b border-border px-1 py-3 text-base font-semibold text-foreground hover:text-primary",
-        active && "text-primary",
-      )}
-      aria-current={active ? "page" : undefined}
-      onClick={onNavigate}
-    >
-      {item.label}
-    </Link>
-  );
-}
+const itemVariants: Variants = {
+  closed: { opacity: 0, y: 24 },
+  open: { opacity: 1, y: 0, transition: { type: "spring", stiffness: 320, damping: 26 } },
+};
 
 export function MobileNav() {
   const [open, setOpen] = useState(false);
+  // Portal target only exists on the client.
+  const mounted = useSyncExternalStore(noopSubscribe, () => true, () => false);
   const pathname = usePathname();
   const panelId = useId();
   const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const openButtonRef = useRef<HTMLButtonElement>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
   const items = getPrimaryNav();
-
-  useEffect(() => {
-    setOpen(false);
-  }, [pathname]);
+  const lenis = useLenis();
 
   useEffect(() => {
     if (!open) return;
 
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
+    lenis?.stop();
 
     function onKeyDown(event: KeyboardEvent) {
-      if (event.key === "Escape") setOpen(false);
+      if (event.key === "Escape") {
+        setOpen(false);
+        openButtonRef.current?.focus();
+        return;
+      }
+      if (event.key !== "Tab" || !dialogRef.current) return;
+      // Keep Tab inside the open menu.
+      const focusable = dialogRef.current.querySelectorAll<HTMLElement>("a[href], button");
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last?.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first?.focus();
+      }
+    }
+
+    // The menu is hidden from lg up, so never leave the page locked behind it.
+    const desktop = window.matchMedia("(min-width: 1024px)");
+    function onDesktop() {
+      if (desktop.matches) setOpen(false);
     }
 
     try {
@@ -125,69 +77,111 @@ export function MobileNav() {
     }
 
     document.addEventListener("keydown", onKeyDown);
+    desktop.addEventListener("change", onDesktop);
     return () => {
       document.body.style.overflow = previousOverflow;
+      lenis?.start();
       document.removeEventListener("keydown", onKeyDown);
+      desktop.removeEventListener("change", onDesktop);
     };
-  }, [open]);
+  }, [open, lenis]);
+
+  const overlay = (
+    <AnimatePresence>
+      {open ? (
+        <motion.div
+          key="mobile-menu"
+          ref={dialogRef}
+          id={panelId}
+          role="dialog"
+          aria-modal="true"
+          aria-label="Site menu"
+          data-lenis-prevent
+          className="mesh-soft fixed inset-0 z-[300] flex flex-col overflow-y-auto lg:hidden"
+          initial={{ clipPath: "circle(0% at calc(100% - 44px) 44px)" }}
+          animate={{ clipPath: "circle(150% at calc(100% - 44px) 44px)" }}
+          exit={{ clipPath: "circle(0% at calc(100% - 44px) 44px)" }}
+          transition={{ type: "spring", stiffness: 180, damping: 28 }}
+        >
+          <div className="shell flex h-[var(--header-h)] shrink-0 items-center justify-between">
+            <p className="font-heading text-lg font-semibold text-wine">Menu</p>
+            <button
+              ref={closeButtonRef}
+              type="button"
+              className="grid size-12 place-items-center rounded-full bg-brand text-white"
+              aria-label="Close menu"
+              onClick={() => {
+                setOpen(false);
+                openButtonRef.current?.focus();
+              }}
+            >
+              <span aria-hidden className="relative block size-4">
+                <span className="absolute top-1/2 left-0 h-0.5 w-4 -translate-y-1/2 rotate-45 rounded-full bg-current" />
+                <span className="absolute top-1/2 left-0 h-0.5 w-4 -translate-y-1/2 -rotate-45 rounded-full bg-current" />
+              </span>
+            </button>
+          </div>
+
+          <nav aria-label="Mobile" className="shell flex-1 pt-6">
+            <motion.ul variants={listVariants} initial="closed" animate="open">
+              {items.map((item) => {
+                const active = isActivePath(pathname, item.href);
+                return (
+                  <motion.li key={item.label} variants={itemVariants}>
+                    <Link
+                      href={item.href}
+                      className={cn(
+                        "block py-3 font-heading text-[36px] leading-[1.1] font-semibold tracking-[-0.03em] transition-colors hover:text-brand",
+                        active ? "text-brand" : "text-cocoa",
+                      )}
+                      aria-current={active ? "page" : undefined}
+                      onClick={() => setOpen(false)}
+                    >
+                      {item.label}
+                    </Link>
+                  </motion.li>
+                );
+              })}
+            </motion.ul>
+          </nav>
+
+          <motion.div
+            className="shell grid gap-5 pt-8 pb-10"
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0, transition: { delay: 0.35, type: "spring", stiffness: 260, damping: 26 } }}
+          >
+            <EnquireCta className="w-full" label="Enquire" size="lg" onNavigate={() => setOpen(false)} />
+            <p className="flex justify-center gap-8 text-[16px] text-wine">
+              <a href={buildWhatsAppUrl()} target="_blank" rel="noopener noreferrer" className="link-line py-2">
+                WhatsApp us
+              </a>
+              <a href={siteConfig.contact.phoneHref} className="link-line py-2">
+                Call us
+              </a>
+            </p>
+          </motion.div>
+        </motion.div>
+      ) : null}
+    </AnimatePresence>
+  );
 
   return (
     <div className="lg:hidden">
       <button
+        ref={openButtonRef}
         type="button"
-        className="inline-flex size-11 items-center justify-center rounded-md border border-border bg-background text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        className="group grid size-11 place-items-center rounded-full bg-brand text-white transition-transform duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:scale-105 active:scale-95"
         aria-expanded={open}
         aria-controls={panelId}
-        aria-label={open ? "Close menu" : "Open menu"}
-        onClick={() => setOpen((value) => !value)}
+        aria-label="Open menu"
+        onClick={() => setOpen(true)}
       >
-        {open ? <X className="size-5" /> : <Menu className="size-5" />}
+        <span aria-hidden className="flex w-[18px] flex-col gap-[5px]">
+          <span className="h-0.5 w-full rounded-full bg-current" />
+          <span className="h-0.5 w-3/4 rounded-full bg-current transition-[width] duration-300 group-hover:w-full" />
+        </span>
       </button>
-
-      {open ? (
-        <div
-          className="fixed inset-0 z-50 bg-foreground/40 animate-shell-fade"
-          onClick={() => setOpen(false)}
-          aria-hidden
-        >
-          <div
-            id={panelId}
-            role="dialog"
-            aria-modal="true"
-            aria-label="Site menu"
-            className="absolute right-0 top-0 flex h-full w-full max-w-sm flex-col bg-background shadow-[0_20px_40px_rgba(0,0,0,0.12)]"
-            onClick={(event) => event.stopPropagation()}
-          >
-            <div className="flex items-center justify-between border-b border-border px-4 py-3">
-              <p className="text-sm font-semibold text-foreground">Menu</p>
-              <button
-                ref={closeButtonRef}
-                type="button"
-                className="inline-flex size-11 items-center justify-center rounded-md text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                aria-label="Close menu"
-                onClick={() => setOpen(false)}
-              >
-                <X className="size-5" />
-              </button>
-            </div>
-
-            <nav className="flex-1 overflow-y-auto px-4 py-2" aria-label="Mobile">
-              {items.map((item) => (
-                <MobileNavItem
-                  key={item.label}
-                  item={item}
-                  pathname={pathname}
-                  onNavigate={() => setOpen(false)}
-                />
-              ))}
-            </nav>
-
-            <div className="border-t border-border p-4">
-              <EnquireCta className="w-full" label="Enquire" size="lg" />
-            </div>
-          </div>
-        </div>
-      ) : null}
+      {mounted ? createPortal(overlay, document.body) : null}
     </div>
   );
 }

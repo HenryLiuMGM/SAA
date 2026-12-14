@@ -9,9 +9,11 @@ import { cn } from "@/lib/utils";
 type EnquireCtaProps = {
   programme?: string | null;
   label?: string;
-  variant?: "default" | "outline" | "secondary" | "ghost" | "onBrand" | "onBrandOutline";
+  variant?: "default" | "outline" | "secondary" | "ghost" | "onBrand";
   size?: "default" | "sm" | "lg";
   className?: string;
+  /** Runs on click, e.g. to close the mobile menu. */
+  onNavigate?: () => void;
 };
 
 export function EnquireCta({
@@ -20,8 +22,9 @@ export function EnquireCta({
   variant = "default",
   size = "default",
   className,
+  onNavigate,
 }: EnquireCtaProps) {
-  let href = "/#contact";
+  let href = "/contact-us#enquire";
 
   try {
     href = buildContactHref({ programme });
@@ -39,6 +42,7 @@ export function EnquireCta({
               programme: programme ?? null,
               href,
             });
+            onNavigate?.();
           }}
         />
       }

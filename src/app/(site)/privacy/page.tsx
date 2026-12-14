@@ -12,11 +12,9 @@ export const metadata: Metadata = {
 
 export default function PrivacyPage() {
   return (
-    <section className="editorial-edge mx-auto w-full max-w-3xl px-0 py-16 sm:py-20">
-      <p className="mb-4 text-sm font-medium text-primary">
-        {siteConfig.brands.primary.shortName} + {siteConfig.brands.partner.shortName}
-      </p>
-      <h1 className="mb-4 font-heading text-[40px] font-semibold leading-[1.06] tracking-[-0.04em] text-foreground max-sm:text-[32px]">
+    <section className="mesh-soft">
+     <div className="shell max-w-3xl pt-[calc(var(--header-h)+48px)] pb-28 sm:pb-40">
+      <h1 className="mb-5 text-[clamp(38px,5vw,64px)] text-cocoa">
         Privacy Notice
       </h1>
       <p className="mb-8 text-base leading-[1.65] text-muted-foreground">
@@ -24,9 +22,9 @@ export default function PrivacyPage() {
         the website enquiry form at Speech Academy Asia Upper Thomson.
       </p>
 
-      <div className="space-y-6 text-sm leading-relaxed text-muted-foreground">
+      <div className="space-y-8 text-[16px] leading-relaxed wrap-anywhere text-muted-foreground">
         <div>
-          <h2 className="mb-2 text-xl font-semibold text-foreground">
+          <h2 className="mb-2 text-[22px] text-cocoa">
             What we collect
           </h2>
           <p>
@@ -38,7 +36,7 @@ export default function PrivacyPage() {
         </div>
 
         <div>
-          <h2 className="mb-2 text-xl font-semibold text-foreground">
+          <h2 className="mb-2 text-[22px] text-cocoa">
             How we use enquiry details
           </h2>
           <p>
@@ -50,7 +48,7 @@ export default function PrivacyPage() {
         </div>
 
         <div>
-          <h2 className="mb-2 text-xl font-semibold text-foreground">
+          <h2 className="mb-2 text-[22px] text-cocoa">
             WhatsApp and other contact channels
           </h2>
           <p>
@@ -65,7 +63,7 @@ export default function PrivacyPage() {
         </div>
 
         <div>
-          <h2 className="mb-2 text-xl font-semibold text-foreground">
+          <h2 className="mb-2 text-[22px] text-cocoa">
             Questions
           </h2>
           <p>
@@ -77,7 +75,7 @@ export default function PrivacyPage() {
               {siteConfig.contact.email}
             </a>{" "}
             or visit our{" "}
-            <Link href="/#contact" className="font-medium text-primary hover:underline">
+            <Link href="/contact-us" className="font-medium text-primary hover:underline">
               Contact Us
             </Link>{" "}
             page.
@@ -88,6 +86,7 @@ export default function PrivacyPage() {
       <div className="mt-10">
         <EnquireCta label="Speak With Our Team" size="lg" />
       </div>
+     </div>
     </section>
   );
 }

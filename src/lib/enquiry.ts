@@ -23,14 +23,17 @@ function sanitizeProgramme(programme?: string | null): string | undefined {
 }
 
 /**
- * Contact CTA target — homepage contact section while /contact-us is paused.
+ * Contact CTA target — the enquiry page, carrying programme context so the
+ * form arrives pre-selected.
  */
-export function buildContactHref(_context: EnquiryContext = {}): string {
+export function buildContactHref(context: EnquiryContext = {}): string {
   try {
-    return "/#contact";
+    const programme = sanitizeProgramme(context.programme);
+    if (!programme) return "/contact-us#enquire";
+    return `/contact-us?programme=${encodeURIComponent(programme)}#enquire`;
   } catch (error) {
-    logError("enquiry.buildContactHref", error, { context: _context });
-    return "/#contact";
+    logError("enquiry.buildContactHref", error, { context });
+    return "/contact-us#enquire";
   }
 }
 

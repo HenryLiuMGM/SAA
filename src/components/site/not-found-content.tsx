@@ -10,75 +10,49 @@ const popularProgrammes =
 
 /** Branded 404 body (SEO plan 3.5): routes lost visitors to programmes, enquiry or WhatsApp. */
 export function NotFoundContent({
-  eyebrow = "Page not found",
   title = "Sorry, we couldn’t find that page.",
   description = "The link may be out of date, or the page may have moved. Here are some good places to continue.",
 }: {
-  eyebrow?: string;
   title?: string;
   description?: string;
 }) {
   return (
-    <section className="mx-auto w-[min(calc(100%-36px),1100px)] py-20 sm:py-28">
-      <p className="mb-4 text-[13px] font-semibold uppercase tracking-[0.14em] text-primary">
-        {eyebrow}
-      </p>
-      <h1 className="mb-4 max-w-[22ch] font-heading text-[40px] font-semibold leading-[1.06] tracking-[-0.04em] text-foreground max-sm:text-[32px]">
-        {title}
-      </h1>
-      <p className="mb-8 max-w-xl text-base leading-[1.65] text-muted-foreground">
-        {description}
-      </p>
+    <section className="mesh-hero">
+      <div className="shell pt-[calc(var(--header-h)+48px)] pb-28 sm:pb-40">
+        <h1 className="max-w-[16ch] text-[clamp(38px,5vw,72px)] text-cocoa">{title}</h1>
+        <p className="lede mt-5">{description}</p>
+        <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-4 text-brand">
+          <Button render={<Link href="/our-programmes" />} nativeButton={false} size="lg">
+            See our programmes
+          </Button>
+          <Link href="/contact-us" className="link-line">
+            Contact us
+          </Link>
+          <a href={buildWhatsAppUrl()} target="_blank" rel="noopener noreferrer" className="link-line">
+            WhatsApp us
+          </a>
+        </div>
 
-      <div className="mb-14 flex flex-wrap gap-3">
-        <Button render={<Link href="/#programmes" />} nativeButton={false} size="lg">
-          Explore Our Programmes
-        </Button>
-        <Button
-          render={<Link href="/#contact" />}
-          nativeButton={false}
-          size="lg"
-          variant="outline"
-        >
-          Send an Enquiry
-        </Button>
-        <Button
-          render={
-            <a href={buildWhatsAppUrl()} target="_blank" rel="noopener noreferrer" />
-          }
-          nativeButton={false}
-          size="lg"
-          variant="outline"
-        >
-          WhatsApp Us
-        </Button>
+        {popularProgrammes.length > 0 ? (
+          <nav aria-labelledby="popular-programmes-heading" className="mt-16">
+            <h2 id="popular-programmes-heading" className="mb-4 text-[24px] text-cocoa">
+              Popular programmes
+            </h2>
+            <ul className="grid gap-x-10 sm:grid-cols-2">
+              {popularProgrammes.map((link) => (
+                <li key={link.href} className="border-t border-line">
+                  <Link
+                    href={link.href}
+                    className="block py-4 text-[17px] font-semibold text-cocoa transition-colors hover:text-brand"
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        ) : null}
       </div>
-
-      {popularProgrammes.length > 0 ? (
-        <nav aria-labelledby="popular-programmes-heading">
-          <h2
-            id="popular-programmes-heading"
-            className="mb-4 font-sans text-[12px] font-bold uppercase tracking-[0.12em] text-primary"
-          >
-            Popular programmes
-          </h2>
-          <ul className="grid gap-x-8 border-t border-border sm:grid-cols-2">
-            {popularProgrammes.map((link) => (
-              <li key={link.href} className="border-b border-border">
-                <Link
-                  href={link.href}
-                  className="flex items-center justify-between py-4 text-[15px] font-semibold text-foreground transition-colors hover:text-primary"
-                >
-                  {link.label}
-                  <span aria-hidden className="text-primary">
-                    ↗
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
-      ) : null}
     </section>
   );
 }

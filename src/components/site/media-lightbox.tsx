@@ -28,11 +28,9 @@ export function MediaLightbox({ item, onClose }: MediaLightboxProps) {
   const captionId = useId();
   const closeRef = useRef<HTMLButtonElement>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
-  const [videoStarted, setVideoStarted] = useState(false);
-
-  useEffect(() => {
-    setVideoStarted(false);
-  }, [item?.id]);
+  // Track which item's video was started, so switching items resets it.
+  const [startedId, setStartedId] = useState<string | null>(null);
+  const videoStarted = item != null && startedId === item.id;
 
   useEffect(() => {
     if (!item) return;
@@ -52,15 +50,16 @@ export function MediaLightbox({ item, onClose }: MediaLightboxProps) {
     };
   }, [item]);
 
+  const itemId = item?.id ?? null;
   const handleClose = useCallback(() => {
     try {
-      logInfo("media-lightbox.close", { id: item?.id ?? null });
+      logInfo("media-lightbox.close", { id: itemId });
       onClose();
     } catch (error) {
-      logError("media-lightbox.close", error, { id: item?.id ?? null });
+      logError("media-lightbox.close", error, { id: itemId });
       onClose();
     }
-  }, [item?.id, onClose]);
+  }, [itemId, onClose]);
 
   useEffect(() => {
     if (!item) return;
@@ -169,7 +168,7 @@ export function MediaLightbox({ item, onClose }: MediaLightboxProps) {
                   )}
                   onClick={() => {
                     try {
-                      setVideoStarted(true);
+                      setStartedId(item.id);
                       logInfo("media-lightbox.play-video", {
                         id: item.id,
                         youtubeId: item.youtubeId,

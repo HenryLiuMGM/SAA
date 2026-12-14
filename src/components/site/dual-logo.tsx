@@ -27,8 +27,7 @@ export function DualLogo({
     <Link
       href="/"
       className={cn(
-        "inline-flex items-center gap-4 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 sm:gap-5",
-        !isHeader && "focus-visible:ring-offset-foreground",
+        "inline-flex shrink-0 items-center gap-3 rounded-full sm:gap-4",
         className,
       )}
       aria-label={`${siteConfig.brands.primary.name} and ${siteConfig.brands.partner.name} — Home`}
@@ -39,8 +38,7 @@ export function DualLogo({
         width={isHeader ? 160 : 180}
         height={saaHeight}
         className={cn(
-          "h-10 w-auto object-contain sm:h-12",
-          !isHeader && "h-12 sm:h-14",
+          isHeader ? "h-8 w-auto object-contain sm:h-10" : "h-12 w-auto object-contain sm:h-14",
         )}
         loading={priority ? "eager" : "lazy"}
         fetchPriority={priority ? "high" : "auto"}
@@ -48,8 +46,8 @@ export function DualLogo({
       <span
         aria-hidden
         className={cn(
-          "hidden h-8 w-px sm:block",
-          isHeader ? "bg-border" : "bg-white/25",
+          "h-6 w-px sm:h-8",
+          isHeader ? "bg-wine/15" : "bg-white/25",
         )}
       />
       <Image
@@ -58,8 +56,7 @@ export function DualLogo({
         width={isHeader ? 140 : 160}
         height={maaHeight}
         className={cn(
-          "h-9 w-auto object-contain sm:h-11",
-          !isHeader && "h-11 sm:h-12",
+          isHeader ? "h-7 w-auto object-contain sm:h-9" : "h-11 w-auto object-contain sm:h-12",
         )}
         loading={priority ? "eager" : "lazy"}
         fetchPriority={priority ? "high" : "auto"}
