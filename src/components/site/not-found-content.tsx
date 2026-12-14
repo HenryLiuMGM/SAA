@@ -1,4 +1,8 @@
 import Link from "next/link";
+import type { CSSProperties } from "react";
+import { ArrowUpRight } from "@/components/editorial/icons";
+import { Lines } from "@/components/editorial/lines";
+import { Scribble } from "@/components/editorial/scribble";
 import { Button } from "@/components/ui/button";
 import { buildWhatsAppUrl } from "@/lib/enquiry";
 import { footerLinkGroups } from "@/lib/site";
@@ -19,38 +23,41 @@ export function NotFoundContent({
   description?: string;
 }) {
   return (
-    <section className="mx-auto w-[min(calc(100%-36px),1100px)] py-20 sm:py-28">
-      <p className="mb-4 text-[13px] font-semibold uppercase tracking-[0.14em] text-primary">
+    <section className="ed-container py-20 sm:py-28">
+      <p className="ed-kicker hero-fade mb-6" style={{ "--d": "0ms" } as CSSProperties}>
         {eyebrow}
       </p>
-      <h1 className="mb-4 max-w-[22ch] font-heading text-[40px] font-semibold leading-[1.06] tracking-[-0.04em] text-foreground max-sm:text-[32px]">
-        {title}
-      </h1>
-      <p className="mb-8 max-w-xl text-base leading-[1.65] text-muted-foreground">
+      <Lines
+        as="h1"
+        mode="hero"
+        className="ed-display max-w-[18ch] text-[clamp(2.5rem,6vw,5rem)] text-ink"
+        lines={[
+          <>
+            <Scribble variant="circle" auto delay={700}>
+              404
+            </Scribble>{" "}
+            {title}
+          </>,
+        ]}
+      />
+      <p className="ed-body hero-fade mt-7 mb-10 text-[18px]" style={{ "--d": "350ms" } as CSSProperties}>
         {description}
       </p>
 
-      <div className="mb-14 flex flex-wrap gap-3">
-        <Button render={<Link href="/#programmes" />} nativeButton={false} size="lg">
-          Explore Our Programmes
+      <div className="hero-fade mb-16 flex flex-wrap gap-3" style={{ "--d": "450ms" } as CSSProperties}>
+        <Button render={<Link href="/our-programmes" />} nativeButton={false} size="lg">
+          Explore our programmes
+        </Button>
+        <Button render={<Link href="/contact-us" />} nativeButton={false} size="lg" variant="outline">
+          Send an enquiry
         </Button>
         <Button
-          render={<Link href="/#contact" />}
+          render={<a href={buildWhatsAppUrl()} target="_blank" rel="noopener noreferrer" />}
           nativeButton={false}
           size="lg"
           variant="outline"
         >
-          Send an Enquiry
-        </Button>
-        <Button
-          render={
-            <a href={buildWhatsAppUrl()} target="_blank" rel="noopener noreferrer" />
-          }
-          nativeButton={false}
-          size="lg"
-          variant="outline"
-        >
-          WhatsApp Us
+          WhatsApp us
         </Button>
       </div>
 
@@ -58,21 +65,19 @@ export function NotFoundContent({
         <nav aria-labelledby="popular-programmes-heading">
           <h2
             id="popular-programmes-heading"
-            className="mb-4 font-sans text-[12px] font-bold uppercase tracking-[0.12em] text-primary"
+            className="mb-4 font-sans text-[15px] font-semibold tracking-normal text-ink-soft"
           >
             Popular programmes
           </h2>
-          <ul className="grid gap-x-8 border-t border-border sm:grid-cols-2">
+          <ul className="grid gap-x-10 border-t border-line sm:grid-cols-2">
             {popularProgrammes.map((link) => (
-              <li key={link.href} className="border-b border-border">
+              <li key={link.href} className="border-b border-line">
                 <Link
                   href={link.href}
-                  className="flex items-center justify-between py-4 text-[15px] font-semibold text-foreground transition-colors hover:text-primary"
+                  className="group flex items-center justify-between py-5 font-display text-[1.25rem] text-ink transition-colors hover:text-brand"
                 >
                   {link.label}
-                  <span aria-hidden className="text-primary">
-                    ↗
-                  </span>
+                  <ArrowUpRight className="size-5 text-brand transition-transform duration-500 group-hover:rotate-45" />
                 </Link>
               </li>
             ))}

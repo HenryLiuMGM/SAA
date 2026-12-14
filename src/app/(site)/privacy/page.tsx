@@ -12,11 +12,11 @@ export const metadata: Metadata = {
 
 export default function PrivacyPage() {
   return (
-    <section className="editorial-edge mx-auto w-full max-w-3xl px-0 py-16 sm:py-20">
+    <section className="ed-container max-w-3xl py-16 sm:py-24">
       <p className="mb-4 text-sm font-medium text-primary">
         {siteConfig.brands.primary.shortName} + {siteConfig.brands.partner.shortName}
       </p>
-      <h1 className="mb-4 font-heading text-[40px] font-semibold leading-[1.06] tracking-[-0.04em] text-foreground max-sm:text-[32px]">
+      <h1 className="mb-4 ed-display text-[clamp(2.5rem,6vw,4.5rem)] text-ink">
         Privacy Notice
       </h1>
       <p className="mb-8 text-base leading-[1.65] text-muted-foreground">
@@ -77,7 +77,7 @@ export default function PrivacyPage() {
               {siteConfig.contact.email}
             </a>{" "}
             or visit our{" "}
-            <Link href="/#contact" className="font-medium text-primary hover:underline">
+            <Link href="/contact-us" className="font-medium text-primary hover:underline">
               Contact Us
             </Link>{" "}
             page.

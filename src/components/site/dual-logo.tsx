@@ -44,6 +44,7 @@ export function DualLogo({
         )}
         loading={priority ? "eager" : "lazy"}
         fetchPriority={priority ? "high" : "auto"}
+        style={{ width: "auto" }}
       />
       <span
         aria-hidden
@@ -63,6 +64,7 @@ export function DualLogo({
         )}
         loading={priority ? "eager" : "lazy"}
         fetchPriority={priority ? "high" : "auto"}
+        style={{ width: "auto" }}
       />
     </Link>
   );

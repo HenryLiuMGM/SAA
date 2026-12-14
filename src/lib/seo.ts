@@ -37,6 +37,13 @@ export const ourProgrammesSeo: PageSeo = {
     "Public speaking, English and Chinese enrichment, PSLE oral coaching, subject coaching and leadership programmes for kids at Upper Thomson. Enquire today.",
 };
 
+/** /contact-us (enquiry form, centre details and map). */
+export const contactSeo: PageSeo = {
+  title: "Contact Us | Upper Thomson Enrichment Centre",
+  description:
+    "Speak with Speech Academy Asia Upper Thomson and M & A Education about programmes, availability or a visit to our centre at 215H Upper Thomson Road.",
+};
+
 /** Webflow "/admissions" row → /getting-started (paused). */
 export const gettingStartedSeo: PageSeo = {
   title: "Admissions & Enrolment | Speech Academy Asia Upper Thomson",

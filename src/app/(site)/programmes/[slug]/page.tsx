@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { PageTransition } from "@/components/editorial/page-transition";
 import { JsonLd } from "@/components/site/json-ld";
 import { ProgrammeDetail } from "@/components/site/programme-detail";
 import { logInfo } from "@/lib/logger";
@@ -9,6 +10,13 @@ import {
 } from "@/lib/programmes";
 import { pageMetadata, programmeSeo } from "@/lib/seo";
 import { courseJsonLd } from "@/lib/structured-data";
+
+/**
+ * Blocking route: every slug is prerendered via generateStaticParams, and
+ * reading params at the top level keeps notFound() a real 404 for unknown
+ * slugs (a Suspense-streamed notFound would ship a 200 shell first).
+ */
+export const instant = false;
 
 type ProgrammePageProps = {
   params: Promise<{ slug: string }>;
@@ -56,7 +64,9 @@ export default async function ProgrammePage({ params }: ProgrammePageProps) {
   return (
     <>
       <JsonLd data={courseJsonLd(programme)} />
-      <ProgrammeDetail programme={programme} />
+      <PageTransition>
+        <ProgrammeDetail programme={programme} />
+      </PageTransition>
     </>
   );
 }

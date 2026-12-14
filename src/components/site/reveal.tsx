@@ -40,10 +40,8 @@ export function Reveal({
         "(prefers-reduced-motion: reduce)",
       ).matches;
 
-      if (reduceMotion) {
-        setVisible(true);
-        return;
-      }
+      // globals.css already shows .reveal-base for reduced motion.
+      if (reduceMotion) return;
 
       const observer = new IntersectionObserver(
         (entries) => {
@@ -60,7 +58,7 @@ export function Reveal({
       return () => observer.disconnect();
     } catch (error) {
       logError("Reveal.observe", error);
-      setVisible(true);
+      node.classList.add("reveal-visible");
     }
   }, []);
 

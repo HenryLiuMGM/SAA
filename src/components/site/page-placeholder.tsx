@@ -15,11 +15,11 @@ export function PagePlaceholder({
   phaseNote = "Content for this page will arrive in a later development batch. The shared header, footer and enquiry pattern are ready for staging review.",
 }: PagePlaceholderProps) {
   return (
-    <section className="editorial-edge mx-auto w-full max-w-3xl px-0 py-16 sm:py-20">
+    <section className="ed-container max-w-3xl py-16 sm:py-24">
       <p className="mb-4 text-sm font-medium text-primary">
         {siteConfig.brands.primary.shortName} + {siteConfig.brands.partner.shortName}
       </p>
-      <h1 className="mb-4 font-heading text-[40px] font-semibold leading-[1.06] tracking-[-0.04em] text-foreground max-sm:text-[32px]">
+      <h1 className="mb-4 ed-display text-[clamp(2.5rem,6vw,4.5rem)] text-ink">
         {title}
       </h1>
       <p className="mb-4 text-base leading-[1.65] text-muted-foreground">
@@ -34,7 +34,7 @@ export function PagePlaceholder({
       <div className="flex flex-wrap gap-3">
         <EnquireCta label="Speak With Our Team" size="lg" />
         <Button
-          render={<Link href="/#programmes" />}
+          render={<Link href="/our-programmes" />}
           nativeButton={false}
           variant="outline"
           size="lg"

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useActionState, useEffect, useMemo } from "react";
 import { submitEnquiry } from "@/app/actions/enquiry";
+import { Sparkle } from "@/components/editorial/icons";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -96,18 +97,24 @@ export function EnquiryForm({
     return (
       <div
         className={cn(
-          "rounded-xl border p-6 sm:p-8",
+          "rounded-[28px] border p-6 sm:p-10",
           isBrand
             ? "border-white/20 bg-brand"
-            : "border-border bg-background",
+            : "border-line bg-white shadow-[0_40px_90px_-50px_rgba(42,31,34,0.4)]",
           className,
         )}
         role="status"
         aria-live="polite"
       >
+        <span
+          aria-hidden
+          className="mb-6 inline-flex size-14 items-center justify-center rounded-full bg-blush text-brand animate-in zoom-in-50 spin-in-12 duration-700"
+        >
+          <Sparkle className="size-7" />
+        </span>
         <h2
           className={cn(
-            "mb-3 font-heading text-[25px] font-semibold leading-[1.22] tracking-[-0.04em]",
+            "mb-3 font-display text-[clamp(1.75rem,3vw,2.25rem)] font-normal leading-[1.1] tracking-[-0.025em]",
             headingClass,
           )}
         >
@@ -139,11 +146,11 @@ export function EnquiryForm({
           <Button
             render={
               <Link
-                href="/#programmes"
+                href="/our-programmes"
                 onClick={() => {
                   logInfo("EnquiryForm.successProgrammes.click", {
                     source,
-                    href: "/#programmes",
+                    href: "/our-programmes",
                   });
                 }}
               />
@@ -167,28 +174,28 @@ export function EnquiryForm({
   return (
     <div
       className={cn(
-        "rounded-xl border p-6 sm:p-8",
+        "rounded-[28px] border p-6 sm:p-10",
         isBrand
           ? "border-white/20 bg-brand"
-          : "border-border bg-background",
+          : "border-line bg-white shadow-[0_40px_90px_-50px_rgba(42,31,34,0.4)]",
         className,
       )}
     >
       <h2
         className={cn(
-          "mb-2 font-heading text-[25px] font-semibold leading-[1.22] tracking-[-0.04em]",
+          "mb-3 font-display text-[clamp(1.75rem,3vw,2.25rem)] font-normal leading-[1.1] tracking-[-0.025em]",
           headingClass,
         )}
       >
         {title}
       </h2>
-      <p className={cn("mb-6 text-sm leading-relaxed", helperClass)}>
+      <p className={cn("mb-8 text-[15px] leading-relaxed", helperClass)}>
         {description}
       </p>
 
       <form
         action={formAction}
-        className="space-y-4"
+        className="space-y-5"
         noValidate
         onSubmit={() => {
           logInfo("EnquiryForm.submit_attempt", {
