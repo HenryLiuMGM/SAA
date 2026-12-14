@@ -103,7 +103,7 @@ export function JourneyStack() {
         <div className="lg:sticky lg:top-[calc(var(--header-h)+48px)] lg:self-start">
           <p className="kicker">Getting started</p>
           <h2 id="journey-heading" className="mt-5 max-w-[12ch] text-cocoa">
-            How it works
+            Lorem ipsum dolor sit.
           </h2>
           <p className="lede mt-5">{lorem.medium}</p>
           <ol className="mt-8 hidden gap-2 lg:grid">

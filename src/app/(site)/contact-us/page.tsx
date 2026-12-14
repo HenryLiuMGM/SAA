@@ -73,7 +73,7 @@ export default function ContactUsPage() {
         <Blob className="-top-20 right-[-8%] size-[480px] opacity-70" color="var(--coral)" speed={-80} />
         <div className="shell relative">
           <p className="kicker">Contact us</p>
-          <h1 className="mt-6 max-w-[12ch] text-cocoa">Let&rsquo;s talk about your child</h1>
+          <h1 className="mt-6 max-w-[12ch] text-cocoa">Lorem ipsum dolor sit amet.</h1>
           <p className="lede mt-6">{lorem.medium}</p>
 
           <ul className="mt-12 grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4">

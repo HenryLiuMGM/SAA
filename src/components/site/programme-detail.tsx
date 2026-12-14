@@ -317,7 +317,7 @@ export function ProgrammeDetail({ programme }: ProgrammeDetailProps) {
         </section>
       ) : null}
 
-      <EnquireBand title="Ready to say hello?" programme={programme.title} />
+      <EnquireBand programme={programme.title} />
     </article>
   );
 }

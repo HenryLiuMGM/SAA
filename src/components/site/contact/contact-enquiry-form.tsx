@@ -15,7 +15,7 @@ export function ContactEnquiryForm() {
       key={programme ?? "none"}
       source="contact-us"
       programme={programme}
-      title="Send us a note"
+      title="Lorem ipsum dolor"
       description={lorem.short}
     />
   );
@@ -23,5 +23,5 @@ export function ContactEnquiryForm() {
 
 /** Same form without query context, rendered while the URL is read. */
 export function ContactEnquiryFormFallback() {
-  return <EnquiryForm source="contact-us" title="Send us a note" description={lorem.short} />;
+  return <EnquiryForm source="contact-us" title="Lorem ipsum dolor" description={lorem.short} />;
 }

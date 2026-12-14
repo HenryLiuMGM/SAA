@@ -13,7 +13,7 @@ export function HomeContact() {
             <div className="px-2 pt-6 sm:px-0 sm:pt-0">
               <p className="kicker kicker--light">Contact us</p>
               <h2 id="contact-heading" className="mt-5 max-w-[12ch] text-white">
-                Let&rsquo;s find the right next step
+                Lorem ipsum dolor sit amet.
               </h2>
               <p className="mt-5 max-w-[44ch] text-[18px] leading-relaxed text-white/85">{lorem.medium}</p>
               <ContactDetails tone="light" className="mt-10" />
@@ -21,7 +21,7 @@ export function HomeContact() {
             </div>
             <EnquiryForm
               source="homepage"
-              title="Send us a note"
+              title="Lorem ipsum dolor"
               description={lorem.short}
               className="self-start"
             />

@@ -24,7 +24,7 @@ export default function OurProgrammesPage() {
           <p className="kicker">
             {programmes.length} programmes, {programmeCategories.length} pathways
           </p>
-          <h1 className="mt-6 max-w-[13ch] text-cocoa">Find your learning pathway</h1>
+          <h1 className="mt-6 max-w-[13ch] text-cocoa">Lorem ipsum dolor sit amet.</h1>
           <p className="lede mt-6">{lorem.long}</p>
 
           {/* Photo discs — desktop only, so phones get straight to the list */}
@@ -56,7 +56,7 @@ export default function OurProgrammesPage() {
             <Floating className="right-0 bottom-6" speed={-160} drift={14} driftDelay={-3}>
               <span className="sticker sticker--red" style={{ "--tilt": "5deg" } as CSSProperties}>
                 <Sparkle className="size-4" />
-                Ages 18 months to 19
+                Ages 18 months to adult
               </span>
             </Floating>
           </div>

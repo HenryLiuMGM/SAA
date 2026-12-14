@@ -94,7 +94,7 @@ export function PathwaysBento() {
           <Reveal>
             <p className="kicker">Our programmes</p>
             <h2 id="pathways-heading" className="mt-5 max-w-[16ch] text-cocoa">
-              Five pathways, one place to grow
+              Lorem ipsum dolor sit amet elit.
             </h2>
           </Reveal>
           <Reveal delay={0.08} className="flex flex-col items-start gap-5 lg:items-end lg:text-right">

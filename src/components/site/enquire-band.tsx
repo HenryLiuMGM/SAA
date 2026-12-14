@@ -9,7 +9,7 @@ import { buildWhatsAppUrl } from "@/lib/enquiry";
 
 /** Closing call-to-action used at the end of programme pages. */
 export function EnquireBand({
-  title = "Not sure where to start?",
+  title = "Lorem ipsum dolor sit amet elit?",
   programme,
 }: {
   title?: string;

@@ -100,7 +100,7 @@ export function MomentsShowcase() {
           <div>
             <p className="kicker">Inside our world</p>
             <h2 id="moments-heading" className="mt-5 max-w-[14ch] text-cocoa">
-              A peek inside our classrooms
+              Ut enim ad minim
             </h2>
           </div>
           <p className="lede sm:max-w-[34ch]">{lorem.short}</p>

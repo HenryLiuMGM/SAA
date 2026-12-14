@@ -11,7 +11,7 @@ import { homepageCopy } from "@/lib/homepage";
 import { programmeCategories } from "@/lib/programmes";
 
 /**
- * Hero: SEO headline + quick pathway finder on the left, a photo collage
+ * Hero: headline + quick pathway finder on the left, a photo collage
  * with drifting stickers on the right. The headline and main photo render
  * statically (no entrance animation) so they never delay LCP.
  */
@@ -35,9 +35,7 @@ export function HomeHero() {
             </span>
           </p>
           <h1 className="mt-6 max-w-[14ch] text-[clamp(40px,5.6vw,84px)] text-cocoa">
-            {hero.titleBefore}
-            {hero.titleEmphasis}
-            {hero.titleAfter}
+            Lorem ipsum dolor sit amet, consectetur elit.
           </h1>
           <p className="lede mt-6">{lorem.medium}</p>
 
@@ -105,7 +103,7 @@ export function HomeHero() {
           <Floating className="top-[8%] left-[-2%] sm:left-[2%]" speed={-90} drift={12}>
             <span className="sticker" style={{ "--tilt": "-6deg" } as CSSProperties}>
               <Sparkle className="size-4 text-brand" />
-              Ages 18 months to 19
+              Ages 18 months to adult
             </span>
           </Floating>
           <Floating className="top-[46%] right-[-3%]" speed={-160} drift={15} driftDelay={-4}>
