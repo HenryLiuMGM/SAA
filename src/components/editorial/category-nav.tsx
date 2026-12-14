@@ -24,19 +24,27 @@ export function CategoryNav({ categories }: { categories: Category[] }) {
         const visible = entries
           .filter((entry) => entry.isIntersecting)
           .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
-        if (visible) {
-          setActive(visible.target.id);
-          return;
-        }
-        // Back above the first pathway: reset rather than keep the last one.
-        const first = sections[0];
-        if (first && first.getBoundingClientRect().top > 0) setActive(first.id);
+        if (visible) setActive(visible.target.id);
       },
       { rootMargin: "-35% 0px -55% 0px" },
     );
 
+    // "Has the first pathway been reached?" The tall top margin means this only
+    // flips to false above it, even when jumping straight from the page end.
+    const first = sections[0];
+    const reset = new IntersectionObserver(
+      ([entry]) => {
+        if (first && !entry.isIntersecting) setActive(first.id);
+      },
+      { rootMargin: "100000px 0px -45% 0px" },
+    );
+
     sections.forEach((section) => observer.observe(section));
-    return () => observer.disconnect();
+    if (first) reset.observe(first);
+    return () => {
+      observer.disconnect();
+      reset.disconnect();
+    };
   }, [categories]);
 
   useEffect(() => {

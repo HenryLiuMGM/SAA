@@ -11,13 +11,6 @@ import {
 import { pageMetadata, programmeSeo } from "@/lib/seo";
 import { courseJsonLd } from "@/lib/structured-data";
 
-/**
- * Blocking route: every slug is prerendered via generateStaticParams, and
- * reading params at the top level keeps notFound() a real 404 for unknown
- * slugs (a Suspense-streamed notFound would ship a 200 shell first).
- */
-export const instant = false;
-
 type ProgrammePageProps = {
   params: Promise<{ slug: string }>;
 };
