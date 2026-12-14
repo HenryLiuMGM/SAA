@@ -16,8 +16,6 @@ export function DualLogo({
   priority = false,
 }: DualLogoProps) {
   const isHeader = size === "header";
-  const saaHeight = isHeader ? 48 : 56;
-  const maaHeight = isHeader ? 44 : 52;
 
   const saaSrc = isHeader
     ? siteConfig.brands.primary.logoSrc
@@ -36,15 +34,14 @@ export function DualLogo({
       <Image
         src={saaSrc}
         alt={siteConfig.brands.primary.logoAlt}
-        width={isHeader ? 160 : 180}
-        height={saaHeight}
+        width={isHeader ? 114 : 132}
+        height={isHeader ? 48 : 56}
         className={cn(
           "h-10 w-auto object-contain sm:h-12",
           !isHeader && "h-12 sm:h-14",
         )}
         loading={priority ? "eager" : "lazy"}
         fetchPriority={priority ? "high" : "auto"}
-        style={{ width: "auto" }}
       />
       <span
         aria-hidden
@@ -56,15 +53,14 @@ export function DualLogo({
       <Image
         src={siteConfig.brands.partner.logoSrc}
         alt={siteConfig.brands.partner.logoAlt}
-        width={isHeader ? 140 : 160}
-        height={maaHeight}
+        width={isHeader ? 92 : 101}
+        height={isHeader ? 44 : 48}
         className={cn(
           "h-9 w-auto object-contain sm:h-11",
           !isHeader && "h-11 sm:h-12",
         )}
         loading={priority ? "eager" : "lazy"}
         fetchPriority={priority ? "high" : "auto"}
-        style={{ width: "auto" }}
       />
     </Link>
   );

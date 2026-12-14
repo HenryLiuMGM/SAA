@@ -1,9 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { useActionState, useEffect, useMemo } from "react";
+import { useActionState, useEffect, useMemo, useRef } from "react";
 import { submitEnquiry } from "@/app/actions/enquiry";
 import { Sparkle } from "@/components/editorial/icons";
+import { getLenis } from "@/components/editorial/motion-runtime";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -59,6 +60,19 @@ export function EnquiryForm({
       trackLead({ source, programme: state.programme });
     }
   }, [state, source]);
+
+  // On phones the first invalid field is usually above the fold by the time
+  // the button is pressed, so take the visitor (and the keyboard) back to it.
+  const formRef = useRef<HTMLFormElement>(null);
+  useEffect(() => {
+    if (state.status !== "error" || !state.fieldErrors) return;
+    const field = formRef.current?.querySelector<HTMLElement>('[aria-invalid="true"]');
+    if (!field) return;
+    field.focus({ preventScroll: true });
+    const lenis = getLenis();
+    if (lenis) lenis.scrollTo(field, { offset: -window.innerHeight * 0.25, duration: 0.9 });
+    else field.scrollIntoView({ block: "center" });
+  }, [state]);
 
   const defaultProgramme = useMemo(() => {
     try {
@@ -194,6 +208,7 @@ export function EnquiryForm({
       </p>
 
       <form
+        ref={formRef}
         action={formAction}
         className="space-y-5"
         noValidate

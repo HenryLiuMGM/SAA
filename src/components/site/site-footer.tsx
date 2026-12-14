@@ -26,9 +26,9 @@ export function SiteFooter() {
         <div className="grid gap-12 pb-14 sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_0.8fr_1.1fr] lg:gap-10">
           <div className="space-y-5">
             <DualLogo size="footer" />
-            <p className="ed-lead max-w-[16ch] text-[1.75rem] text-white" data-reveal="fade">
+            <p className="ed-lead max-w-[14ch] text-[1.75rem] text-white" suppressHydrationWarning data-reveal="fade">
               Lorem ipsum dolor sit{" "}
-              <Scribble variant="underline" className="[&>svg]:text-[#ff6b86]">
+              <Scribble variant="underline" className="[--scribble:#ff6b86]">
                 amet
               </Scribble>
               .

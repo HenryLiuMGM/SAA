@@ -90,7 +90,6 @@ export function MenuOverlay({ open, onClose, pathname }: MenuOverlayProps) {
           id="site-menu"
           ref={panelRef}
           role="dialog"
-          aria-modal="true"
           aria-label="Site menu"
           data-lenis-prevent
           className="fixed inset-x-0 bottom-0 top-[var(--header-h)] z-[190] overflow-y-auto bg-blush"
