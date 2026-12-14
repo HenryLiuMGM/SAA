@@ -40,6 +40,7 @@ export function ProgrammeRail({ cards }: { cards: PathwayCard[] }) {
       <div
         ref={railRef}
         className="rail pb-2"
+        suppressHydrationWarning
         data-reveal="stagger"
         aria-label="Programme pathways"
         role="list"

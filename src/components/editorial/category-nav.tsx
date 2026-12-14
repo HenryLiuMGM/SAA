@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { getLenis } from "@/components/editorial/motion-runtime";
+import { ANCHOR_SCROLL, getLenis } from "@/components/editorial/motion-runtime";
 import { cn } from "@/lib/utils";
 
 type Category = { id: string; title: string };
@@ -24,7 +24,13 @@ export function CategoryNav({ categories }: { categories: Category[] }) {
         const visible = entries
           .filter((entry) => entry.isIntersecting)
           .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
-        if (visible) setActive(visible.target.id);
+        if (visible) {
+          setActive(visible.target.id);
+          return;
+        }
+        // Back above the first pathway: reset rather than keep the last one.
+        const first = sections[0];
+        if (first && first.getBoundingClientRect().top > 0) setActive(first.id);
       },
       { rootMargin: "-35% 0px -55% 0px" },
     );
@@ -46,8 +52,10 @@ export function CategoryNav({ categories }: { categories: Category[] }) {
     const target = document.getElementById(id);
     if (!lenis || !target) return;
     event.preventDefault();
-    const offset = -(document.querySelector("header")?.offsetHeight ?? 80) - 72;
-    lenis.scrollTo(target, { offset, duration: 1.4 });
+    // Keep Lenis' own window-level anchor handler from starting a second scroll.
+    event.stopPropagation();
+    // Offset comes from the section's scroll-margin-top.
+    lenis.scrollTo(target, ANCHOR_SCROLL);
     history.replaceState(null, "", `#${id}`);
   }
 

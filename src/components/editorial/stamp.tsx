@@ -19,7 +19,7 @@ export function Stamp({
       href={href}
       aria-label={label}
       className={cn(
-        "group relative flex size-[118px] items-center justify-center rounded-full bg-brand text-white shadow-[0_24px_50px_-20px_rgba(181,18,50,0.7)] transition-transform duration-700 ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:scale-[1.07] sm:size-[136px]",
+        "group relative flex size-[96px] items-center justify-center rounded-full bg-brand text-white shadow-[0_24px_50px_-20px_rgba(181,18,50,0.7)] transition-transform duration-700 ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:scale-[1.07] sm:size-[136px]",
         className,
       )}
     >
@@ -33,7 +33,7 @@ export function Stamp({
           </textPath>
         </text>
       </svg>
-      <ArrowUpRight className="size-7 transition-transform duration-700 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:rotate-45" />
+      <ArrowUpRight className="size-6 transition-transform duration-700 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:rotate-45 sm:size-7" />
     </Link>
   );
 }

@@ -28,6 +28,7 @@ export function Lines({
     <Tag
       id={id}
       className={cn(mode === "hero" && "hero-rise", className)}
+      suppressHydrationWarning
       data-reveal={mode === "scroll" ? "lines" : undefined}
       style={{ "--d": `${delay}ms` } as CSSProperties}
     >

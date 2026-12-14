@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
+import { motion, useScroll, useTransform } from "motion/react";
 import { useRef, type CSSProperties } from "react";
 import { cn } from "@/lib/utils";
 
@@ -16,7 +16,8 @@ type EdImageProps = {
   /** Parallax travel as a % of the frame height (0 disables). */
   parallax?: number;
   delay?: number;
-  priority?: boolean;
+  /** Load eagerly (above the fold). No preload: these frames are desktop-only. */
+  eager?: boolean;
 };
 
 /**
@@ -33,15 +34,16 @@ export function EdImage({
   curtain = true,
   parallax = 8,
   delay = 0,
-  priority = false,
+  eager = false,
 }: EdImageProps) {
   const frameRef = useRef<HTMLDivElement>(null);
-  const reduce = useReducedMotion();
-  const travel = reduce ? 0 : parallax;
   const { scrollYProgress } = useScroll({
     target: frameRef,
     offset: ["start end", "end start"],
   });
+  // The layer is taller than the frame by `parallax`% on each side. `y` is a
+  // percentage of the layer, so convert or the photo would slide off its frame.
+  const travel = parallax / (1 + parallax / 50);
   const y = useTransform(scrollYProgress, [0, 1], [`-${travel}%`, `${travel}%`]);
 
   return (
@@ -52,15 +54,16 @@ export function EdImage({
         "overflow-hidden bg-stone",
         className,
       )}
+      suppressHydrationWarning
       data-reveal={curtain ? "curtain" : undefined}
       style={{ "--d": `${delay}ms` } as CSSProperties}
     >
       <motion.div
-        className="absolute inset-x-0"
+        className="parallax-layer absolute inset-x-0"
         style={{
           y,
-          top: `-${travel}%`,
-          bottom: `-${travel}%`,
+          top: `-${parallax}%`,
+          bottom: `-${parallax}%`,
         }}
       >
         <div className="curtain-media absolute inset-0">
@@ -69,8 +72,7 @@ export function EdImage({
             alt={alt}
             fill
             sizes={sizes}
-            preload={priority}
-            loading={priority ? "eager" : undefined}
+            loading={eager ? "eager" : undefined}
             className={cn("object-cover", imageClassName)}
           />
         </div>

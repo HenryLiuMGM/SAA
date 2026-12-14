@@ -32,7 +32,7 @@ export function CtaBand({
             className="ed-display text-[clamp(2.2rem,5vw,4.25rem)] text-ink"
             lines={lines}
           />
-          <div data-reveal="fade">
+          <div suppressHydrationWarning data-reveal="fade">
             <p className="mb-7 max-w-md text-[16px] leading-relaxed text-ink-soft">
               {loremParagraph(1, seed)}
             </p>
@@ -105,9 +105,10 @@ export function ContactDetails({
         </a>
         <a
           href={contact.emailHref}
-          className="block break-all text-[17px] text-ink transition-colors hover:text-brand"
+          className="block text-[17px] text-ink transition-colors hover:text-brand"
         >
-          {contact.email}
+          {contact.email.split("@")[0]}
+          <wbr />@{contact.email.split("@")[1]}
         </a>
       </div>
 

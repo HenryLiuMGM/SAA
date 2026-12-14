@@ -153,6 +153,11 @@
     color: var(--ink);
   }
 
+  /* Anchor targets stop just below the sticky header. */
+  main [id] {
+    scroll-margin-top: var(--header-h);
+  }
+
   h1,
   h2,
   h3,
@@ -194,8 +199,11 @@
   }
 }
 
-/* —— Layout & type primitives —— */
+/* —— Layout & type primitives ——
+ * In the components layer so Tailwind utilities can still override them.
+ */
 
+@layer components {
 .ed-container {
   width: min(100% - (var(--gutter) * 2), 1320px);
   margin-inline: auto;
@@ -293,49 +301,62 @@
 }
 
 .pebble-arch {
-  border-radius: 999px 999px 34px 34px;
+  border-radius: 50% 50% 34px 34px / 40% 40% 34px 34px;
 }
 
-/* Hero frame with a white "notch" panel cut into the photo. */
+}
+
+/* Hero: one rounded photo. From 640px a white "notch" panel is cut into its
+ * bottom-left corner and carries the headline; on phones it stacks below. */
 .hero-frame {
   position: relative;
   overflow: hidden;
-  border-radius: var(--frame-r);
+  border-radius: var(--frame-r) var(--frame-r) var(--frame-r) 120px;
   background: var(--stone);
   isolation: isolate;
 }
 
 .hero-notch {
-  position: absolute;
-  left: 0;
-  bottom: 0;
+  position: relative;
   z-index: 2;
-  background: var(--paper);
-  border-top-right-radius: var(--frame-r);
 }
 
-.hero-notch::before,
-.hero-notch::after {
-  content: "";
-  position: absolute;
-  width: var(--frame-r);
-  height: var(--frame-r);
-  background: radial-gradient(
-    circle at 100% 0,
-    transparent calc(var(--frame-r) - 0.5px),
-    var(--paper) var(--frame-r)
-  );
-  pointer-events: none;
-}
+@media (min-width: 640px) {
+  .hero-frame {
+    border-radius: var(--frame-r);
+  }
 
-.hero-notch::before {
-  left: 0;
-  bottom: 100%;
-}
+  .hero-notch {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    background: var(--paper);
+    border-top-right-radius: var(--frame-r);
+  }
 
-.hero-notch::after {
-  left: 100%;
-  bottom: 0;
+  .hero-notch::before,
+  .hero-notch::after {
+    content: "";
+    position: absolute;
+    width: var(--frame-r);
+    height: var(--frame-r);
+    background: radial-gradient(
+      circle at 100% 0,
+      transparent calc(var(--frame-r) - 0.5px),
+      var(--paper) var(--frame-r)
+    );
+    pointer-events: none;
+  }
+
+  .hero-notch::before {
+    left: 0;
+    bottom: 100%;
+  }
+
+  .hero-notch::after {
+    left: 100%;
+    bottom: 0;
+  }
 }
 
 /* Hand-drawn scribble marks (underline / circle) */
@@ -349,7 +370,7 @@
   position: absolute;
   pointer-events: none;
   overflow: visible;
-  color: var(--brand);
+  color: var(--scribble, var(--brand));
 }
 
 .scribble--underline > svg {
@@ -357,6 +378,11 @@
   width: 106%;
   bottom: -0.16em;
   height: 0.32em;
+}
+
+/* air around the ring so it never touches the neighbouring letters */
+.scribble--circle {
+  margin-inline: 0.13em 0.06em;
 }
 
 .scribble--circle > svg {
@@ -369,6 +395,23 @@
 .scribble path {
   fill: none;
   stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Loose hand-drawn doodles that sit on the edge of a photo */
+.doodle {
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+  overflow: visible;
+  color: var(--brand);
+}
+
+.doodle path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
@@ -393,9 +436,14 @@
 .line-mask {
   display: block;
   overflow: hidden;
-  /* room for descenders inside the mask */
-  padding-bottom: 0.1em;
-  margin-bottom: -0.1em;
+  /* room for descenders and scribble marks inside the mask */
+  padding-block: 0.24em;
+  margin-block: -0.24em;
+}
+
+/* adjoining negative margins collapse, so take both lines' padding back here */
+.line-mask + .line-mask {
+  margin-top: -0.48em;
 }
 
 .line-inner {
@@ -427,7 +475,7 @@
 
 @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
   [data-reveal="lines"] .line-inner {
-    transform: translate3d(0, 110%, 0);
+    transform: translate3d(0, 150%, 0);
     transition: transform 1.15s var(--ease-silk);
     transition-delay: calc(var(--d, 0ms) + var(--i, 0) * 90ms);
   }
@@ -481,6 +529,22 @@
     stroke-dashoffset: 0;
   }
 
+  svg[data-reveal="draw"] path {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    /* round caps leave a dot at offset 1, so hide the path until it draws */
+    opacity: 0;
+    transition:
+      stroke-dashoffset 1s var(--ease-soft),
+      opacity 0.01s linear;
+    transition-delay: calc(var(--d, 0ms) + var(--i, 0) * 160ms);
+  }
+
+  svg[data-reveal="draw"][data-inview] path {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+
   [data-reveal="stagger"] > * {
     opacity: 0;
     transform: translate3d(0, 24px, 0);
@@ -513,7 +577,7 @@
 
 @keyframes line-rise {
   from {
-    transform: translate3d(0, 110%, 0);
+    transform: translate3d(0, 150%, 0);
   }
   to {
     transform: none;
@@ -552,6 +616,12 @@
 @media (prefers-reduced-motion: reduce) {
   .stamp-spin {
     animation: none;
+  }
+
+  /* Scroll-linked layers hold still; the journey thread shows fully drawn. */
+  .parallax-layer,
+  .journey-fill {
+    transform: none !important;
   }
 }
 

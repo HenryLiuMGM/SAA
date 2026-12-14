@@ -7,6 +7,12 @@ import { logError } from "@/lib/logger";
 
 let lenisInstance: Lenis | null = null;
 
+/** Unhurried ease-in-out travel for in-page links. */
+export const ANCHOR_SCROLL = {
+  duration: 1.3,
+  easing: (t: number) => (t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2),
+};
+
 /** The page's Lenis instance, or null when smooth scroll is off (reduced motion / SSR). */
 export function getLenis(): Lenis | null {
   return lenisInstance;
@@ -32,6 +38,8 @@ export function setScrollLocked(locked: boolean) {
  *  - Lenis smooth scroll (skipped for prefers-reduced-motion)
  *  - a single IntersectionObserver that flags `[data-reveal]` elements with
  *    `data-inview` so the CSS reveal transitions in globals.css can play.
+ *    It can run before a streamed section has hydrated, so revealed elements
+ *    carry `suppressHydrationWarning` for that one extra attribute.
  * Renders nothing.
  */
 export function MotionRuntime() {
@@ -42,16 +50,12 @@ export function MotionRuntime() {
     if (reduce) return;
 
     try {
-      const headerOffset =
-        parseFloat(
-          getComputedStyle(document.documentElement).getPropertyValue("--header-h"),
-        ) || 80;
-
       const instance = new Lenis({
         autoRaf: true,
         lerp: 0.085,
         wheelMultiplier: 0.95,
-        anchors: { offset: -(headerOffset + 12) },
+        // Lenis honours each target's scroll-margin-top, so no extra offset.
+        anchors: ANCHOR_SCROLL,
         stopInertiaOnNavigate: true,
         allowNestedScroll: true,
       });
