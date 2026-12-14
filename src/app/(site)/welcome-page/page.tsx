@@ -11,16 +11,16 @@ export const metadata = {
 
 export default function WelcomePage() {
   return (
-    <section className="home-surface-warm relative overflow-hidden">
-      <div className="relative mx-auto flex w-full max-w-3xl flex-col items-center px-0 py-20 text-center sm:py-24">
-        <p className="animate-welcome-fade-in mb-6 font-heading text-[40px] font-semibold leading-[1.06] tracking-[-0.04em] text-foreground max-sm:text-[32px]">
+    <section className="mesh-hero relative overflow-hidden">
+      <div className="shell relative flex max-w-3xl flex-col items-center pt-[calc(var(--header-h)+56px)] pb-24 text-center">
+        <p className="animate-welcome-fade-in mb-6 font-heading text-[40px] font-semibold leading-[1.06] tracking-[-0.04em] text-cocoa max-sm:text-[32px]">
           Speech Academy Asia
           <span className="mt-2 block text-[25px] font-semibold text-primary sm:text-[28px]">
             Upper Thomson
           </span>
         </p>
 
-        <h1 className="animate-welcome-fade-up mb-4 font-heading text-[32px] font-semibold leading-[1.22] tracking-[-0.04em] text-foreground [animation-delay:120ms] sm:text-[40px] sm:leading-[1.06]">
+        <h1 className="mb-4 text-[clamp(44px,7vw,88px)] text-cocoa">
           Welcome
         </h1>
 
@@ -35,7 +35,7 @@ export default function WelcomePage() {
         <div className="animate-welcome-fade-up flex flex-wrap items-center justify-center gap-3 [animation-delay:360ms]">
           <EnquireCta label="Speak With Our Team" size="lg" />
           <Button
-            render={<Link href="/#programmes" />}
+            render={<Link href="/our-programmes" />}
             nativeButton={false}
             variant="outline"
             size="lg"

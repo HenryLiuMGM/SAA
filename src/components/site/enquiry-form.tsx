@@ -1,5 +1,6 @@
 "use client";
 
+import { motion } from "motion/react";
 import Link from "next/link";
 import { useActionState, useEffect, useMemo } from "react";
 import { submitEnquiry } from "@/app/actions/enquiry";
@@ -94,20 +95,29 @@ export function EnquiryForm({
 
   if (state.status === "success") {
     return (
-      <div
+      <motion.div
+        initial={{ scale: 0.92, opacity: 0, rotate: -1.5 }}
+        animate={{ scale: 1, opacity: 1, rotate: 0 }}
+        transition={{ type: "spring", stiffness: 260, damping: 18 }}
         className={cn(
-          "rounded-xl border p-6 sm:p-8",
+          "rounded-[28px] p-6 sm:rounded-[36px] sm:p-10",
           isBrand
-            ? "border-white/20 bg-brand"
-            : "border-border bg-background",
+            ? "bg-brand"
+            : "bg-white shadow-[0_30px_60px_-40px_rgb(126_13_36/0.6)]",
           className,
         )}
         role="status"
         aria-live="polite"
       >
+        <span
+          aria-hidden
+          className="mb-6 grid size-16 place-items-center rounded-full bg-petal text-3xl text-brand"
+        >
+          ✓
+        </span>
         <h2
           className={cn(
-            "mb-3 font-heading text-[25px] font-semibold leading-[1.22] tracking-[-0.04em]",
+            "mb-3 font-heading text-[32px] leading-[1.05] font-semibold tracking-[-0.03em]",
             headingClass,
           )}
         >
@@ -139,11 +149,11 @@ export function EnquiryForm({
           <Button
             render={
               <Link
-                href="/#programmes"
+                href="/our-programmes"
                 onClick={() => {
                   logInfo("EnquiryForm.successProgrammes.click", {
                     source,
-                    href: "/#programmes",
+                    href: "/our-programmes",
                   });
                 }}
               />
@@ -154,7 +164,7 @@ export function EnquiryForm({
             Explore Our Programmes
           </Button>
         </div>
-      </div>
+      </motion.div>
     );
   }
 
@@ -167,28 +177,28 @@ export function EnquiryForm({
   return (
     <div
       className={cn(
-        "rounded-xl border p-6 sm:p-8",
+        "rounded-[28px] p-6 sm:rounded-[36px] sm:p-10",
         isBrand
-          ? "border-white/20 bg-brand"
-          : "border-border bg-background",
+          ? "bg-brand"
+          : "bg-white shadow-[0_30px_60px_-40px_rgb(126_13_36/0.6)]",
         className,
       )}
     >
       <h2
         className={cn(
-          "mb-2 font-heading text-[25px] font-semibold leading-[1.22] tracking-[-0.04em]",
+          "mb-2 font-heading text-[32px] leading-[1.05] font-semibold tracking-[-0.03em]",
           headingClass,
         )}
       >
         {title}
       </h2>
-      <p className={cn("mb-6 text-sm leading-relaxed", helperClass)}>
+      <p className={cn("mb-8 text-[15px] leading-relaxed", helperClass)}>
         {description}
       </p>
 
       <form
         action={formAction}
-        className="space-y-4"
+        className="space-y-5"
         noValidate
         onSubmit={() => {
           logInfo("EnquiryForm.submit_attempt", {

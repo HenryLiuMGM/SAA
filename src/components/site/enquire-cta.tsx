@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { ArrowChip } from "@/components/site/arrow-chip";
 import { Button } from "@/components/ui/button";
 import { buildContactHref } from "@/lib/enquiry";
 import { logError, logInfo } from "@/lib/logger";
@@ -12,6 +13,8 @@ type EnquireCtaProps = {
   variant?: "default" | "outline" | "secondary" | "ghost" | "onBrand" | "onBrandOutline";
   size?: "default" | "sm" | "lg";
   className?: string;
+  /** Adds the round arrow chip at the end of the pill. */
+  withArrow?: boolean;
 };
 
 export function EnquireCta({
@@ -20,8 +23,9 @@ export function EnquireCta({
   variant = "default",
   size = "default",
   className,
+  withArrow = false,
 }: EnquireCtaProps) {
-  let href = "/#contact";
+  let href = "/contact-us#enquire";
 
   try {
     href = buildContactHref({ programme });
@@ -48,6 +52,9 @@ export function EnquireCta({
       className={cn(className)}
     >
       {label}
+      {withArrow ? (
+        <ArrowChip tone={variant === "onBrand" || variant === "outline" ? "brand" : "light"} />
+      ) : null}
     </Button>
   );
 }

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Playfair_Display, Quicksand } from "next/font/google";
+import { Bricolage_Grotesque, Instrument_Sans } from "next/font/google";
 import { GoogleTagManager } from "@next/third-parties/google";
 import { Suspense } from "react";
 import { SiteAnalytics } from "@/components/site/analytics";
@@ -8,16 +8,17 @@ import { homeSeo, SHARE_IMAGE, SITE_NAME } from "@/lib/seo";
 import { siteConfig } from "@/lib/site";
 import "./globals.css";
 
-const playfair = Playfair_Display({
-  variable: "--font-playfair",
+// Display: chunky, characterful grotesque (variable opsz + width axes).
+const bricolage = Bricolage_Grotesque({
+  variable: "--font-bricolage",
   subsets: ["latin"],
-  weight: ["600", "700"],
+  axes: ["opsz", "wdth"],
 });
 
-const quicksand = Quicksand({
-  variable: "--font-quicksand",
+// Body: calm, highly legible sans that stays out of the display face's way.
+const instrument = Instrument_Sans({
+  variable: "--font-instrument",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
 });
 
 export const metadata: Metadata = {
@@ -41,11 +42,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${playfair.variable} ${quicksand.variable} h-full antialiased`}
+      className={`${bricolage.variable} ${instrument.variable} h-full antialiased`}
     >
       {GTM_ID ? <GoogleTagManager gtmId={GTM_ID} /> : null}
       <body className="flex min-h-full flex-col font-sans">
         {children}
+        {/* Scroll-reveal content starts hidden for JS users only. */}
+        <noscript>
+          <style>{`[data-reveal]{opacity:1!important;transform:none!important}`}</style>
+        </noscript>
         <Suspense fallback={null}>
           <SiteAnalytics />
         </Suspense>

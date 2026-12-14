@@ -1,288 +1,297 @@
 import Image from "next/image";
 import Link from "next/link";
+import { CalendarDays, Check, ChevronRight, Clock, MapPin, Sparkles, Timer, Users } from "lucide-react";
+import type { CSSProperties } from "react";
+import { Floating } from "@/components/motion/floating";
+import { Reveal, Stagger, StaggerItem } from "@/components/motion/reveal";
+import { TiltCard } from "@/components/motion/tilt-card";
+import { EnquireBand } from "@/components/site/enquire-band";
 import { EnquireCta } from "@/components/site/enquire-cta";
-import { Reveal } from "@/components/site/reveal";
+import { Sparkle } from "@/components/site/seal";
 import { Button } from "@/components/ui/button";
+import { lorem, loremList, pathwayThemes, programmeVisual } from "@/lib/design";
+import { buildWhatsAppUrl } from "@/lib/enquiry";
 import {
+  getProgrammesByCategory,
   isOutcomeGroup,
   programmeCategories,
   type ProgrammeRecord,
 } from "@/lib/programmes";
 import { programmeSeo } from "@/lib/seo";
-import { siteConfig } from "@/lib/site";
 
 type ProgrammeDetailProps = {
   programme: ProgrammeRecord;
 };
 
-function BulletList({ items }: { items: string[] }) {
-  return (
-    <ul className="space-y-3">
-      {items.map((item) => (
-        <li key={item} className="flex gap-3 text-base leading-[1.65] text-muted-foreground">
-          <span
-            aria-hidden
-            className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-primary"
-          />
-          <span>{item}</span>
-        </li>
-      ))}
-    </ul>
-  );
-}
-
 export function ProgrammeDetail({ programme }: ProgrammeDetailProps) {
-  const category = programmeCategories.find(
-    (item) => item.id === programme.categoryId,
+  const category = programmeCategories.find((item) => item.id === programme.categoryId);
+  const theme = pathwayThemes[programme.categoryId];
+  const visual = programmeVisual(programme);
+  const related = getProgrammesByCategory(programme.categoryId).filter(
+    (p) => p.slug !== programme.slug,
   );
+  const outcomeCount = isOutcomeGroup(programme.outcomes)
+    ? programme.outcomes.reduce((n, g) => n + g.items.length, 0)
+    : programme.outcomes.length;
 
-  const quickFacts = [
-    { label: "Age or stage", value: programme.suitableFor },
-    { label: "Programme duration", value: programme.details.duration },
-    { label: "Lesson duration", value: programme.details.lessonDuration },
-    { label: "Frequency", value: programme.details.frequency },
-    { label: "Language / location", value: programme.details.location },
-    { label: "Availability", value: programme.availabilityLabel },
+  const facts = [
+    { icon: Users, label: "Age or stage", value: programme.suitableFor },
+    { icon: Timer, label: "Each lesson", value: programme.details.lessonDuration },
+    { icon: CalendarDays, label: "How often", value: programme.details.frequency },
+    { icon: Clock, label: "Programme length", value: programme.details.duration },
+    { icon: MapPin, label: "Where", value: "215H Upper Thomson Road" },
+    { icon: Sparkles, label: "Availability", value: programme.availabilityLabel },
   ];
 
   return (
-    <article className="overflow-x-clip">
-      <section className="home-surface-warm relative overflow-hidden border-b border-border">
-        <div className="relative mx-auto grid w-full max-w-7xl gap-12 px-0 py-16 sm:py-20 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-16">
+    <article>
+      {/* Hero — tinted with this pathway's red */}
+      <section
+        className="relative isolate overflow-hidden pt-[calc(var(--header-h)+28px)] pb-16 sm:pb-24"
+        style={{
+          background: `radial-gradient(60% 70% at 90% 10%, color-mix(in srgb, ${theme.bg} 70%, white) 0%, transparent 70%), radial-gradient(50% 60% at 0% 100%, var(--petal) 0%, transparent 70%), var(--blush)`,
+        }}
+      >
+        <div className="shell relative grid items-center gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
           <div>
-            <Reveal>
-              <p className="home-eyebrow mb-4">
-                {category?.title ?? "Our Programmes"}
-              </p>
-            </Reveal>
-            <Reveal delay={60}>
-              <p className="mb-3 text-sm font-medium text-muted-foreground">
-                Suitable for {programme.suitableFor}
-              </p>
-            </Reveal>
-            <Reveal delay={100}>
-              <h1 className="mb-5 max-w-[18ch] font-heading text-[40px] font-semibold leading-[1.06] tracking-[-0.04em] text-foreground max-sm:text-[32px]">
-                {programmeSeo[programme.slug]?.h1 ?? programme.title}
-              </h1>
-            </Reveal>
-            <Reveal delay={140}>
-              <p className="mb-4 max-w-xl text-base leading-[1.65] text-muted-foreground">
-                {programme.overview}
-              </p>
-            </Reveal>
-            <Reveal delay={180}>
-              <p className="mb-8 text-sm leading-relaxed text-muted-foreground">
-                {programme.providerLine}
-              </p>
-            </Reveal>
-            <Reveal delay={220}>
-              <div className="flex flex-wrap gap-3">
-                <EnquireCta
-                  programme={programme.title}
-                  label="Enquire About This Programme"
-                  size="lg"
-                />
-                <Button
-                  render={<Link href="/#programmes" />}
-                  nativeButton={false}
-                  variant="outline"
-                  size="lg"
-                >
-                  Back to Our Programmes
-                </Button>
-              </div>
-            </Reveal>
+            <nav aria-label="Breadcrumb">
+              <ol className="flex flex-wrap items-center gap-1 text-[14px] font-medium text-cocoa-soft">
+                <li>
+                  <Link href="/our-programmes" className="hover:text-brand">
+                    Programmes
+                  </Link>
+                </li>
+                <li aria-hidden>
+                  <ChevronRight className="size-4" />
+                </li>
+                <li>
+                  <Link href={`/our-programmes?pathway=${programme.categoryId}`} className="hover:text-brand">
+                    {category?.title}
+                  </Link>
+                </li>
+              </ol>
+            </nav>
+
+            <h1 className="mt-6 max-w-[16ch] text-[clamp(38px,5vw,72px)] text-cocoa">
+              {programmeSeo[programme.slug]?.h1 ?? programme.title}
+            </h1>
+
+            <ul className="mt-6 flex flex-wrap gap-2">
+              <li className="sticker" style={{ background: theme.bg, color: theme.fg, boxShadow: "none" }}>
+                {visual.ages}
+              </li>
+              <li className="sticker sticker--petal">{programme.details.lessonDuration.split(";")[0]}</li>
+              <li className="sticker sticker--petal">In person, Upper Thomson</li>
+            </ul>
+
+            <p className="lede mt-6">{lorem.long}</p>
+
+            <div className="mt-8 flex flex-wrap gap-3">
+              <EnquireCta programme={programme.title} label="Enquire about this programme" size="lg" withArrow />
+              <Button
+                render={<a href={buildWhatsAppUrl({ programme: programme.title })} target="_blank" rel="noopener noreferrer" />}
+                nativeButton={false}
+                variant="outline"
+                size="lg"
+              >
+                WhatsApp us
+              </Button>
+            </div>
           </div>
 
-          <Reveal delay={160} className="relative">
+          <div className="relative mx-auto w-full max-w-[520px] lg:mr-0">
             <div
               aria-hidden
-              className="pointer-events-none absolute -right-6 -bottom-8 h-[72%] w-[78%] rounded-[28px] bg-[color-mix(in_srgb,var(--brand)_10%,transparent)]"
+              className="absolute inset-0 translate-x-4 translate-y-4 rotate-[4deg] rounded-[44px]"
+              style={{ background: theme.bg }}
             />
-            <div className="home-image-frame home-image-frame--full editorial-edge relative overflow-hidden rounded-[24px] border border-border bg-blush shadow-[0_20px_48px_rgba(181,18,50,0.12)]">
-              <div className="relative aspect-[4/3] w-full">
-                <Image
-                  src={programme.image.src}
-                  alt={programme.image.alt}
-                  fill
-                  loading="eager"
-                  className="object-cover object-center"
-                  sizes="(max-width: 1024px) 100vw, 560px"
-                />
-              </div>
+            <div className="relative aspect-[4/5] -rotate-2 overflow-hidden rounded-[44px] bg-petal shadow-[0_40px_80px_-40px_rgb(126_13_36/0.55)]">
+              <Image
+                src={visual.image}
+                alt={programme.image.alt}
+                fill
+                loading="eager"
+                fetchPriority="high"
+                sizes="(max-width: 1024px) 90vw, 520px"
+                className="object-cover"
+              />
             </div>
-          </Reveal>
+            <Floating className="-top-5 -left-3 sm:-left-8" speed={-80} drift={13}>
+              <span className="sticker" style={{ "--tilt": "-7deg" } as CSSProperties}>
+                <Sparkle className="size-4 text-brand" />
+                {category?.title}
+              </span>
+            </Floating>
+          </div>
         </div>
       </section>
 
-      <section className="border-b border-border bg-background">
-        <div className="mx-auto w-full max-w-7xl px-0 py-14 sm:py-16">
-          <Reveal>
-            <h2 className="mb-8 font-heading text-[25px] font-semibold leading-[1.22] tracking-[-0.04em] text-foreground">
-              Quick facts
-            </h2>
-          </Reveal>
-          <dl className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {quickFacts.map((fact, index) => (
-              <Reveal
-                key={fact.label}
-                delay={index * 50}
-                className="rounded-2xl border border-border bg-blush/60 px-5 py-5"
-              >
-                <dt className="mb-2 text-[12px] font-semibold uppercase tracking-[0.1em] text-primary">
-                  {fact.label}
-                </dt>
-                <dd className="text-[15px] leading-relaxed text-foreground">
+      {/* At a glance */}
+      <section aria-labelledby="facts-heading" className="shell -mt-8 sm:-mt-12">
+        <h2 id="facts-heading" className="sr-only">
+          At a glance
+        </h2>
+        <Stagger as="dl" className="grid gap-3 rounded-[36px] bg-white p-3 shadow-[0_30px_60px_-40px_rgb(126_13_36/0.5)] ring-1 ring-line sm:grid-cols-2 lg:grid-cols-3">
+          {facts.map((fact) => (
+            <StaggerItem key={fact.label} className="flex gap-4 rounded-[26px] bg-blush p-5">
+              <span className="grid size-11 shrink-0 place-items-center rounded-full bg-white text-brand">
+                <fact.icon className="size-5" aria-hidden />
+              </span>
+              <div>
+                <dt className="text-[14px] font-semibold text-cocoa-soft">{fact.label}</dt>
+                <dd className="mt-0.5 font-heading text-[17px] leading-snug font-semibold text-cocoa">
                   {fact.value}
                 </dd>
-              </Reveal>
-            ))}
-          </dl>
-        </div>
+              </div>
+            </StaggerItem>
+          ))}
+        </Stagger>
       </section>
 
-      <section className="border-b border-border">
-        <div className="mx-auto grid w-full max-w-7xl gap-12 px-0 py-14 sm:py-16 lg:grid-cols-2 lg:gap-16">
-          <Reveal>
-            <h2 className="mb-6 font-heading text-[25px] font-semibold leading-[1.22] tracking-[-0.04em] text-foreground">
-              Key Learning Areas
-            </h2>
-            <BulletList items={programme.keyLearningAreas} />
-            {programme.subjectsByStage ? (
-              <p className="mt-6 text-sm leading-relaxed text-muted-foreground">
-                <span className="font-semibold text-foreground">
-                  Subjects by school stage:{" "}
-                </span>
-                {programme.subjectsByStage}
-              </p>
-            ) : null}
+      {/* Body */}
+      <div className="shell grid gap-14 py-20 sm:py-28 lg:grid-cols-[1fr_340px] lg:gap-20">
+        <div className="grid gap-20">
+          <Reveal as="section">
+            <h2 className="text-cocoa">Overview</h2>
+            <p className="lede mt-6 max-w-[62ch]">{lorem.long}</p>
+            <p className="mt-4 max-w-[62ch] text-[17px] leading-relaxed text-cocoa-soft">{lorem.medium}</p>
           </Reveal>
-          <Reveal delay={80}>
-            <h2 className="mb-6 font-heading text-[25px] font-semibold leading-[1.22] tracking-[-0.04em] text-foreground">
-              Programme Format
-            </h2>
-            <p className="text-base leading-[1.65] text-muted-foreground">
-              {programme.format}
-            </p>
+
+          <section aria-labelledby="learn-heading">
+            <Reveal>
+              <h2 id="learn-heading" className="text-cocoa">
+                What they&rsquo;ll learn
+              </h2>
+            </Reveal>
+            <Stagger as="ul" className="mt-8 grid gap-3 sm:grid-cols-2">
+              {loremList(programme.keyLearningAreas.length).map((item, index) => (
+                <StaggerItem
+                  as="li"
+                  key={`${item}-${index}`}
+                  className="flex gap-3 rounded-[24px] bg-blush p-5 text-[16px] leading-relaxed text-cocoa"
+                >
+                  <Sparkle className="mt-1 size-4 text-brand" />
+                  {item}
+                </StaggerItem>
+              ))}
+            </Stagger>
+          </section>
+
+          <Reveal as="section">
+            <h2 className="text-cocoa">How classes run</h2>
+            <p className="mt-6 max-w-[62ch] text-[17px] leading-relaxed text-cocoa-soft">{lorem.long}</p>
             {programme.pathways?.length ? (
-              <ul className="mt-6 space-y-4">
+              <ul className="mt-8 grid gap-3 sm:grid-cols-2">
                 {programme.pathways.map((pathway) => (
-                  <li
-                    key={pathway.label}
-                    className="rounded-2xl border border-border bg-background px-5 py-4"
-                  >
-                    <p className="mb-1 text-sm font-semibold text-primary">
-                      {pathway.label}
-                    </p>
-                    <p className="text-[15px] leading-relaxed text-muted-foreground">
-                      {pathway.copy}
-                    </p>
+                  <li key={pathway.label} className="rounded-[24px] p-5 ring-1 ring-line">
+                    <p className="font-heading text-[18px] font-semibold text-wine">{pathway.label}</p>
+                    <p className="mt-1 text-[15px] leading-relaxed text-cocoa-soft">{lorem.card}</p>
                   </li>
                 ))}
               </ul>
             ) : null}
-            {programme.modules ? (
-              <p className="mt-6 text-sm leading-relaxed text-muted-foreground">
-                <span className="font-semibold text-foreground">
-                  Module overview:{" "}
-                </span>
-                {programme.modules}
-              </p>
-            ) : null}
           </Reveal>
-        </div>
-      </section>
 
-      <section className="border-b border-border bg-[color-mix(in_srgb,var(--brand)_3%,#ffffff)]">
-        <div className="mx-auto w-full max-w-7xl px-0 py-14 sm:py-16">
-          <Reveal>
-            <h2 className="mb-3 font-heading text-[25px] font-semibold leading-[1.22] tracking-[-0.04em] text-foreground">
-              Programme Outcomes
-            </h2>
-            <p className="mb-8 max-w-2xl text-base leading-[1.65] text-muted-foreground">
-              Through guided practice and feedback, learners work towards the
-              following skills.
-            </p>
-          </Reveal>
-          {isOutcomeGroup(programme.outcomes) ? (
-            <div className="grid gap-6 lg:grid-cols-2">
-              {programme.outcomes.map((group, index) => (
-                <Reveal
-                  key={group.label}
-                  delay={index * 70}
-                  className="rounded-2xl border border-border bg-background px-6 py-6"
-                >
-                  <h3 className="mb-4 font-heading text-[20px] font-semibold tracking-[-0.02em] text-foreground">
-                    {group.label}
-                  </h3>
-                  <BulletList items={group.items} />
-                </Reveal>
-              ))}
-            </div>
-          ) : (
+          <section aria-labelledby="outcomes-heading">
             <Reveal>
-              <BulletList items={programme.outcomes} />
+              <h2 id="outcomes-heading" className="text-cocoa">
+                What they&rsquo;ll walk away with
+              </h2>
             </Reveal>
-          )}
-          {programme.extras?.length ? (
-            <Reveal delay={120} className="mt-8 space-y-3">
-              {programme.extras.map((extra) => (
-                <p
-                  key={extra}
-                  className="max-w-3xl text-sm leading-relaxed text-muted-foreground"
-                >
-                  {extra}
-                </p>
+            <Stagger as="ul" className="mt-8 grid gap-x-8 gap-y-4 sm:grid-cols-2">
+              {loremList(Math.min(outcomeCount, 8)).map((item, index) => (
+                <StaggerItem as="li" key={`${item}-${index}`} className="flex gap-3 text-[16px] leading-relaxed text-cocoa">
+                  <span className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-brand text-white">
+                    <Check className="size-3.5" strokeWidth={3} aria-hidden />
+                  </span>
+                  {item}
+                </StaggerItem>
               ))}
-            </Reveal>
-          ) : null}
+            </Stagger>
+          </section>
         </div>
-      </section>
 
-      <section className="home-surface-blush">
-        <div className="mx-auto w-full max-w-7xl px-0 py-14 sm:py-16">
-          <Reveal>
-            <div className="relative overflow-hidden border border-border bg-background px-6 py-10 shadow-[0_16px_42px_rgba(40,22,26,0.08)] sm:px-10 lg:flex lg:items-center lg:justify-between lg:gap-10 lg:px-14">
-              <div
-                aria-hidden
-                className="pointer-events-none absolute inset-y-0 left-0 w-1.5 bg-primary"
+        {/* Sticky enquiry card */}
+        <aside className="lg:sticky lg:top-[calc(var(--header-h)+24px)] lg:self-start">
+          <div
+            className="relative overflow-hidden rounded-[36px] p-7"
+            style={{ background: theme.bg, color: theme.fg }}
+          >
+            <div
+              aria-hidden
+              className="blob -top-20 -right-20 size-64 opacity-50"
+              style={{ "--blob-color": "rgb(255 255 255 / 0.8)" } as CSSProperties}
+            />
+            <p className="relative font-heading text-[26px] leading-[1.08] font-semibold tracking-[-0.02em]">
+              Interested in {visual.name}?
+            </p>
+            <p className="relative mt-3 text-[15px] leading-relaxed" style={{ color: theme.fgSoft }}>
+              {lorem.short}
+            </p>
+            <div className="relative mt-6 grid gap-2">
+              <EnquireCta
+                programme={programme.title}
+                label="Enquire now"
+                variant={theme.fg === "#ffffff" ? "onBrand" : "default"}
+                className="w-full"
+                withArrow
               />
-              <div className="max-w-2xl">
-                <h2 className="mb-3 font-heading text-[25px] font-semibold leading-[1.22] tracking-[-0.04em] text-foreground">
-                  Practical information
-                </h2>
-                <p className="mb-3 text-base leading-[1.65] text-muted-foreground">
-                  Contact us for current fees and availability.
-                </p>
-                <p className="mb-2 text-sm leading-relaxed text-muted-foreground">
-                  {programme.providerLine}
-                </p>
-                <p className="text-sm leading-relaxed text-muted-foreground">
-                  Call {siteConfig.contact.phoneDisplay} or enquire online —
-                  programme context will be carried into your message.
-                </p>
-              </div>
-              <div className="mt-8 flex flex-wrap gap-3 lg:mt-0 lg:shrink-0">
-                <EnquireCta
-                  programme={programme.title}
-                  label="Enquire About This Programme"
-                  size="lg"
-                />
-                <Button
-                  render={
-                    <a href={siteConfig.contact.phoneHref} />
-                  }
-                  nativeButton={false}
-                  variant="outline"
-                  size="lg"
-                >
-                  Call {siteConfig.contact.phoneDisplay}
-                </Button>
-              </div>
+              <Button
+                render={<a href={buildWhatsAppUrl({ programme: programme.title })} target="_blank" rel="noopener noreferrer" />}
+                nativeButton={false}
+                variant={theme.fg === "#ffffff" ? "onBrandOutline" : "outline"}
+                className="w-full"
+              >
+                WhatsApp us
+              </Button>
             </div>
-          </Reveal>
-        </div>
-      </section>
+          </div>
+        </aside>
+      </div>
+
+      {related.length ? (
+        <section aria-labelledby="related-heading" className="pb-20 sm:pb-28">
+          <div className="shell">
+            <Reveal className="flex flex-wrap items-end justify-between gap-4">
+              <h2 id="related-heading" className="max-w-[18ch] text-cocoa">
+                More in {category?.title}
+              </h2>
+              <Button
+                render={<Link href={`/our-programmes?pathway=${programme.categoryId}`} />}
+                nativeButton={false}
+                variant="secondary"
+              >
+                See the pathway
+              </Button>
+            </Reveal>
+            <Stagger as="ul" className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {related.map((item) => {
+                const v = programmeVisual(item);
+                return (
+                  <StaggerItem as="li" key={item.slug}>
+                    <TiltCard className="h-full" cursorLabel="View" tilt={5}>
+                      <Link
+                        href={`/programmes/${item.slug}`}
+                        className="flex h-full flex-col overflow-hidden rounded-[30px] bg-white p-3 ring-1 ring-line"
+                      >
+                        <div className="relative aspect-[4/3] overflow-hidden rounded-[22px]" style={{ background: theme.bg }}>
+                          <Image src={v.image} alt="" fill sizes="(max-width: 640px) 90vw, 300px" className="object-cover" />
+                        </div>
+                        <div className="px-2 pt-4 pb-2">
+                          <p className="font-heading text-[20px] leading-tight font-semibold text-cocoa">{v.name}</p>
+                          <p className="mt-1 text-[14px] text-cocoa-soft">{v.ages}</p>
+                        </div>
+                      </Link>
+                    </TiltCard>
+                  </StaggerItem>
+                );
+              })}
+            </Stagger>
+          </div>
+        </section>
+      ) : null}
+
+      <EnquireBand title="Ready to say hello?" programme={programme.title} />
     </article>
   );
 }

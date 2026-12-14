@@ -36,13 +36,13 @@ export function WhatsAppFab({ className, programme }: WhatsAppFabProps) {
         });
       }}
       className={cn(
-        "fixed bottom-5 right-5 z-50 inline-flex h-12 min-h-12 items-center gap-2 rounded-pill bg-[#25D366] px-4 text-sm font-semibold text-white shadow-[0_8px_20px_rgba(0,0,0,0.12)] transition hover:brightness-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
+        "fixed right-4 bottom-4 z-50 inline-flex h-14 min-h-14 items-center gap-2 rounded-full bg-[#25D366] px-4 font-heading text-[15px] font-semibold text-white shadow-[0_16px_32px_-14px_rgba(10,80,40,0.6)] transition-transform duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:scale-105 active:scale-95 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#25D366]/40 sm:right-6 sm:bottom-6 sm:px-5",
         className,
       )}
       aria-label="WhatsApp Us"
       data-track-location="whatsapp-fab"
     >
-      <MessageCircle className="size-5" aria-hidden />
+      <MessageCircle className="size-6" aria-hidden />
       <span className="hidden sm:inline">WhatsApp</span>
     </a>
   );

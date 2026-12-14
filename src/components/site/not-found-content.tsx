@@ -1,3 +1,4 @@
+import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { buildWhatsAppUrl } from "@/lib/enquiry";
@@ -19,23 +20,22 @@ export function NotFoundContent({
   description?: string;
 }) {
   return (
-    <section className="mx-auto w-[min(calc(100%-36px),1100px)] py-20 sm:py-28">
-      <p className="mb-4 text-[13px] font-semibold uppercase tracking-[0.14em] text-primary">
-        {eyebrow}
-      </p>
-      <h1 className="mb-4 max-w-[22ch] font-heading text-[40px] font-semibold leading-[1.06] tracking-[-0.04em] text-foreground max-sm:text-[32px]">
+    <section className="mesh-hero">
+     <div className="shell pt-[calc(var(--header-h)+48px)] pb-20 sm:pb-28">
+      <p className="kicker mb-6">{eyebrow}</p>
+      <h1 className="mb-5 max-w-[16ch] text-[clamp(38px,5vw,72px)] text-cocoa">
         {title}
       </h1>
-      <p className="mb-8 max-w-xl text-base leading-[1.65] text-muted-foreground">
+      <p className="lede mb-8">
         {description}
       </p>
 
       <div className="mb-14 flex flex-wrap gap-3">
-        <Button render={<Link href="/#programmes" />} nativeButton={false} size="lg">
+        <Button render={<Link href="/our-programmes" />} nativeButton={false} size="lg">
           Explore Our Programmes
         </Button>
         <Button
-          render={<Link href="/#contact" />}
+          render={<Link href="/contact-us" />}
           nativeButton={false}
           size="lg"
           variant="outline"
@@ -58,27 +58,26 @@ export function NotFoundContent({
         <nav aria-labelledby="popular-programmes-heading">
           <h2
             id="popular-programmes-heading"
-            className="mb-4 font-sans text-[12px] font-bold uppercase tracking-[0.12em] text-primary"
+            className="mb-4 text-[22px] text-cocoa"
           >
             Popular programmes
           </h2>
-          <ul className="grid gap-x-8 border-t border-border sm:grid-cols-2">
+          <ul className="grid gap-3 sm:grid-cols-2">
             {popularProgrammes.map((link) => (
-              <li key={link.href} className="border-b border-border">
+              <li key={link.href}>
                 <Link
                   href={link.href}
-                  className="flex items-center justify-between py-4 text-[15px] font-semibold text-foreground transition-colors hover:text-primary"
+                  className="flex items-center justify-between rounded-[20px] bg-white px-5 py-4 font-heading text-[16px] font-semibold text-cocoa ring-1 ring-line transition-[transform,color] duration-300 hover:-translate-y-0.5 hover:text-brand"
                 >
                   {link.label}
-                  <span aria-hidden className="text-primary">
-                    ↗
-                  </span>
+                  <ArrowUpRight className="size-4 text-brand" aria-hidden />
                 </Link>
               </li>
             ))}
           </ul>
         </nav>
       ) : null}
+     </div>
     </section>
   );
 }
