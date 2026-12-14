@@ -3,6 +3,7 @@ import { Bricolage_Grotesque, Instrument_Sans } from "next/font/google";
 import { GoogleTagManager } from "@next/third-parties/google";
 import { Suspense } from "react";
 import { SiteAnalytics } from "@/components/site/analytics";
+import { SiteLoader } from "@/components/site/site-loader";
 import { GTM_ID } from "@/lib/analytics";
 import { homeSeo, SHARE_IMAGE, SITE_NAME } from "@/lib/seo";
 import { siteConfig } from "@/lib/site";
@@ -46,6 +47,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       {GTM_ID ? <GoogleTagManager gtmId={GTM_ID} /> : null}
       <body className="flex min-h-full flex-col font-sans">
+        <SiteLoader />
         {children}
         {/* Scroll-reveal content starts hidden for JS users only. */}
         <noscript>
