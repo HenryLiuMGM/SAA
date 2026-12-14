@@ -75,7 +75,11 @@ function PathwayTile({ id, size }: { id: ProgrammeCategoryId; size: TileSize }) 
           alt={theme.image.alt}
           fill
           sizes={big ? "(max-width: 1024px) 90vw, 700px" : "(max-width: 1024px) 40vw, 220px"}
-          className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/tile:scale-105"
+          className={cn(
+            "object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/tile:scale-105",
+            // Wide crop: keep the presenter's face in frame
+            big && "object-[50%_22%]",
+          )}
         />
       </div>
     </Link>

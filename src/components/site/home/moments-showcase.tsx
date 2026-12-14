@@ -3,27 +3,36 @@
 import {
   motion,
   useMotionValue,
-  useReducedMotion,
   useScroll,
   useSpring,
   useTransform,
 } from "motion/react";
+import { usePrefersReducedMotion } from "@/hooks/use-prefers-reduced-motion";
 import Image from "next/image";
 import { Camera } from "lucide-react";
-import { useEffect, useRef, type CSSProperties } from "react";
+import { useLenis } from "lenis/react";
+import { useEffect, useRef, type CSSProperties, type FocusEvent } from "react";
 import { Sparkle } from "@/components/site/seal";
 import { lorem } from "@/lib/design";
 import { siteConfig } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 const moments = [
-  { src: "/images/site/vibrant-left.webp", alt: "Students with a trophy on stage", label: "Showcase day", w: "w-[78vw] sm:w-[440px] lg:w-[520px]", tilt: "-4deg" },
-  { src: "/images/site/whatsapp-image-2026-10-21-at-1-06-45-pm.jpeg", alt: "An educator leading a class discussion", label: "In class", w: "w-[70vw] sm:w-[360px] lg:w-[400px]", tilt: "3deg" },
-  { src: "/images/site/discover-out-story.webp", alt: "Students outside the centre during an open house", label: "Open house", w: "w-[70vw] sm:w-[360px] lg:w-[380px]", tilt: "-2deg" },
-  { src: "/images/site/vibrant-journey-bottom-right.webp", alt: "Students holding up their speech cards", label: "Show and tell", w: "w-[78vw] sm:w-[440px] lg:w-[480px]", tilt: "4deg" },
-  { src: "/images/site/discover-our-story-2.webp", alt: "Students presenting at the front of a classroom", label: "Speech practice", w: "w-[78vw] sm:w-[480px] lg:w-[560px]", tilt: "-3deg" },
-  { src: "/images/site/whatsapp-image-2026-10-21-at-1-06-50-pm-2.jpeg", alt: "Two students practising a dialogue", label: "Pair work", w: "w-[70vw] sm:w-[360px] lg:w-[400px]", tilt: "2deg" },
+  { src: "/images/site/discover-out-story.webp", alt: "Students outside the centre during an open house", label: "Open house", w: "w-[78vw] sm:w-[440px] lg:w-[480px]", lg: 480, tilt: "-4deg" },
+  { src: "/images/site/whatsapp-image-2026-10-21-at-1-06-53-pm-1.jpeg", alt: "Three young students listening in class", label: "In class", w: "w-[70vw] sm:w-[360px] lg:w-[400px]", lg: 400, tilt: "3deg" },
+  { src: "/images/site/discover-our-story-2.webp", alt: "Students presenting at the front of a classroom", label: "Speech practice", w: "w-[78vw] sm:w-[480px] lg:w-[560px]", lg: 560, tilt: "-2deg" },
+  { src: "/images/site/vibrant-journey-bottom-right.webp", alt: "Students holding up their speech cards", label: "Show and tell", w: "w-[70vw] sm:w-[360px] lg:w-[400px]", lg: 400, tilt: "4deg" },
+  { src: "/images/site/discover-our-story-3.webp", alt: "Students and an educator smiling together on a bench", label: "Good company", w: "w-[78vw] sm:w-[480px] lg:w-[560px]", lg: 560, tilt: "-3deg" },
+  { src: "/images/site/whatsapp-image-2026-10-21-at-1-06-50-pm-2.jpeg", alt: "Two students practising a dialogue", label: "Pair work", w: "w-[70vw] sm:w-[360px] lg:w-[400px]", lg: 400, tilt: "2deg" },
 ] as const;
+
+/* Desktop track length (cards + Instagram card + gaps). Known up front so the
+   pinned section gets its full height in CSS, before any JS runs; otherwise
+   links to sections below it would land short. */
+const INSTAGRAM_CARD = 380;
+const TRACK_GAP = 28;
+const trackLength =
+  moments.reduce((sum, moment) => sum + moment.lg, 0) + INSTAGRAM_CARD + moments.length * TRACK_GAP;
 
 /**
  * Pinned horizontal gallery on desktop: vertical scroll drives the track
@@ -31,8 +40,8 @@ const moments = [
  */
 export function MomentsShowcase() {
   const sectionRef = useRef<HTMLElement>(null);
-  const trackRef = useRef<HTMLDivElement>(null);
-  const reduce = useReducedMotion();
+  const reduce = usePrefersReducedMotion();
+  const lenis = useLenis();
   const distance = useMotionValue(0);
 
   const { scrollYProgress } = useScroll({
@@ -45,25 +54,21 @@ export function MomentsShowcase() {
 
   useEffect(() => {
     const section = sectionRef.current;
-    const track = trackRef.current;
-    if (!section || !track) return;
+    if (!section) return;
     const desktop = window.matchMedia("(min-width: 1024px)");
 
+    // The section is exactly one screen plus the distance to travel (see
+    // .hscroll), so its own height says how far to move the track.
     function measure() {
-      if (!section || !track) return;
-      if (!desktop.matches || reduce) {
-        distance.set(0);
-        section.style.removeProperty("--hscroll-height");
-        return;
-      }
-      const d = Math.max(0, track.scrollWidth - window.innerWidth);
-      distance.set(d);
-      section.style.setProperty("--hscroll-height", `calc(100svh + ${d}px)`);
+      if (!section) return;
+      distance.set(
+        desktop.matches && !reduce ? Math.max(0, section.offsetHeight - window.innerHeight) : 0,
+      );
     }
 
     measure();
     const observer = new ResizeObserver(measure);
-    observer.observe(track);
+    observer.observe(section);
     desktop.addEventListener("change", measure);
     window.addEventListener("resize", measure);
     return () => {
@@ -73,12 +78,22 @@ export function MomentsShowcase() {
     };
   }, [distance, reduce]);
 
+  // Keyboard users: bring the end of the track on screen when its link gets focus.
+  function revealEnd(event: FocusEvent<HTMLAnchorElement>) {
+    const section = sectionRef.current;
+    if (!section || distance.get() === 0 || !event.currentTarget.matches(":focus-visible")) return;
+    const end = section.getBoundingClientRect().bottom + window.scrollY - window.innerHeight;
+    if (lenis) lenis.scrollTo(end);
+    else window.scrollTo(0, end);
+  }
+
   return (
     <section
       ref={sectionRef}
       id="our-world"
       aria-labelledby="moments-heading"
       className="hscroll relative bg-white"
+      style={{ "--track-length": `${trackLength}px` } as CSSProperties}
     >
       <div className="hscroll__stage py-20 sm:py-24 lg:motion-safe:py-0">
         <div className="shell flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
@@ -92,7 +107,6 @@ export function MomentsShowcase() {
         </div>
 
         <motion.div
-          ref={trackRef}
           style={{ x }}
           className="mt-10 flex snap-x snap-mandatory gap-5 overflow-x-auto px-5 pb-6 [scrollbar-width:none] sm:px-10 lg:mt-14 lg:gap-7 lg:motion-safe:snap-none lg:motion-safe:overflow-visible lg:px-[max(40px,calc((100vw-1320px)/2))] [&::-webkit-scrollbar]:hidden"
           data-lenis-prevent-horizontal
@@ -128,6 +142,7 @@ export function MomentsShowcase() {
             href={siteConfig.social.find((s) => s.label === "Instagram")?.href}
             target="_blank"
             rel="noopener noreferrer"
+            onFocus={revealEnd}
             className="mesh-deep group relative flex w-[70vw] shrink-0 snap-center flex-col justify-between overflow-hidden rounded-[32px] p-8 sm:w-[360px] sm:rounded-[40px] lg:mt-8 lg:w-[380px]"
           >
             <motion.span

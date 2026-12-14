@@ -29,7 +29,11 @@ export function HomeHero() {
 
       <div className="shell relative grid items-center gap-14 lg:grid-cols-[1.05fr_0.95fr] lg:gap-10">
         <div>
-          <p className="kicker">Speech Academy Asia Upper Thomson × M&amp;A Education</p>
+          <p className="kicker">
+            <span>
+              Speech Academy Asia<span className="max-sm:hidden"> Upper Thomson</span> × M&amp;A Education
+            </span>
+          </p>
           <h1 className="mt-6 max-w-[14ch] text-[clamp(40px,5.6vw,84px)] text-cocoa">
             {hero.titleBefore}
             {hero.titleEmphasis}
@@ -37,16 +41,17 @@ export function HomeHero() {
           </h1>
           <p className="lede mt-6">{lorem.medium}</p>
 
-          <div className="mt-8 flex flex-wrap items-center gap-3">
+          <div className="mt-8 flex flex-wrap items-center gap-2 sm:gap-3">
             <Button
               render={<Link href="/our-programmes" />}
               nativeButton={false}
               size="lg"
+              className="max-sm:gap-2 max-sm:pl-5 max-sm:text-[15px]"
             >
               Explore programmes
               <ArrowChip />
             </Button>
-            <EnquireCta label="Enquire" variant="outline" size="lg" />
+            <EnquireCta label="Enquire" variant="outline" size="lg" className="max-sm:px-4.5 max-sm:text-[15px]" />
           </div>
 
           <div className="mt-10 max-w-xl">

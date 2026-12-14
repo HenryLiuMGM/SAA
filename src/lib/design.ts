@@ -43,8 +43,8 @@ export const pathwayThemes: Record<ProgrammeCategoryId, PathwayTheme> = {
     chipFg: "#b51232",
     ages: "Ages 6 to 19",
     image: {
-      src: "/images/site/confident-classroom-presentation.png",
-      alt: "A student speaking into a microphone in class",
+      src: "/images/site/joyful-classroom-presentation.png",
+      alt: "A student smiling while presenting to his class",
     },
   },
   "academic-growth": {
@@ -67,8 +67,8 @@ export const pathwayThemes: Record<ProgrammeCategoryId, PathwayTheme> = {
     chipFg: "#7e0d24",
     ages: "Ages 7 and up",
     image: {
-      src: "/images/site/vibrant-left.webp",
-      alt: "Students holding a trophy on stage",
+      src: "/images/site/vibrant-journey-left.webp",
+      alt: "An educator coaching two students",
     },
   },
   "future-skills": {
