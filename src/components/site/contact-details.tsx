@@ -1,119 +1,98 @@
-import { Clock, Mail, MapPin, MessageCircle, TrainFront } from "lucide-react";
+import { Fragment } from "react";
 import { buildWhatsAppUrl } from "@/lib/enquiry";
 import { siteConfig } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 const { contact } = siteConfig;
 
-/** Address, channels and opening hours. `tone="light"` is for red panels. */
-export function ContactDetails({
-  tone = "dark",
-  className,
-}: {
+type Row = { label: string; value: string; note?: string; href: string; target?: string; rel?: string };
+
+type ToneProps = {
+  /** "light" is white text for red backgrounds. */
   tone?: "dark" | "light";
   className?: string;
-}) {
+};
+
+/** WhatsApp, phone, email and address as plain, tappable text. */
+export function ContactDetails({ tone = "dark", className }: ToneProps) {
   const light = tone === "light";
-  const soft = light ? "text-white/80" : "text-cocoa-soft";
-  const iconWrap = cn(
-    "grid size-11 shrink-0 place-items-center rounded-full",
-    light ? "bg-white/15 text-white" : "bg-petal text-brand",
-  );
-  const linkClass = cn(
-    "font-heading text-[18px] font-semibold tracking-[-0.01em] underline-offset-4 hover:underline",
-    light ? "text-white" : "text-cocoa",
-  );
+  const external = { target: "_blank", rel: "noopener noreferrer" };
+  const rows: Row[] = [
+    { label: "WhatsApp", value: contact.phoneDisplay, href: buildWhatsAppUrl(), ...external },
+    { label: "Call", value: contact.phoneDisplay, href: contact.phoneHref },
+    { label: "Email", value: contact.email, href: contact.emailHref },
+    {
+      label: "Visit",
+      value: contact.address,
+      note: `Nearest MRT: ${contact.nearestMrt}`,
+      href: contact.mapsUrl,
+      ...external,
+    },
+  ];
 
   return (
-    <div className={cn("grid gap-6", className)}>
-      <ul className="grid gap-5">
-        <li className="flex gap-4">
-          <span className={iconWrap}>
-            <MapPin className="size-5" aria-hidden />
-          </span>
-          <div>
-            <a href={contact.mapsUrl} target="_blank" rel="noopener noreferrer" className={linkClass}>
-              {contact.address}
+    <dl className={cn("border-b", light ? "border-white/25" : "border-line", className)}>
+      {rows.map(({ label, value, note, ...link }) => (
+        <div
+          key={label}
+          className={cn(
+            "grid items-baseline gap-x-4 border-t py-3.5 sm:grid-cols-[92px_1fr]",
+            light ? "border-white/25" : "border-line",
+          )}
+        >
+          <dt className={cn("text-[15px]", light ? "text-white/85" : "text-cocoa-soft")}>{label}</dt>
+          <dd className="min-w-0">
+            <a
+              {...link}
+              className={cn(
+                "inline-block py-0.5 text-[17px] leading-snug font-semibold wrap-anywhere max-[360px]:text-[15px] underline-offset-4 hover:underline",
+                light ? "text-white" : "text-cocoa hover:text-brand",
+              )}
+            >
+              {/* Long email addresses may break after the @ */}
+              {value.split(/(?<=@)/).map((part, index) => (
+                <Fragment key={part}>
+                  {index > 0 ? <wbr /> : null}
+                  {part}
+                </Fragment>
+              ))}
             </a>
-            <p className={cn("mt-1 flex items-center gap-1.5 text-[15px]", soft)}>
-              <TrainFront className="size-4 shrink-0" aria-hidden />
-              Nearest MRT: {contact.nearestMrt}
-            </p>
-          </div>
-        </li>
-        <li className="flex gap-4">
-          <span className={iconWrap}>
-            <MessageCircle className="size-5" aria-hidden />
-          </span>
-          <div>
-            <a href={buildWhatsAppUrl()} target="_blank" rel="noopener noreferrer" className={linkClass}>
-              WhatsApp {contact.phoneDisplay}
-            </a>
-            <p className={cn("mt-1 text-[15px]", soft)}>
-              or call{" "}
-              <a href={contact.phoneHref} className="underline underline-offset-4">
-                {contact.phoneDisplay}
-              </a>
-            </p>
-          </div>
-        </li>
-        <li className="flex gap-4">
-          <span className={iconWrap}>
-            <Mail className="size-5" aria-hidden />
-          </span>
-          <div className="min-w-0">
-            <a href={contact.emailHref} className={cn(linkClass, "break-all")}>
-              {contact.email}
-            </a>
-          </div>
-        </li>
-      </ul>
+            {note ? (
+              <p className={cn("text-[15px]", light ? "text-white/85" : "text-cocoa-soft")}>{note}</p>
+            ) : null}
+          </dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
 
-      <details
-        className={cn(
-          "group rounded-[24px] p-5",
-          light ? "bg-white/10" : "bg-blush",
-        )}
-      >
-        <summary className="flex cursor-pointer list-none items-center gap-3 [&::-webkit-details-marker]:hidden">
-          <span className={iconWrap}>
-            <Clock className="size-5" aria-hidden />
-          </span>
-          <span className={cn("font-heading text-[18px] font-semibold", light ? "text-white" : "text-cocoa")}>
-            Opening hours
-          </span>
-          <span
-            aria-hidden
-            className={cn(
-              "ml-auto grid size-8 place-items-center rounded-full text-lg leading-none transition-transform duration-300 group-open:rotate-45",
-              light ? "bg-white text-brand" : "bg-white text-brand",
-            )}
-          >
-            +
-          </span>
-        </summary>
-        <dl className="mt-4 grid grid-cols-[auto_1fr] gap-x-6 gap-y-1.5 text-[15px]">
-          {contact.hours.map((row) => (
-            <div key={row.day} className="contents">
-              <dt className={light ? "text-white" : "text-cocoa"}>{row.day}</dt>
-              <dd className={soft}>{row.time}</dd>
-            </div>
-          ))}
-        </dl>
-      </details>
+export function OpeningHours({ tone = "dark", className }: ToneProps) {
+  const light = tone === "light";
+  return (
+    <div className={className}>
+      <h3 className={cn("text-[20px]", light ? "text-white" : "text-cocoa")}>Opening hours</h3>
+      <dl className="mt-3 grid grid-cols-[auto_1fr] gap-x-8 gap-y-1 text-[16px]">
+        {contact.hours.map((row) => (
+          <div key={row.day} className="contents">
+            <dt className={light ? "text-white/85" : "text-cocoa-soft"}>{row.day}</dt>
+            <dd className={cn("tabular-nums", light ? "text-white" : "text-cocoa")}>{row.time}</dd>
+          </div>
+        ))}
+      </dl>
     </div>
   );
 }
 
 export function CentreMap({ className }: { className?: string }) {
   return (
-    <div className={cn("overflow-hidden rounded-[28px] bg-petal", className)}>
+    <div className={cn("bubble [--r:36px]", className)}>
       <iframe
-        src={siteConfig.contact.mapEmbedUrl}
-        title={`Map of ${siteConfig.brands.primary.name}, ${siteConfig.contact.address}`}
+        src={contact.mapEmbedUrl}
+        aria-label={`Map of ${siteConfig.brands.primary.name}, ${contact.address}`}
         loading="lazy"
         referrerPolicy="no-referrer-when-downgrade"
-        className="block h-full min-h-[260px] w-full border-0"
+        className="block size-full border-0"
       />
     </div>
   );

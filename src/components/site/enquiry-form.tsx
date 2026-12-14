@@ -18,39 +18,24 @@ import {
 import { trackLead } from "@/lib/analytics";
 import { buildWhatsAppUrl } from "@/lib/enquiry";
 import { logError, logInfo } from "@/lib/logger";
-import {
-  PROGRAMME_NOT_SURE,
-  programmeOptions,
-  resolveProgrammeOption,
-} from "@/lib/programmes";
+import { PROGRAMME_NOT_SURE, programmeOptions, resolveProgrammeOption } from "@/lib/programmes";
 import { cn } from "@/lib/utils";
 
 type EnquiryFormProps = {
   source: EnquirySource;
   programme?: string | null;
   className?: string;
-  title?: string;
-  description?: string;
-  /** Brand-red panel: white copy, light fields, onBrand buttons */
-  tone?: "default" | "brand";
 };
 
-export function EnquiryForm({
-  source,
-  programme,
-  className,
-  title = "Send an enquiry",
-  description = "Share a little about the learner and how we can reach you. A child’s full name is not required for an initial enquiry.",
-  tone = "default",
-}: EnquiryFormProps) {
-  const isBrand = tone === "brand";
-  const [state, formAction, pending] = useActionState(
-    submitEnquiry,
-    enquiryInitialState,
-  );
+const panelClass =
+  "rounded-[28px] bg-white p-6 text-cocoa shadow-[0_30px_60px_-40px_rgb(126_13_36/0.6)] sm:rounded-[36px] sm:p-10";
+const errorClass = "text-[14px] text-destructive";
 
-  // React doesn't re-apply a <select>'s defaultValue on update, so the selects
-  // below are keyed on these values to remount with the right default.
+export function EnquiryForm({ source, programme, className }: EnquiryFormProps) {
+  const [state, formAction, pending] = useActionState(submitEnquiry, enquiryInitialState);
+
+  // Select reads defaultValue once, so the selects below are keyed on these
+  // values to remount with the right default.
   const submitted = state.status === "error" ? state.values : undefined;
 
   // Each successful submission returns a new state object, so this fires once per lead.
@@ -72,10 +57,7 @@ export function EnquiryForm({
   const whatsappHref = useMemo(() => {
     try {
       return buildWhatsAppUrl({
-        programme:
-          state.status === "success"
-            ? state.programme
-            : (programme ?? undefined),
+        programme: state.status === "success" ? state.programme : (programme ?? undefined),
       });
     } catch (error) {
       logError("EnquiryForm.buildWhatsAppUrl", error, { programme });
@@ -83,49 +65,20 @@ export function EnquiryForm({
     }
   }, [programme, state.programme, state.status]);
 
-  const fieldClass = isBrand
-    ? "border-white/25 bg-white text-foreground placeholder:text-muted-foreground"
-    : undefined;
-  const labelClass = isBrand ? "text-white" : undefined;
-  const helperClass = isBrand ? "text-white/85" : "text-muted-foreground"; // white/85 ≈ 5.2:1 on brand red (AA)
-  const headingClass = isBrand ? "text-white" : "text-foreground";
-  const linkClass = isBrand
-    ? "font-medium text-white underline-offset-4 hover:underline"
-    : "font-medium text-primary hover:underline";
-
   if (state.status === "success") {
     return (
       <motion.div
         initial={{ scale: 0.92, opacity: 0, rotate: -1.5 }}
         animate={{ scale: 1, opacity: 1, rotate: 0 }}
         transition={{ type: "spring", stiffness: 260, damping: 18 }}
-        className={cn(
-          "rounded-[28px] p-6 sm:rounded-[36px] sm:p-10",
-          isBrand
-            ? "bg-brand"
-            : "bg-white shadow-[0_30px_60px_-40px_rgb(126_13_36/0.6)]",
-          className,
-        )}
+        className={cn(panelClass, className)}
         role="status"
         aria-live="polite"
       >
-        <span
-          aria-hidden
-          className="mb-6 grid size-16 place-items-center rounded-full bg-petal text-3xl text-brand"
-        >
-          ✓
-        </span>
-        <h2
-          className={cn(
-            "mb-3 font-heading text-[32px] leading-[1.05] font-semibold tracking-[-0.03em]",
-            headingClass,
-          )}
-        >
+        <h2 className="text-[clamp(28px,2.6vw,36px)] leading-[1.05] text-cocoa">
           Enquiry received
         </h2>
-        <p className={cn("mb-6 text-sm leading-relaxed", helperClass)}>
-          {state.message}
-        </p>
+        <p className="mt-3 mb-7 text-[16px] leading-relaxed text-cocoa-soft">{state.message}</p>
         <div className="flex flex-wrap gap-3">
           <Button
             render={
@@ -142,7 +95,6 @@ export function EnquiryForm({
               />
             }
             nativeButton={false}
-            variant={isBrand ? "onBrand" : "default"}
           >
             Continue on WhatsApp
           </Button>
@@ -159,7 +111,7 @@ export function EnquiryForm({
               />
             }
             nativeButton={false}
-            variant={isBrand ? "onBrandOutline" : "outline"}
+            variant="outline"
           >
             Explore Our Programmes
           </Button>
@@ -175,30 +127,12 @@ export function EnquiryForm({
     : ([defaultProgramme, ...programmeOptions] as string[]);
 
   return (
-    <div
-      className={cn(
-        "rounded-[28px] p-6 sm:rounded-[36px] sm:p-10",
-        isBrand
-          ? "bg-brand"
-          : "bg-white shadow-[0_30px_60px_-40px_rgb(126_13_36/0.6)]",
-        className,
-      )}
-    >
-      <h2
-        className={cn(
-          "mb-2 font-heading text-[32px] leading-[1.05] font-semibold tracking-[-0.03em]",
-          headingClass,
-        )}
-      >
-        {title}
-      </h2>
-      <p className={cn("mb-8 text-[15px] leading-relaxed", helperClass)}>
-        {description}
-      </p>
+    <div className={cn(panelClass, className)}>
+      <h2 className="text-[clamp(28px,2.6vw,36px)] leading-[1.05] text-cocoa">Send an enquiry</h2>
 
       <form
         action={formAction}
-        className="space-y-5"
+        className="mt-7 space-y-5"
         noValidate
         onSubmit={() => {
           logInfo("EnquiryForm.submit_attempt", {
@@ -222,9 +156,7 @@ export function EnquiryForm({
         </div>
 
         <div className="space-y-2">
-          <Label htmlFor={`enquirerName-${source}`} className={labelClass}>
-            Your name
-          </Label>
+          <Label htmlFor={`enquirerName-${source}`}>Your name</Label>
           <Input
             id={`enquirerName-${source}`}
             name="enquirerName"
@@ -232,22 +164,13 @@ export function EnquiryForm({
             autoComplete="name"
             required
             maxLength={80}
-            className={fieldClass}
             aria-invalid={Boolean(state.fieldErrors?.enquirerName)}
             aria-describedby={
-              state.fieldErrors?.enquirerName
-                ? `enquirerName-error-${source}`
-                : undefined
+              state.fieldErrors?.enquirerName ? `enquirerName-error-${source}` : undefined
             }
           />
           {state.fieldErrors?.enquirerName ? (
-            <p
-              id={`enquirerName-error-${source}`}
-              className={cn(
-                "text-xs",
-                isBrand ? "text-white" : "text-destructive",
-              )}
-            >
+            <p id={`enquirerName-error-${source}`} className={errorClass}>
               {state.fieldErrors.enquirerName}
             </p>
           ) : null}
@@ -255,40 +178,28 @@ export function EnquiryForm({
 
         <div className="grid gap-4 sm:grid-cols-2">
           <div className="space-y-2">
-            <Label htmlFor={`contactMethod-${source}`} className={labelClass}>
-              Contact method
-            </Label>
+            <Label htmlFor={`contactMethod-${source}`}>Contact method</Label>
             <Select
               key={`contactMethod-${submitted?.contactMethod ?? ""}`}
               id={`contactMethod-${source}`}
               name="contactMethod"
               required
               defaultValue={submitted?.contactMethod ?? "WhatsApp"}
-              className={fieldClass}
               aria-invalid={Boolean(state.fieldErrors?.contactMethod)}
-            >
-              {contactMethodOptions.map((option) => (
-                <option key={option} value={option}>
-                  {option}
-                </option>
-              ))}
-            </Select>
+              options={contactMethodOptions}
+              aria-describedby={
+                state.fieldErrors?.contactMethod ? `contactMethod-error-${source}` : undefined
+              }
+            />
             {state.fieldErrors?.contactMethod ? (
-              <p
-                className={cn(
-                  "text-xs",
-                  isBrand ? "text-white" : "text-destructive",
-                )}
-              >
+              <p id={`contactMethod-error-${source}`} className={errorClass}>
                 {state.fieldErrors.contactMethod}
               </p>
             ) : null}
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor={`contactDetails-${source}`} className={labelClass}>
-              Contact details
-            </Label>
+            <Label htmlFor={`contactDetails-${source}`}>Contact details</Label>
             <Input
               id={`contactDetails-${source}`}
               name="contactDetails"
@@ -296,22 +207,13 @@ export function EnquiryForm({
               required
               maxLength={120}
               placeholder="Number or email"
-              className={fieldClass}
               aria-invalid={Boolean(state.fieldErrors?.contactDetails)}
               aria-describedby={
-                state.fieldErrors?.contactDetails
-                  ? `contactDetails-error-${source}`
-                  : undefined
+                state.fieldErrors?.contactDetails ? `contactDetails-error-${source}` : undefined
               }
             />
             {state.fieldErrors?.contactDetails ? (
-              <p
-                id={`contactDetails-error-${source}`}
-                className={cn(
-                  "text-xs",
-                  isBrand ? "text-white" : "text-destructive",
-                )}
-              >
+              <p id={`contactDetails-error-${source}`} className={errorClass}>
                 {state.fieldErrors.contactDetails}
               </p>
             ) : null}
@@ -319,74 +221,50 @@ export function EnquiryForm({
         </div>
 
         <div className="space-y-2">
-          <Label htmlFor={`learnerStage-${source}`} className={labelClass}>
-            Learner age or stage
-          </Label>
+          <Label htmlFor={`learnerStage-${source}`}>Learner age or stage</Label>
           <Select
             key={`learnerStage-${submitted?.learnerStage ?? ""}`}
             id={`learnerStage-${source}`}
             name="learnerStage"
             required
             defaultValue={submitted?.learnerStage ?? ""}
-            className={fieldClass}
             aria-invalid={Boolean(state.fieldErrors?.learnerStage)}
-          >
-            <option value="" disabled>
-              Select an option
-            </option>
-            {learnerStageOptions.map((option) => (
-              <option key={option} value={option}>
-                {option}
-              </option>
-            ))}
-          </Select>
+            options={learnerStageOptions}
+            aria-describedby={
+              state.fieldErrors?.learnerStage ? `learnerStage-error-${source}` : undefined
+            }
+          />
           {state.fieldErrors?.learnerStage ? (
-            <p
-              className={cn(
-                "text-xs",
-                isBrand ? "text-white" : "text-destructive",
-              )}
-            >
+            <p id={`learnerStage-error-${source}`} className={errorClass}>
               {state.fieldErrors.learnerStage}
             </p>
           ) : null}
         </div>
 
         <div className="space-y-2">
-          <Label htmlFor={`programme-${source}`} className={labelClass}>
-            Programme of interest
-          </Label>
+          <Label htmlFor={`programme-${source}`}>Programme of interest</Label>
           <Select
             key={`programme-${submitted?.programme ?? ""}`}
             id={`programme-${source}`}
             name="programme"
             required
             defaultValue={submitted?.programme ?? defaultProgramme}
-            className={fieldClass}
             aria-invalid={Boolean(state.fieldErrors?.programme)}
-          >
-            {programmeChoices.map((option) => (
-              <option key={option} value={option}>
-                {option}
-              </option>
-            ))}
-          </Select>
+            options={programmeChoices}
+            aria-describedby={
+              state.fieldErrors?.programme ? `programme-error-${source}` : undefined
+            }
+          />
           {state.fieldErrors?.programme ? (
-            <p
-              className={cn(
-                "text-xs",
-                isBrand ? "text-white" : "text-destructive",
-              )}
-            >
+            <p id={`programme-error-${source}`} className={errorClass}>
               {state.fieldErrors.programme}
             </p>
           ) : null}
         </div>
 
         <div className="space-y-2">
-          <Label htmlFor={`message-${source}`} className={labelClass}>
-            Message{" "}
-            <span className={cn("font-normal", helperClass)}>(optional)</span>
+          <Label htmlFor={`message-${source}`}>
+            Message <span className="font-normal text-cocoa-soft">(optional)</span>
           </Label>
           <Textarea
             id={`message-${source}`}
@@ -394,73 +272,49 @@ export function EnquiryForm({
             defaultValue={submitted?.message}
             maxLength={1000}
             placeholder="Tell us about goals, timetable preferences or questions."
-            className={fieldClass}
             aria-invalid={Boolean(state.fieldErrors?.message)}
           />
           {state.fieldErrors?.message ? (
-            <p
-              className={cn(
-                "text-xs",
-                isBrand ? "text-white" : "text-destructive",
-              )}
-            >
-              {state.fieldErrors.message}
-            </p>
+            <p className={errorClass}>{state.fieldErrors.message}</p>
           ) : null}
         </div>
 
-        <p className={cn("text-xs leading-relaxed", helperClass)}>
-          By sending this enquiry, you agree we may use these details to respond
-          about programmes at Speech Academy Asia Upper Thomson. Read our{" "}
-          <Link href="/privacy" className={linkClass}>
+        <p className="text-[14px] leading-relaxed text-cocoa-soft">
+          By sending this enquiry, you agree we may use these details to respond about programmes at
+          Speech Academy Asia Upper Thomson. Read our{" "}
+          <Link href="/privacy" className="font-medium text-brand underline underline-offset-4">
             Privacy Notice
           </Link>
           . Marketing updates are optional and kept separate from this enquiry.
         </p>
 
         {state.status === "error" && state.message ? (
-          <p
-            className={cn(
-              "rounded-lg border px-3 py-2 text-sm",
-              isBrand
-                ? "border-white/40 bg-white/10 text-white"
-                : "border-destructive/30 bg-destructive/5 text-destructive",
-            )}
-            role="alert"
-          >
+          <p className="text-[15px] font-semibold text-destructive" role="alert">
             {state.message}
           </p>
         ) : null}
 
-        <div className="flex flex-wrap items-center gap-3 pt-2">
-          <Button
-            type="submit"
-            disabled={pending}
-            size="lg"
-            variant={isBrand ? "onBrand" : "default"}
-          >
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-3 pt-2">
+          <Button type="submit" disabled={pending} size="lg">
             {pending ? "Sending…" : "Send enquiry"}
           </Button>
-          <Button
-            render={
-              <a
-                href={whatsappHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => {
-                  logInfo("EnquiryForm.whatsApp.click", {
-                    source,
-                    programme: defaultProgramme,
-                  });
-                }}
-              />
-            }
-            nativeButton={false}
-            variant={isBrand ? "onBrandOutline" : "outline"}
-            size="lg"
-          >
-            WhatsApp Us
-          </Button>
+          <p className="text-[16px] text-cocoa-soft">
+            or{" "}
+            <a
+              href={whatsappHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="link-line text-brand"
+              onClick={() => {
+                logInfo("EnquiryForm.whatsApp.click", {
+                  source,
+                  programme: defaultProgramme,
+                });
+              }}
+            >
+              WhatsApp us
+            </a>
+          </p>
         </div>
       </form>
     </div>
