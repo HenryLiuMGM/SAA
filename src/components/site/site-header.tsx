@@ -6,7 +6,7 @@ import {
   useScroll,
 } from "motion/react";
 import { usePrefersReducedMotion } from "@/hooks/use-prefers-reduced-motion";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { DualLogo } from "@/components/site/dual-logo";
 import { EnquireCta } from "@/components/site/enquire-cta";
 import { MobileNav } from "@/components/site/mobile-nav";
@@ -14,8 +14,8 @@ import { SiteNav } from "@/components/site/site-nav";
 import { cn } from "@/lib/utils";
 
 /**
- * Floating pill header. Tucks away while reading down the page and springs
- * back the moment the visitor scrolls up.
+ * Sits flat on the page at the top, lifts into a white bar once scrolled.
+ * Tucks away while reading down and springs back on the first scroll up.
  */
 export function SiteHeader() {
   const { scrollY } = useScroll();
@@ -33,13 +33,6 @@ export function SiteHeader() {
 
   const tucked = hidden && !reduce;
 
-  // Lets other sticky bars (programme filter) slide into the freed space.
-  useEffect(() => {
-    const root = document.documentElement;
-    root.toggleAttribute("data-header-tucked", tucked);
-    return () => root.removeAttribute("data-header-tucked");
-  }, [tucked]);
-
   return (
     <motion.header
       className="pointer-events-none fixed inset-x-0 top-0 z-[200] flex h-[var(--header-h)] items-center"
@@ -50,17 +43,17 @@ export function SiteHeader() {
     >
       <div
         className={cn(
-          "shell pointer-events-auto flex h-[60px] items-center justify-between gap-3 rounded-full border pr-2 pl-4 transition-[background-color,box-shadow,border-color] duration-500 sm:h-[64px] sm:pl-5 lg:h-[68px]",
+          "shell pointer-events-auto flex h-[60px] items-center gap-3 rounded-full transition-[background-color,box-shadow,padding] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none sm:h-[64px] lg:h-[68px]",
           raised
-            ? "border-white/80 bg-white/90 shadow-[0_18px_40px_-24px_rgb(126_13_36/0.45)] backdrop-blur-xl"
-            : "border-white/60 bg-white/65 backdrop-blur-md",
+            ? "bg-white/95 pr-2 pl-5 shadow-[0_18px_40px_-24px_rgb(126_13_36/0.45)] backdrop-blur-xl lg:pr-3 lg:pl-6"
+            : "bg-transparent",
         )}
       >
         <DualLogo priority size="header" />
-        <SiteNav />
-        <div className="flex items-center gap-2">
+        <SiteNav className="ml-auto" />
+        <div className="flex items-center gap-2 max-lg:ml-auto lg:ml-3">
           <div className="hidden sm:block">
-            <EnquireCta label="Enquire" size="sm" withArrow />
+            <EnquireCta label="Enquire" size="sm" />
           </div>
           <MobileNav />
         </div>

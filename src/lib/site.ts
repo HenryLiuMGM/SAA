@@ -82,29 +82,16 @@ export const siteConfig = {
   holidayProgrammesEnabled: false,
 } as const;
 
-export type NavChild = {
-  label: string;
-  href: string;
-};
-
 export type NavItem = {
   label: string;
-  href?: string;
-  children?: NavChild[];
+  href: string;
 };
 
 export function getPrimaryNav(): NavItem[] {
   const items: NavItem[] = [
     { label: "Home", href: "/" },
     { label: "Our Programmes", href: "/our-programmes" },
-    {
-      label: "Inside Our World",
-      children: [
-        { label: "About Us", href: "#" },
-        { label: "The Inside Story", href: "#" },
-        { label: "Through Our Lens", href: "#" },
-      ],
-    },
+    // About Us, The Inside Story and Through Our Lens come back when they ship.
     /** Homepage journey section while the standalone page is paused. */
     { label: "Getting Started", href: "/#getting-started" },
     { label: "Contact Us", href: "/contact-us" },
@@ -135,14 +122,6 @@ export const footerLinkGroups = [
       { label: "Junior Literacy", href: "/programmes/junior-literacy" },
       { label: "FutureReady Leaders", href: "/programmes/futureready-leaders" },
       { label: "All programmes", href: "/our-programmes" },
-    ],
-  },
-  {
-    title: "Inside Our World",
-    links: [
-      { label: "About Us", href: "#" },
-      { label: "The Inside Story", href: "#" },
-      { label: "Through Our Lens", href: "#" },
     ],
   },
   {

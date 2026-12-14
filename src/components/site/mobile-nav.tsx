@@ -4,14 +4,13 @@ import { AnimatePresence, motion, type Variants } from "motion/react";
 import { useLenis } from "lenis/react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ChevronDown, MessageCircle, Phone } from "lucide-react";
 import { useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import { EnquireCta } from "@/components/site/enquire-cta";
 import { isActivePath } from "@/components/site/site-nav";
 import { buildWhatsAppUrl } from "@/lib/enquiry";
 import { logError } from "@/lib/logger";
-import { getPrimaryNav, siteConfig, type NavItem } from "@/lib/site";
+import { getPrimaryNav, siteConfig } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 const noopSubscribe = () => () => {};
@@ -25,84 +24,6 @@ const itemVariants: Variants = {
   closed: { opacity: 0, y: 24 },
   open: { opacity: 1, y: 0, transition: { type: "spring", stiffness: 320, damping: 26 } },
 };
-
-function MobileNavItem({
-  item,
-  pathname,
-  onNavigate,
-}: {
-  item: NavItem;
-  pathname: string;
-  onNavigate: () => void;
-}) {
-  const [expanded, setExpanded] = useState(false);
-  const panelId = useId();
-  const big =
-    "flex w-full items-center justify-between py-3 text-left font-heading text-[34px] leading-none font-semibold tracking-[-0.03em] text-cocoa transition-colors hover:text-brand";
-
-  if (item.children?.length) {
-    const childActive = item.children.some((child) => isActivePath(pathname, child.href));
-    return (
-      <motion.li variants={itemVariants}>
-        <button
-          type="button"
-          className={cn(big, (expanded || childActive) && "text-brand")}
-          aria-expanded={expanded}
-          aria-controls={panelId}
-          onClick={() => setExpanded((value) => !value)}
-        >
-          {item.label}
-          <ChevronDown
-            className={cn("size-7 transition-transform duration-300", expanded && "rotate-180")}
-            aria-hidden
-          />
-        </button>
-        <AnimatePresence initial={false}>
-          {expanded ? (
-            <motion.div
-              id={panelId}
-              initial={{ height: 0, opacity: 0 }}
-              animate={{ height: "auto", opacity: 1 }}
-              exit={{ height: 0, opacity: 0 }}
-              transition={{ type: "spring", stiffness: 300, damping: 32 }}
-              className="overflow-hidden"
-            >
-              <div className="flex flex-wrap gap-2 pt-1 pb-4">
-                {item.children.map((child) => (
-                  <Link
-                    key={child.label}
-                    href={child.href}
-                    className="rounded-full bg-white px-4 py-2.5 text-[15px] font-medium text-wine"
-                    onClick={onNavigate}
-                  >
-                    {child.label}
-                  </Link>
-                ))}
-              </div>
-            </motion.div>
-          ) : null}
-        </AnimatePresence>
-      </motion.li>
-    );
-  }
-
-  if (!item.href) return null;
-  const active = isActivePath(pathname, item.href);
-
-  return (
-    <motion.li variants={itemVariants}>
-      <Link
-        href={item.href}
-        className={cn(big, active && "text-brand")}
-        aria-current={active ? "page" : undefined}
-        onClick={onNavigate}
-      >
-        {item.label}
-        {active ? <span aria-hidden className="size-3 rounded-full bg-brand" /> : null}
-      </Link>
-    </motion.li>
-  );
-}
 
 export function MobileNav() {
   const [open, setOpen] = useState(false);
@@ -187,7 +108,7 @@ export function MobileNav() {
             <button
               ref={closeButtonRef}
               type="button"
-              className="grid size-12 place-items-center rounded-full bg-white text-wine shadow-[0_10px_24px_-12px_rgb(126_13_36/0.5)]"
+              className="grid size-12 place-items-center rounded-full bg-brand text-white"
               aria-label="Close menu"
               onClick={() => {
                 setOpen(false);
@@ -202,42 +123,42 @@ export function MobileNav() {
           </div>
 
           <nav aria-label="Mobile" className="shell flex-1 pt-6">
-            <motion.ul variants={listVariants} initial="closed" animate="open" className="divide-y divide-wine/10">
-              {items.map((item) => (
-                <MobileNavItem
-                  key={item.label}
-                  item={item}
-                  pathname={pathname}
-                  onNavigate={() => setOpen(false)}
-                />
-              ))}
+            <motion.ul variants={listVariants} initial="closed" animate="open">
+              {items.map((item) => {
+                const active = isActivePath(pathname, item.href);
+                return (
+                  <motion.li key={item.label} variants={itemVariants}>
+                    <Link
+                      href={item.href}
+                      className={cn(
+                        "block py-3 font-heading text-[36px] leading-[1.1] font-semibold tracking-[-0.03em] transition-colors hover:text-brand",
+                        active ? "text-brand" : "text-cocoa",
+                      )}
+                      aria-current={active ? "page" : undefined}
+                      onClick={() => setOpen(false)}
+                    >
+                      {item.label}
+                    </Link>
+                  </motion.li>
+                );
+              })}
             </motion.ul>
           </nav>
 
           <motion.div
-            className="shell grid gap-3 pt-8 pb-10"
+            className="shell grid gap-5 pt-8 pb-10"
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0, transition: { delay: 0.35, type: "spring", stiffness: 260, damping: 26 } }}
           >
-            <EnquireCta className="w-full" label="Enquire now" size="lg" withArrow onNavigate={() => setOpen(false)} />
-            <div className="grid grid-cols-2 gap-3">
-              <a
-                href={buildWhatsAppUrl()}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-white font-heading text-[15px] font-semibold text-wine"
-              >
-                <MessageCircle className="size-4" aria-hidden />
-                WhatsApp
+            <EnquireCta className="w-full" label="Enquire" size="lg" onNavigate={() => setOpen(false)} />
+            <p className="flex justify-center gap-8 text-[16px] text-wine">
+              <a href={buildWhatsAppUrl()} target="_blank" rel="noopener noreferrer" className="link-line py-2">
+                WhatsApp us
               </a>
-              <a
-                href={siteConfig.contact.phoneHref}
-                className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-white font-heading text-[15px] font-semibold text-wine"
-              >
-                <Phone className="size-4" aria-hidden />
+              <a href={siteConfig.contact.phoneHref} className="link-line py-2">
                 Call us
               </a>
-            </div>
+            </p>
           </motion.div>
         </motion.div>
       ) : null}
@@ -249,7 +170,7 @@ export function MobileNav() {
       <button
         ref={openButtonRef}
         type="button"
-        className="group grid size-11 place-items-center rounded-full bg-wine text-white transition-transform duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:scale-105 active:scale-95"
+        className="group grid size-11 place-items-center rounded-full bg-brand text-white transition-transform duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:scale-105 active:scale-95"
         aria-expanded={open}
         aria-controls={panelId}
         aria-label="Open menu"

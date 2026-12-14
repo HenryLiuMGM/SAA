@@ -1,49 +1,70 @@
 "use client";
 
-import { useMemo } from "react";
-import { useSearchParams } from "next/navigation";
+import { useEffect, useMemo, useState } from "react";
+import { usePathname, useSearchParams } from "next/navigation";
 import { MessageCircle } from "lucide-react";
 import { buildWhatsAppUrl, getProgrammeFromSearchParams } from "@/lib/enquiry";
 import { logError, logInfo } from "@/lib/logger";
 import { cn } from "@/lib/utils";
 
-type WhatsAppFabProps = {
-  className?: string;
-  programme?: string | null;
-};
-
-export function WhatsAppFab({ className, programme }: WhatsAppFabProps) {
+/**
+ * Round WhatsApp shortcut. Stays out of the way on the first screen and
+ * wherever the page already shows contact details ([data-contact-area]).
+ */
+export function WhatsAppFab() {
   const searchParams = useSearchParams();
+  const pathname = usePathname();
+  const programme = getProgrammeFromSearchParams(searchParams) ?? null;
+  const [scrolled, setScrolled] = useState(false);
+  const [nearContact, setNearContact] = useState(false);
 
   const href = useMemo(() => {
     try {
-      const fromQuery = getProgrammeFromSearchParams(searchParams);
-      return buildWhatsAppUrl({ programme: programme ?? fromQuery });
+      return buildWhatsAppUrl({ programme });
     } catch (error) {
       logError("WhatsAppFab.buildUrl", error);
-      return "/#contact";
+      return "/contact-us";
     }
-  }, [programme, searchParams]);
+  }, [programme]);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > window.innerHeight * 0.6);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    const inView = new Set<Element>();
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) inView.add(entry.target);
+        else inView.delete(entry.target);
+      }
+      setNearContact(inView.size > 0);
+    });
+    document
+      .querySelectorAll("[data-contact-area], footer")
+      .forEach((element) => observer.observe(element));
+    return () => observer.disconnect();
+  }, [pathname]);
+
+  const shown = scrolled && !nearContact;
 
   return (
     <a
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      onClick={() => {
-        logInfo("WhatsAppFab.click", {
-          programme: programme ?? getProgrammeFromSearchParams(searchParams) ?? null,
-        });
-      }}
+      onClick={() => logInfo("WhatsAppFab.click", { programme })}
       className={cn(
-        "fixed right-4 bottom-4 z-50 inline-flex h-14 min-h-14 items-center gap-2 rounded-full bg-[#25D366] px-4 font-heading text-[15px] font-semibold text-white shadow-[0_16px_32px_-14px_rgba(10,80,40,0.6)] transition-transform duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:scale-105 active:scale-95 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#25D366]/40 sm:right-6 sm:bottom-6 sm:px-5",
-        className,
+        "fixed right-4 bottom-4 z-50 grid size-14 place-items-center rounded-full bg-[#1fa855] text-white shadow-[0_16px_32px_-14px_rgba(10,80,40,0.6)] transition-[transform,opacity,visibility] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:ring-4 focus-visible:ring-[#1fa855]/40 focus-visible:outline-none motion-reduce:transition-none sm:right-6 sm:bottom-6",
+        shown ? "hover:scale-105 active:scale-95" : "invisible translate-y-6 opacity-0",
       )}
-      aria-label="WhatsApp Us"
+      aria-label="WhatsApp us"
       data-track-location="whatsapp-fab"
     >
       <MessageCircle className="size-6" aria-hidden />
-      <span className="hidden sm:inline">WhatsApp</span>
     </a>
   );
 }
