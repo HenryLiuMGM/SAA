@@ -1,9 +1,8 @@
 import { Suspense, type CSSProperties } from "react";
 import { ContactDetails } from "@/components/editorial/blocks";
-import {
-  ContactEnquiry,
-  ContactEnquiryFallback,
-} from "@/components/editorial/contact-enquiry";
+import { ContactEnquiry, ContactEnquiryFallback } from "@/components/editorial/contact-enquiry";
+import { Doodle } from "@/components/editorial/doodle";
+import { EdImage } from "@/components/editorial/ed-image";
 import { Lines } from "@/components/editorial/lines";
 import { Scribble } from "@/components/editorial/scribble";
 import { loremParagraph, loremSentence } from "@/lib/lorem";
@@ -14,26 +13,46 @@ export function ContactPage() {
   return (
     <>
       <section className="ed-container pt-14 pb-14 sm:pt-20 sm:pb-20">
-        <p className="ed-kicker hero-fade mb-6" style={{ "--d": "0ms" } as CSSProperties}>
-          Contact us
-        </p>
-        <Lines
-          as="h1"
-          mode="hero"
-          className="ed-display max-w-[14ch] text-[clamp(2.75rem,7vw,6.5rem)] text-ink"
-          lines={[
-            "Lorem ipsum",
-            <>
-              dolor sit <Scribble auto delay={900}>amet</Scribble>.
-            </>,
-          ]}
-        />
-        <p
-          className="ed-body hero-fade mt-8 text-[18px] leading-relaxed"
-          style={{ "--d": "450ms" } as CSSProperties}
-        >
-          {loremParagraph(2, 8)}
-        </p>
+        <div className="grid lg:grid-cols-[1.25fr_1fr] lg:items-center lg:gap-20">
+          <div>
+            <p className="ed-kicker hero-fade mb-6" style={{ "--d": "0ms" } as CSSProperties}>
+              Contact us
+            </p>
+            <Lines
+              as="h1"
+              mode="hero"
+              className="ed-display text-[clamp(2.75rem,7vw,6.5rem)] text-ink"
+              lines={[
+                "Lorem ipsum",
+                <>
+                  dolor sit{" "}
+                  <Scribble auto delay={900}>
+                    amet
+                  </Scribble>
+                  .
+                </>,
+              ]}
+            />
+            <p
+              className="ed-body hero-fade mt-8 text-[18px] leading-relaxed"
+              style={{ "--d": "450ms" } as CSSProperties}
+            >
+              {loremParagraph(2, 8)}
+            </p>
+          </div>
+          <div className="relative hidden h-[400px] lg:block">
+            <EdImage
+              src="/images/site/discover-out-story.webp"
+              alt="Learners cheering outside the Speech Academy Asia Upper Thomson centre"
+              // Desktop only; the 1px fallback keeps phones on the smallest file.
+              sizes="(min-width: 1024px) 34vw, 1px"
+              className="pebble-c absolute inset-y-0 right-0 w-[86%]"
+              delay={200}
+              eager
+            />
+            <Doodle variant="speech" delay={1300} className="-top-4 left-[2%] w-28 -scale-x-100" />
+          </div>
+        </div>
 
         <ol
           className="hero-fade mt-12 grid gap-4 border-t border-line pt-8 sm:grid-cols-3 sm:gap-8"
@@ -62,12 +81,16 @@ export function ContactPage() {
         aria-label="Enquiry form and centre details"
       >
         <div className="ed-container grid gap-14 lg:grid-cols-[1.2fr_0.8fr] lg:gap-20">
-          <div data-reveal="fade">
+          <div suppressHydrationWarning data-reveal="fade">
             <Suspense fallback={<ContactEnquiryFallback />}>
               <ContactEnquiry />
             </Suspense>
           </div>
-          <div data-reveal="fade" style={{ "--d": "150ms" } as CSSProperties}>
+          <div
+            suppressHydrationWarning
+            data-reveal="fade"
+            style={{ "--d": "150ms" } as CSSProperties}
+          >
             <ContactDetails showMap />
           </div>
         </div>

@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { CSSProperties } from "react";
 import { CtaBand } from "@/components/editorial/blocks";
 import { CategoryNav } from "@/components/editorial/category-nav";
+import { Doodle } from "@/components/editorial/doodle";
 import { EdImage } from "@/components/editorial/ed-image";
 import { ArrowRight } from "@/components/editorial/icons";
 import { Lines } from "@/components/editorial/lines";
@@ -50,17 +51,20 @@ export function ProgrammesPage() {
           <EdImage
             src="/images/site/vibrant-journey-left.webp"
             alt=""
-            sizes="30vw"
+            // Desktop only; the 1px fallback keeps phones on the smallest file.
+            sizes="(min-width: 1024px) 30vw, 1px"
+            eager
             className="pebble-a absolute top-0 right-0 h-[380px] w-[78%]"
             delay={200}
           />
           <EdImage
             src="/images/site/discover-our-story-3.webp"
             alt=""
-            sizes="20vw"
+            sizes="(min-width: 1024px) 20vw, 1px"
             className="pebble-arch absolute bottom-0 left-0 h-[250px] w-[44%] border-[6px] border-white"
             delay={420}
           />
+          <Doodle variant="burst" delay={1300} className="top-4 left-[14%] w-20 -rotate-[28deg]" />
         </div>
       </section>
 
@@ -94,7 +98,7 @@ export function ProgrammesPage() {
                   className="ed-display text-[clamp(2.25rem,4.4vw,3.75rem)] text-ink"
                   lines={[category.title]}
                 />
-                <p className="ed-body mt-6" data-reveal="fade">
+                <p className="ed-body mt-6" suppressHydrationWarning data-reveal="fade">
                   {loremSentence(22, categoryIndex * 7 + 4)}
                 </p>
                 <EdImage
@@ -105,12 +109,12 @@ export function ProgrammesPage() {
                 />
               </div>
 
-              <ul className="border-t border-ink/12" data-reveal="stagger">
+              <ul className="border-t border-ink/12" suppressHydrationWarning data-reveal="stagger">
                 {list.map((programme, index) => (
                   <li key={programme.slug} className="border-b border-ink/12">
                     <Link
                       href={`/programmes/${programme.slug}`}
-                      className="group relative isolate grid gap-3 py-8 sm:grid-cols-[1fr_auto] sm:items-center sm:gap-10 sm:py-10"
+                      className="group relative isolate grid grid-cols-[1fr_auto] items-center gap-5 py-7 sm:gap-10 sm:py-10"
                     >
                       <span
                         aria-hidden
@@ -118,7 +122,7 @@ export function ProgrammesPage() {
                       />
                       <div>
                         <div className="mb-3 flex flex-wrap gap-2">
-                          <span className="rounded-full border border-ink/12 px-3 py-1 text-[13px] font-medium text-ink-soft">
+                          <span className="rounded-[16px] border border-ink/12 px-3 py-1 text-[13px] leading-snug font-medium text-ink-soft">
                             {programme.suitableFor}
                           </span>
                           {programme.availabilityLabel === "Launching January 2027" ? (
@@ -136,7 +140,7 @@ export function ProgrammesPage() {
                       </div>
                       <span
                         aria-hidden
-                        className="flex size-12 items-center justify-center rounded-full border border-ink/15 text-ink transition-[background-color,color,border-color,transform] duration-700 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:scale-110 group-hover:border-brand group-hover:bg-brand group-hover:text-white"
+                        className="flex size-11 items-center justify-center sm:size-12 rounded-full border border-ink/15 text-ink transition-[background-color,color,border-color,transform] duration-700 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:scale-110 group-hover:border-brand group-hover:bg-brand group-hover:text-white"
                       >
                         <ArrowRight className="size-5" />
                       </span>

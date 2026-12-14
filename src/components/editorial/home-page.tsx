@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import { ContactDetails } from "@/components/editorial/blocks";
+import { Doodle } from "@/components/editorial/doodle";
 import { EdImage } from "@/components/editorial/ed-image";
 import { ArrowRight, Sparkle } from "@/components/editorial/icons";
 import { Journey } from "@/components/editorial/journey";
@@ -20,11 +21,19 @@ import { programmes } from "@/lib/programmes";
 const approachRows = [
   {
     image: {
-      src: "/images/site/vibrant-left.webp",
-      alt: "Learners taking part in guided class activities",
+      src: "/images/site/vibrant-journey-bottom-left-resized.webp",
+      alt: "Two young learners sharing a script before their turn",
+      position: "object-[78%_50%]",
     },
     shape: "pebble-a",
-    lines: ["Lorem ipsum dolor", <>sit amet <Scribble key="s">elit</Scribble>.</>],
+    doodle: { variant: "speech", className: "-top-3 right-0 w-20 sm:-right-4 sm:top-4 sm:w-32" },
+    link: { label: "See all programmes", href: "/our-programmes" },
+    lines: [
+      "Lorem ipsum dolor",
+      <>
+        sit amet <Scribble key="s">elit</Scribble>.
+      </>,
+    ],
   },
   {
     image: {
@@ -32,7 +41,18 @@ const approachRows = [
       alt: "A student presenting confidently to the class",
     },
     shape: "pebble-arch",
-    lines: ["Sed do eiusmod", <>tempor <Scribble key="s" variant="swash">magna</Scribble>.</>],
+    doodle: { variant: "burst", className: "-top-4 right-2 w-14 sm:right-8 sm:-top-2 sm:w-24" },
+    link: { label: "See how it works", href: "/#getting-started" },
+    lines: [
+      "Sed do eiusmod",
+      <>
+        tempor{" "}
+        <Scribble key="s" variant="swash">
+          magna
+        </Scribble>
+        .
+      </>,
+    ],
   },
   {
     image: {
@@ -40,7 +60,18 @@ const approachRows = [
       alt: "Two learners collaborating on a task",
     },
     shape: "pebble-c",
-    lines: ["Ut enim ad minim", <>veniam <Scribble key="s" variant="circle">quis</Scribble>.</>],
+    doodle: { variant: "star", className: "right-1 bottom-2 w-16 sm:right-4 sm:bottom-10 sm:w-24" },
+    link: { label: "Plan a visit", href: "/contact-us" },
+    lines: [
+      "Ut enim ad minim",
+      <>
+        veniam{" "}
+        <Scribble key="s" variant="circle">
+          quis
+        </Scribble>
+        .
+      </>,
+    ],
   },
 ] as const;
 
@@ -51,11 +82,17 @@ const worldTiles = [
   },
   {
     title: "The Inside Story",
-    image: { src: "/images/site/joyful-classroom-presentation.png", alt: "A joyful classroom moment" },
+    image: {
+      src: "/images/site/joyful-classroom-presentation.png",
+      alt: "A joyful classroom moment",
+    },
   },
   {
     title: "Through Our Lens",
-    image: { src: "/images/site/independence-day-dance.jpg", alt: "Learners performing at a centre celebration" },
+    image: {
+      src: "/images/site/whatsapp-image-2026-10-21-at-1-06-50-pm-2.jpeg",
+      alt: "Two learners practising a conversation in class",
+    },
   },
 ];
 
@@ -69,33 +106,36 @@ export function HomePage() {
   return (
     <>
       {/* Hero */}
-      <section id="home" className="px-2.5 pt-1 sm:px-4 lg:px-5" aria-labelledby="hero-heading">
-        <div className="hero-frame h-[calc(100svh-var(--header-h)-12px)] min-h-[600px] max-h-[980px]">
-          <div className="hero-zoom absolute inset-0">
-            <Image
-              src={homepageCopy.hero.image.src}
-              alt={homepageCopy.hero.image.alt}
-              fill
-              preload
-              loading="eager"
-              fetchPriority="high"
-              sizes="100vw"
-              className="object-cover object-[62%_30%]"
+      <section
+        id="home"
+        className="px-[var(--hero-pad)] pt-1 [--hero-pad:10px] sm:[--hero-pad:16px] lg:[--hero-pad:20px]"
+        aria-labelledby="hero-heading"
+      >
+        <div className="relative">
+          <div className="relative">
+            <div className="hero-frame h-[42svh] min-h-[280px] sm:h-[calc(100svh-var(--header-h)-12px)] sm:max-h-[980px] sm:min-h-[600px]">
+              <div className="hero-zoom absolute inset-0">
+                <Image
+                  src={homepageCopy.hero.image.src}
+                  alt={homepageCopy.hero.image.alt}
+                  fill
+                  preload
+                  loading="eager"
+                  fetchPriority="high"
+                  sizes="100vw"
+                  className="object-cover object-[70%_30%] sm:object-[62%_30%]"
+                />
+              </div>
+            </div>
+            <Stamp
+              href="/contact-us"
+              label="Enquire about 2027 places"
+              text="Enquire for 2027 · Enquire for 2027 · "
+              className="hero-fade absolute right-3 -bottom-10 z-[3] sm:top-8 sm:right-8 sm:bottom-auto"
             />
           </div>
-          <div
-            aria-hidden
-            className="absolute inset-0 bg-[linear-gradient(180deg,rgba(42,31,34,0.18)_0%,transparent_30%)]"
-          />
 
-          <Stamp
-            href="/contact-us"
-            label="Enquire about 2027 places"
-            text="Enquire for 2027 · Enquire for 2027 · "
-            className="hero-fade absolute top-5 right-5 z-[3] sm:top-8 sm:right-8"
-          />
-
-          <div className="hero-notch w-[calc(100%-36px)] max-w-[900px] pt-7 pr-5 pb-1 sm:w-[min(80%,900px)] sm:pt-10 sm:pr-12 lg:pt-12 lg:pr-16">
+          <div className="hero-notch pt-9 pl-[calc(var(--gutter)-var(--hero-pad))] sm:w-fit sm:max-w-[70%] sm:pt-10 sm:pr-12 sm:pb-1 sm:pl-[calc(max(var(--gutter),(100%+2*var(--hero-pad)-1320px)/2)-var(--hero-pad))] lg:pt-12 lg:pr-16">
             <p className="ed-kicker hero-fade mb-5" style={{ "--d": "0ms" } as CSSProperties}>
               Upper Thomson, Singapore
             </p>
@@ -103,11 +143,15 @@ export function HomePage() {
               as="h1"
               id="hero-heading"
               mode="hero"
-              className="ed-display text-[clamp(2.75rem,7.4vw,7rem)] text-ink"
+              className="ed-display text-[clamp(2.75rem,7.2vw,7rem)] text-ink"
               lines={[
                 "Lorem ipsum",
                 <>
-                  dolor sit <Scribble variant="underline" auto delay={950}>amet</Scribble>,
+                  dolor sit{" "}
+                  <Scribble variant="underline" auto delay={950}>
+                    amet
+                  </Scribble>
+                  ,
                 </>,
                 "consectetur elit.",
               ]}
@@ -128,19 +172,26 @@ export function HomePage() {
 
       {/* Intro statement */}
       <section className="ed-container grid gap-12 py-24 sm:py-32 lg:grid-cols-[1.6fr_1fr] lg:gap-24">
-        <div data-reveal="fade">
+        <div suppressHydrationWarning data-reveal="fade">
           <p className="ed-lead text-ink">
             Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do{" "}
-            <Scribble variant="circle">eiusmod</Scribble> tempor incididunt ut labore et
-            dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation.
+            <Scribble variant="circle">eiusmod</Scribble> tempor incididunt ut labore et dolore
+            magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation.
           </p>
         </div>
-        <div className="flex flex-col justify-end gap-8" data-reveal="fade" style={{ "--d": "150ms" } as CSSProperties}>
+        <div
+          className="flex flex-col justify-end gap-8"
+          suppressHydrationWarning
+          data-reveal="fade"
+          style={{ "--d": "150ms" } as CSSProperties}
+        >
           <p className="ed-body">{loremParagraph(2, 4)}</p>
-          <dl className="grid grid-cols-3 border-t border-line pt-6 text-[14px]">
+          <dl className="grid grid-cols-[1.35fr_1fr_0.8fr] gap-x-4 border-t border-line pt-6 text-[14px]">
             <div>
               <dt className="text-ink-soft">Ages</dt>
-              <dd className="mt-1 font-display text-[22px] text-ink">18m – adult</dd>
+              <dd className="mt-1 font-display text-[22px] whitespace-nowrap text-ink">
+                18m – adult
+              </dd>
             </div>
             <div>
               <dt className="text-ink-soft">Programmes</dt>
@@ -166,10 +217,19 @@ export function HomePage() {
             <Lines
               id="programmes-heading"
               className="ed-display text-[clamp(2.4rem,5.4vw,4.75rem)] text-ink"
-              lines={["Lorem ipsum dolor", <>sit amet <Scribble key="s" variant="swash">elit</Scribble>.</>]}
+              lines={[
+                "Lorem ipsum dolor",
+                <>
+                  sit amet{" "}
+                  <Scribble key="s" variant="swash">
+                    elit
+                  </Scribble>
+                  .
+                </>,
+              ]}
             />
           </div>
-          <div className="max-w-sm" data-reveal="fade">
+          <div className="max-w-sm" suppressHydrationWarning data-reveal="fade">
             <p className="mb-5 text-[16px] leading-relaxed text-ink-soft">{loremSentence(18, 9)}</p>
             <Link href="/our-programmes" className="ed-link">
               View all programmes
@@ -190,12 +250,18 @@ export function HomePage() {
                 key={row.image.src}
                 className="grid items-center gap-10 md:grid-cols-12 md:gap-8"
               >
-                <EdImage
-                  src={row.image.src}
-                  alt={row.image.alt}
-                  sizes="(min-width: 768px) 50vw, 100vw"
-                  className={`${row.shape} aspect-[4/5] md:col-span-6 ${flip ? "md:order-2 md:col-start-7" : ""}`}
-                />
+                <div
+                  className={`relative md:col-span-6 ${flip ? "md:order-2 md:col-start-7" : ""}`}
+                >
+                  <EdImage
+                    src={row.image.src}
+                    alt={row.image.alt}
+                    sizes="(min-width: 768px) 50vw, 100vw"
+                    className={`${row.shape} aspect-[4/5]`}
+                    imageClassName={"position" in row.image ? row.image.position : undefined}
+                  />
+                  <Doodle variant={row.doodle.variant} className={row.doodle.className} />
+                </div>
                 <div
                   className={
                     flip
@@ -208,12 +274,16 @@ export function HomePage() {
                     className="ed-display text-[clamp(2.2rem,4.4vw,4rem)] text-ink"
                     lines={[...row.lines]}
                   />
-                  <div data-reveal="fade" style={{ "--d": "200ms" } as CSSProperties}>
+                  <div
+                    suppressHydrationWarning
+                    data-reveal="fade"
+                    style={{ "--d": "200ms" } as CSSProperties}
+                  >
                     <p className="ed-body mt-7 text-[17px] leading-relaxed">
                       {loremParagraph(2, index * 6 + 1)}
                     </p>
-                    <Link href="/our-programmes" className="ed-link mt-8">
-                      Lorem ipsum dolor
+                    <Link href={row.link.href} className="ed-link mt-8">
+                      {row.link.label}
                       <ArrowRight className="size-4" />
                     </Link>
                   </div>
@@ -227,7 +297,7 @@ export function HomePage() {
       {/* Getting started: the enquiry journey */}
       <section
         id="getting-started"
-        className="bg-stone/70 py-24 sm:py-32"
+        className="rounded-[clamp(28px,4vw,56px)] bg-stone/70 py-24 sm:py-32"
         aria-labelledby="journey-heading"
       >
         <div className="ed-container grid gap-14 lg:grid-cols-[1fr_1.15fr] lg:gap-24">
@@ -236,14 +306,28 @@ export function HomePage() {
             <Lines
               id="journey-heading"
               className="ed-display text-[clamp(2.4rem,5vw,4.5rem)] text-ink"
-              lines={["Lorem ipsum", <>in four <Scribble key="s" variant="circle">steps</Scribble>.</>]}
+              lines={[
+                "Lorem ipsum",
+                <>
+                  in four{" "}
+                  <Scribble key="s" variant="circle">
+                    steps
+                  </Scribble>
+                  .
+                </>,
+              ]}
             />
-            <p className="ed-body mt-7" data-reveal="fade">
+            <p className="ed-body mt-7" suppressHydrationWarning data-reveal="fade">
               {loremParagraph(1, 14)}
             </p>
-            <div className="mt-9 flex flex-wrap gap-3" data-reveal="fade">
+            <div className="mt-9 flex flex-wrap gap-3" suppressHydrationWarning data-reveal="fade">
               <EnquireCta label="Start an enquiry" size="lg" />
-              <Button render={<Link href="/our-programmes" />} nativeButton={false} variant="outline" size="lg">
+              <Button
+                render={<Link href="/our-programmes" />}
+                nativeButton={false}
+                variant="outline"
+                size="lg"
+              >
                 Browse programmes
               </Button>
             </div>
@@ -253,14 +337,22 @@ export function HomePage() {
       </section>
 
       {/* Inside our world */}
-      <section id="our-world" className="ed-container py-24 sm:py-32" aria-labelledby="world-heading">
+      <section
+        id="our-world"
+        className="ed-container py-24 sm:py-32"
+        aria-labelledby="world-heading"
+      >
         <div className="mb-12 flex flex-wrap items-end justify-between gap-6 sm:mb-16">
           <Lines
             id="world-heading"
             className="ed-display text-[clamp(2.2rem,4.6vw,4rem)] text-ink"
             lines={["Inside our world"]}
           />
-          <p className="max-w-sm text-[16px] leading-relaxed text-ink-soft" data-reveal="fade">
+          <p
+            className="max-w-sm text-[16px] leading-relaxed text-ink-soft"
+            suppressHydrationWarning
+            data-reveal="fade"
+          >
             {loremSentence(16, 21)}
           </p>
         </div>
@@ -293,13 +385,19 @@ export function HomePage() {
 
       {/* Quote */}
       <section className="ed-container pb-24 sm:pb-32" aria-label="Parent story">
-        <figure className="mx-auto max-w-4xl text-center" data-reveal="fade">
+        <figure
+          className="mx-auto max-w-4xl text-center"
+          suppressHydrationWarning
+          data-reveal="fade"
+        >
           <Sparkle className="mx-auto mb-8 size-8 text-brand" />
           <blockquote className="ed-lead text-[clamp(1.75rem,3.4vw,2.75rem)] text-ink">
             “Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor
             incididunt ut labore et dolore magna aliqua.”
           </blockquote>
-          <figcaption className="mt-7 text-[15px] text-ink-soft">Lorem ipsum, parent of a Primary 4 learner</figcaption>
+          <figcaption className="mt-7 text-[15px] text-ink-soft">
+            Lorem ipsum, parent of a Primary 4 learner
+          </figcaption>
         </figure>
       </section>
 
@@ -315,16 +413,25 @@ export function HomePage() {
             <Lines
               id="contact-heading"
               className="ed-display text-[clamp(2.4rem,5vw,4.5rem)] text-ink"
-              lines={["Lorem ipsum", <>dolor sit <Scribble key="s">amet</Scribble>.</>]}
+              lines={[
+                "Lorem ipsum",
+                <>
+                  dolor sit <Scribble key="s">amet</Scribble>.
+                </>,
+              ]}
             />
-            <p className="ed-body mt-7 mb-12" data-reveal="fade">
+            <p className="ed-body mt-7 mb-12" suppressHydrationWarning data-reveal="fade">
               {loremParagraph(1, 17)}
             </p>
-            <div data-reveal="fade">
+            <div suppressHydrationWarning data-reveal="fade">
               <ContactDetails />
             </div>
           </div>
-          <div data-reveal="fade" style={{ "--d": "150ms" } as CSSProperties}>
+          <div
+            suppressHydrationWarning
+            data-reveal="fade"
+            style={{ "--d": "150ms" } as CSSProperties}
+          >
             <EnquiryForm
               source="homepage"
               title="Lorem ipsum dolor"

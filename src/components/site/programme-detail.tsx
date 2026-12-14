@@ -9,10 +9,10 @@ import { Lines } from "@/components/editorial/lines";
 import { Scribble } from "@/components/editorial/scribble";
 import { EnquireCta } from "@/components/site/enquire-cta";
 import { Button } from "@/components/ui/button";
-import { frameShapes } from "@/lib/editorial-content";
+import { frameShapes, getProgrammePhoto } from "@/lib/editorial-content";
 import { buildWhatsAppUrl } from "@/lib/enquiry";
 import { homepageCopy } from "@/lib/homepage";
-import { loremParagraph, loremSentence, loremWords } from "@/lib/lorem";
+import { loremParagraph, loremSentence } from "@/lib/lorem";
 import {
   getProgrammesByCategory,
   isOutcomeGroup,
@@ -28,7 +28,7 @@ type ProgrammeDetailProps = {
 
 function LoremList({ count, seed }: { count: number; seed: number }) {
   return (
-    <ul className="grid gap-4" data-reveal="stagger">
+    <ul className="grid gap-4" suppressHydrationWarning data-reveal="stagger">
       {Array.from({ length: count }, (_, index) => (
         <li key={index} className="flex gap-4 text-[16px] leading-relaxed text-ink-soft">
           <Sparkle className="mt-1.5 size-3.5 shrink-0 text-brand" />
@@ -50,6 +50,7 @@ function SectionHeading({ children, id }: { children: string; id: string }) {
 export function ProgrammeDetail({ programme }: ProgrammeDetailProps) {
   const category = programmeCategories.find((item) => item.id === programme.categoryId);
   const categoryIndex = programmeCategories.findIndex((item) => item.id === programme.categoryId);
+  const photo = getProgrammePhoto(programme);
   const seed = programme.slug.length;
   const related = getProgrammesByCategory(programme.categoryId)
     .filter((item) => item.slug !== programme.slug)
@@ -139,8 +140,8 @@ export function ProgrammeDetail({ programme }: ProgrammeDetailProps) {
           >
             <div className="hero-zoom absolute inset-0">
               <Image
-                src={programme.image.src}
-                alt={programme.image.alt}
+                src={photo.src}
+                alt={photo.alt}
                 fill
                 preload
                 loading="eager"
@@ -162,7 +163,7 @@ export function ProgrammeDetail({ programme }: ProgrammeDetailProps) {
         <div className="grid gap-20">
           <section aria-labelledby="overview-heading">
             <SectionHeading id="overview-heading">Overview</SectionHeading>
-            <div className="grid gap-5 text-[17px] leading-[1.75] text-ink-soft" data-reveal="fade">
+            <div className="grid gap-5 text-[17px] leading-[1.75] text-ink-soft" suppressHydrationWarning data-reveal="fade">
               <p>{loremParagraph(3, seed + 2)}</p>
               <p>{loremParagraph(2, seed + 9)}</p>
             </div>
@@ -175,11 +176,11 @@ export function ProgrammeDetail({ programme }: ProgrammeDetailProps) {
 
           <section aria-labelledby="format-heading">
             <SectionHeading id="format-heading">How lessons work</SectionHeading>
-            <p className="text-[17px] leading-[1.75] text-ink-soft" data-reveal="fade">
+            <p className="text-[17px] leading-[1.75] text-ink-soft" suppressHydrationWarning data-reveal="fade">
               {loremParagraph(3, seed + 6)}
             </p>
             {programme.pathways?.length ? (
-              <ul className="mt-8 grid gap-4 sm:grid-cols-2" data-reveal="stagger">
+              <ul className="mt-8 grid gap-4 sm:grid-cols-2" suppressHydrationWarning data-reveal="stagger">
                 {programme.pathways.map((pathway, index) => (
                   <li key={pathway.label} className="rounded-[24px] bg-blush px-6 py-6">
                     <p className="font-display text-[1.25rem] text-ink">{pathway.label}</p>
@@ -210,7 +211,7 @@ export function ProgrammeDetail({ programme }: ProgrammeDetailProps) {
         </div>
 
         <aside className="lg:sticky lg:top-[calc(var(--header-h)+32px)] lg:self-start" aria-labelledby="facts-heading">
-          <div className="rounded-[32px] bg-blush p-7 sm:p-9" data-reveal="fade">
+          <div className="rounded-[32px] bg-blush p-7 sm:p-9" suppressHydrationWarning data-reveal="fade">
             <h2 id="facts-heading" className="font-display text-[1.75rem] text-ink">
               At a glance
             </h2>
@@ -223,7 +224,7 @@ export function ProgrammeDetail({ programme }: ProgrammeDetailProps) {
               ))}
             </dl>
             <p className="mt-5 text-[14px] leading-relaxed text-ink-soft">
-              {loremWords(12, seed)}.
+              {loremSentence(12, seed)}
             </p>
             <EnquireCta
               programme={programme.title}
@@ -250,7 +251,7 @@ export function ProgrammeDetail({ programme }: ProgrammeDetailProps) {
               className="ed-display text-[clamp(2.2rem,4.4vw,3.75rem)] text-ink"
               lines={["What happens", <>after you <Scribble key="s">enquire</Scribble></>]}
             />
-            <p className="ed-body mt-6" data-reveal="fade">
+            <p className="ed-body mt-6" suppressHydrationWarning data-reveal="fade">
               {loremSentence(20, seed + 3)}
             </p>
           </div>
@@ -276,8 +277,8 @@ export function ProgrammeDetail({ programme }: ProgrammeDetailProps) {
               <li key={item.slug}>
                 <Link href={`/programmes/${item.slug}`} className="group block">
                   <EdImage
-                    src={item.image.src}
-                    alt={item.image.alt}
+                    src={getProgrammePhoto(item).src}
+                    alt={getProgrammePhoto(item).alt}
                     sizes="(min-width: 1024px) 30vw, (min-width: 640px) 50vw, 100vw"
                     parallax={5}
                     delay={index * 120}
