@@ -23,8 +23,8 @@ export async function generateMetadata({ params }: EditionRouteProps): Promise<M
       { title: `${edition.title} | ${SITE_NAME}`, description: edition.excerpt },
       editionHref(edition),
     ),
-    // Body copy is still placeholder text: remove this (and add the editions
-    // to sitemap.ts) once the real newsletters are in.
+    // These are short summaries: remove this (and add the editions to
+    // sitemap.ts) once the client sends the full newsletters.
     robots: { index: false, follow: true },
   };
 }

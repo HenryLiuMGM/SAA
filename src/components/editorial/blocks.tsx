@@ -4,21 +4,20 @@ import { Lines } from "@/components/editorial/lines";
 import { EnquireCta } from "@/components/site/enquire-cta";
 import { Button } from "@/components/ui/button";
 import { buildWhatsAppUrl } from "@/lib/enquiry";
-import { loremParagraph } from "@/lib/lorem";
 import { siteConfig } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 /** Closing call-to-action panel used at the end of listing and detail pages. */
 export function CtaBand({
   lines,
+  body,
   programme,
   className,
-  seed = 5,
 }: {
   lines: ReactNode[];
+  body: string;
   programme?: string;
   className?: string;
-  seed?: number;
 }) {
   return (
     <section className={cn("ed-container py-16 sm:py-24", className)}>
@@ -34,7 +33,7 @@ export function CtaBand({
           />
           <div suppressHydrationWarning data-reveal="fade">
             <p className="mb-7 max-w-md text-[16px] leading-relaxed text-ink-soft">
-              {loremParagraph(1, seed)}
+              {body}
             </p>
             <div className="flex flex-wrap gap-3">
               <EnquireCta programme={programme} label="Enquire" size="lg" />

@@ -8,7 +8,6 @@ import { Lines } from "@/components/editorial/lines";
 import { PageHero } from "@/components/editorial/page-hero";
 import { PortraitPlaceholder } from "@/components/editorial/portrait-placeholder";
 import { Scribble } from "@/components/editorial/scribble";
-import { loremParagraph, loremSentence } from "@/lib/lorem";
 import { programmes } from "@/lib/programmes";
 import { siteConfig } from "@/lib/site";
 
@@ -18,13 +17,26 @@ const launching = programmes.filter((item) =>
 const openCount = programmes.length - launching.length;
 
 const partners = [
-  { ...siteConfig.brands.primary, width: 114, height: 48, className: "h-14" },
-  { ...siteConfig.brands.partner, width: 92, height: 44, className: "h-13" },
+  {
+    ...siteConfig.brands.primary,
+    width: 114,
+    height: 48,
+    className: "h-14",
+    body: "The centre you visit. We teach public speaking and confidence classes for children and teens, in English and Chinese.",
+  },
+  {
+    ...siteConfig.brands.partner,
+    width: 92,
+    height: 44,
+    className: "h-13",
+    body: "Our partner in widening the range, from early learning and academic support to leadership, innovation and digital marketing.",
+  },
 ];
 
 const principles = [
   {
     title: "Guided practice",
+    body: "Learners try, get feedback and try again, so speaking up starts to feel normal.",
     image: {
       src: "/images/site/whatsapp-image-2026-10-21-at-1-06-50-pm-2.jpeg",
       alt: "Two learners practising a conversation",
@@ -33,6 +45,7 @@ const principles = [
   },
   {
     title: "A suitable starting point",
+    body: "We look at age, interests, abilities and goals before suggesting a programme or level.",
     image: {
       src: "/images/site/whatsapp-image-2026-10-21-at-1-06-45-pm.jpeg",
       alt: "An educator explaining an idea at the whiteboard",
@@ -41,6 +54,7 @@ const principles = [
   },
   {
     title: "Purposeful application",
+    body: "Lessons lead somewhere real: a presentation, a school task, a competition speech or a project.",
     image: {
       src: "/images/site/vibrant-left.webp",
       alt: "Two learners on stage with their speaking trophies",
@@ -70,7 +84,7 @@ export function AboutPage() {
             community
           </Scribble>,
         ]}
-        lede={loremParagraph(2, 2)}
+        lede="Get to know Speech Academy Asia Upper Thomson and our collaboration with M & A Education, bringing together communication, early learning, academic support and future skills."
         photos={[
           {
             src: "/images/site/discover-our-story-2.webp",
@@ -108,14 +122,15 @@ export function AboutPage() {
             suppressHydrationWarning
             data-reveal="fade"
           >
-            {loremParagraph(2, 6)}
+            We are a learning centre at 215H Upper Thomson Road. Children, teens and adults come here to
+            find their voice, strengthen their schoolwork and learn skills they’ll keep using.
           </p>
           <ul
             className="mt-12 grid gap-4 sm:grid-cols-2 lg:gap-5"
             suppressHydrationWarning
             data-reveal="stagger"
           >
-            {partners.map((partner, index) => (
+            {partners.map((partner) => (
               <li
                 key={partner.name}
                 className="rounded-[28px] border border-line p-7 sm:p-8"
@@ -131,7 +146,7 @@ export function AboutPage() {
                   {partner.name}
                 </h3>
                 <p className="mt-3 text-[16px] leading-relaxed text-ink-soft">
-                  {loremSentence(18, index * 5 + 3)}
+                  {partner.body}
                 </p>
               </li>
             ))}
@@ -158,7 +173,9 @@ export function AboutPage() {
                 suppressHydrationWarning
                 data-reveal="fade"
               >
-                {loremParagraph(2, 11)}
+                Working with M &amp; A Education lets us offer more under one roof: early learning, academic
+                coaching, leadership, innovation and digital marketing, alongside our public speaking
+                classes. Two new programmes launch in January 2027. Ask our team about start dates.
               </p>
             </div>
             <div
@@ -313,7 +330,7 @@ export function AboutPage() {
                   {item.title}
                 </h3>
                 <p className="mt-2.5 max-w-[40ch] text-[16px] leading-relaxed text-ink-soft">
-                  {loremSentence(16, index * 6 + 2)}
+                  {item.body}
                 </p>
               </li>
             ))}
@@ -341,7 +358,7 @@ export function AboutPage() {
             suppressHydrationWarning
             data-reveal="fade"
           >
-            {loremSentence(16, 19)}
+            The educators who plan the lessons, listen closely and give the feedback.
           </p>
         </div>
         <ul
@@ -411,13 +428,13 @@ export function AboutPage() {
       </section>
 
       <CtaBand
-        seed={8}
         lines={[
-          "Lorem ipsum dolor",
+          "Come and",
           <>
-            sit amet <Scribble key="s">elit</Scribble>?
+            say <Scribble key="s">hello</Scribble>
           </>,
         ]}
+        body="Our centre is at 215H Upper Thomson Road, and the nearest MRT is Upper Thomson. Message us first and we’ll find a good time for you to visit."
       />
     </>
   );

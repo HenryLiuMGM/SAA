@@ -7,12 +7,10 @@ import { ArrowRight } from "@/components/editorial/icons";
 import { EditionCards } from "@/components/editorial/inside-story-page";
 import { Lines } from "@/components/editorial/lines";
 import { Scribble } from "@/components/editorial/scribble";
-import { loremParagraph, loremSentence, loremTitle } from "@/lib/lorem";
 import { newsletterEditions, type NewsletterEdition } from "@/lib/the-inside-story";
 
-/** One newsletter, readable on the page. Body copy is placeholder text. */
+/** One newsletter, readable on the page. */
 export function EditionPage({ edition }: { edition: NewsletterEdition }) {
-  const seed = edition.id.length + edition.title.length;
   const others = newsletterEditions.filter((item) => item.id !== edition.id);
 
   return (
@@ -65,24 +63,27 @@ export function EditionPage({ edition }: { edition: NewsletterEdition }) {
           suppressHydrationWarning
           data-reveal="fade"
         >
-          {loremSentence(12, seed)}
+          {edition.lead}
         </p>
         <div className="max-w-[64ch] text-[18px] leading-[1.75] text-ink-soft">
-          <div className="grid gap-6" suppressHydrationWarning data-reveal="fade">
-            <p>{loremParagraph(4, seed + 2)}</p>
-            <p>{loremParagraph(3, seed + 7)}</p>
-          </div>
-          <h2 className="mt-14 mb-5 font-display text-[clamp(1.75rem,2.8vw,2.4rem)] leading-[1.12] text-ink">
-            {loremTitle(4, seed + 4)}
-          </h2>
-          <div className="grid gap-6" suppressHydrationWarning data-reveal="fade">
-            <p>{loremParagraph(4, seed + 11)}</p>
-            <p>{loremParagraph(3, seed + 16)}</p>
-          </div>
+          {edition.sections.map((section) => (
+            <div key={section.body} className="mb-12" suppressHydrationWarning data-reveal="fade">
+              {section.heading ? (
+                <h2 className="mb-5 font-display text-[clamp(1.75rem,2.8vw,2.4rem)] leading-[1.12] text-ink">
+                  {section.heading}
+                </h2>
+              ) : null}
+              <p>{section.body}</p>
+            </div>
+          ))}
+          <Link href="/through-our-lens" className="ed-link">
+            See photos and videos in Through Our Lens
+            <ArrowRight className="size-4" />
+          </Link>
         </div>
       </div>
 
-      <div className="ed-container relative grid grid-cols-2 gap-3 sm:gap-6">
+      <div className="ed-container relative grid grid-cols-2 gap-3 pb-20 sm:gap-6 sm:pb-28">
         {edition.photos.map((photo, index) => (
           <EdImage
             key={photo.src}
@@ -99,18 +100,6 @@ export function EditionPage({ edition }: { edition: NewsletterEdition }) {
         ))}
         <Doodle variant="burst" className="-top-2 right-2 w-14 sm:-top-1 sm:w-20" />
       </div>
-
-      <figure
-        className="mx-auto max-w-4xl px-[var(--gutter)] py-20 text-center sm:py-28"
-        suppressHydrationWarning
-        data-reveal="fade"
-      >
-        <blockquote className="ed-lead text-[clamp(1.75rem,3.4vw,2.75rem)] text-ink">
-          “Lorem ipsum dolor sit amet, consectetur{" "}
-          <Scribble variant="swash">adipiscing</Scribble> elit sed do eiusmod.”
-        </blockquote>
-        <figcaption className="mt-7 text-[15px] text-ink-soft">Lorem ipsum, parent</figcaption>
-      </figure>
 
       <section
         className="rounded-[clamp(28px,4vw,56px)] bg-blush py-20 sm:py-28"
@@ -133,8 +122,8 @@ export function EditionPage({ edition }: { edition: NewsletterEdition }) {
       </section>
 
       <CtaBand
-        seed={14}
-        lines={["Lorem ipsum dolor", <>sit amet <Scribble key="s">elit</Scribble>?</>]}
+        lines={["Where could your", <>child <Scribble key="s">begin</Scribble>?</>]}
+        body="Tell us what your child enjoys and what they find hard. We’ll suggest a programme to start with."
       />
     </article>
   );

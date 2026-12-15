@@ -3,8 +3,8 @@ import { programmes } from "@/lib/programmes";
 import { siteConfig } from "@/lib/site";
 
 /**
- * Live, indexable pages only. Newsletter editions stay out until their real
- * copy replaces the placeholder text. /welcome-page is a thin landing page.
+ * Live, indexable pages only. Newsletter editions stay out until the client
+ * sends the full newsletters. /welcome-page is a thin landing page.
  */
 export default function sitemap(): MetadataRoute.Sitemap {
   return [

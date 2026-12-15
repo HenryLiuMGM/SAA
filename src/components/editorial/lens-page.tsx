@@ -2,7 +2,7 @@ import { CtaBand } from "@/components/editorial/blocks";
 import { LensGallery } from "@/components/editorial/lens-gallery";
 import { PageHero } from "@/components/editorial/page-hero";
 import { Scribble } from "@/components/editorial/scribble";
-import { loremParagraph } from "@/lib/lorem";
+import { lensPageCopy } from "@/lib/through-our-lens";
 
 export function LensPage() {
   return (
@@ -17,7 +17,7 @@ export function LensPage() {
             </Scribble>
           </>,
         ]}
-        lede={loremParagraph(2, 10)}
+        lede={lensPageCopy.description}
         photos={[
           {
             src: "/images/site/vibrant-left.webp",
@@ -38,8 +38,8 @@ export function LensPage() {
       <LensGallery />
 
       <CtaBand
-        seed={10}
-        lines={["Lorem ipsum dolor", <>sit amet <Scribble key="s">elit</Scribble>?</>]}
+        lines={["Picture your child", <>up <Scribble key="s">here</Scribble></>]}
+        body="Ask us about public speaking classes for kids and teens at our Upper Thomson centre."
       />
     </>
   );

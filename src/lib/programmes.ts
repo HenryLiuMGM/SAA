@@ -36,12 +36,14 @@ export type ProgrammeRecord = {
   suitableFor: string;
   availabilityLabel: string;
   overview: string;
+  /** Second overview paragraph: which learners the programme is a good fit for. */
+  whoItSuits: string;
   keyLearningAreas: string[];
-  subjectsByStage?: string;
+  subjectsByStage?: { stage: string; subjects: string[] }[];
   pathways?: ProgrammePathway[];
   format: string;
   outcomes: string[] | ProgrammeOutcomeGroup[];
-  modules?: string;
+  modules?: string[];
   extras?: string[];
   details: {
     duration: string;
@@ -105,6 +107,7 @@ export const programmes: ProgrammeRecord[] = [
     suitableFor: "18 months–2 years",
     availabilityLabel: "Enquire for availability",
     overview: "Give your toddler opportunities to explore, communicate and create in a nurturing environment. Short, varied activities introduce early learning concepts while supporting coordination, curiosity and growing independence at an age-appropriate pace.",
+    whoItSuits: "This suits toddlers who are ready to explore, and parents who want a gentle first step into learning. Your child doesn’t need to be talking in sentences yet.",
     keyLearningAreas: [
       "Early language and literacy through songs, rhymes, stories and playful letter activities.",
       "Hand–eye coordination through sorting, stacking, matching and pasting.",
@@ -141,6 +144,7 @@ export const programmes: ProgrammeRecord[] = [
     suitableFor: "18 months–7 years",
     availabilityLabel: "Enquire for availability",
     overview: "A fully Mandarin-immersive programme for local and international children, including learners from English-dominant and multilingual families. Activities are matched to each child’s abilities, helping them explore everyday Mandarin through music, movement, picture books, crafts and storytelling.",
+    whoItSuits: "Families who speak mostly English at home are welcome, and your child can begin with no Mandarin at all. At Seedling level a parent joins in, so you learn the songs and phrases together.",
     keyLearningAreas: [
       "Listening and vocabulary through Mandarin songs, rhymes and familiar expressions.",
       "Visual recognition, picture–word connections and story sequencing.",
@@ -177,6 +181,7 @@ export const programmes: ProgrammeRecord[] = [
     suitableFor: "2–6 years",
     availabilityLabel: "Enquire for availability",
     overview: "Support your child’s early reading, communication and self-expression through playful, guided practice. Sessions are adapted to the learner’s age and developmental stage, combining language activities with opportunities to listen, interact and create.",
+    whoItSuits: "If you are looking for a speech and drama class for a young child, start here. Phonics and early reading sit alongside storytelling, role-play and movement, so children practise using their voices as they learn to read.",
     keyLearningAreas: [
       "Phonics, letter recognition and letter–sound connections.",
       "Simple word recognition, early reading and vocabulary.",
@@ -214,6 +219,7 @@ export const programmes: ProgrammeRecord[] = [
     suitableFor: "5–6 years",
     availabilityLabel: "Enquire for availability",
     overview: "Help your child approach Primary 1 with greater confidence and independence. Guided reading, writing, speaking and classroom activities develop foundational English skills alongside the routines and social skills used in everyday school life.",
+    whoItSuits: "This suits children in their last year before primary school, including those who know their letters but are still shy about speaking up in class. The programme runs from October to December, just before Primary 1 begins.",
     keyLearningAreas: [
       "English literacy: phonics, reading, vocabulary, basic grammar, sentence building and writing.",
       "Speaking and listening: clear responses, following instructions and logical story retelling.",
@@ -250,6 +256,7 @@ export const programmes: ProgrammeRecord[] = [
     suitableFor: "6 years",
     availabilityLabel: "Enquire for availability",
     overview: "An engaging introduction to speaking in front of others for six-year-olds. Children practise organising simple ideas, speaking clearly and using voice, facial expressions and gestures through guided activities in a supportive setting.",
+    whoItSuits: "Public speaking for 6-year-olds looks a lot like play: a favourite toy to talk about, a story to retell, a part to act out. It suits quiet children who need a gentle first audience, and chatty ones who are learning to take turns.",
     keyLearningAreas: [
       "Clear speech, pronunciation, appropriate pace and volume.",
       "Expressive voice, pauses, facial expressions and simple gestures.",
@@ -287,6 +294,7 @@ export const programmes: ProgrammeRecord[] = [
     suitableFor: "7–12 years",
     availabilityLabel: "Enquire for availability",
     overview: "Develop speaking beyond basic confidence through prepared presentations, persuasive speaking and impromptu challenges. Learners practise supporting opinions, connecting with listeners and responding thoughtfully in both prepared and spontaneous situations.",
+    whoItSuits: "This is our public speaking course for primary school children. It suits the child who freezes in front of the class, and the one who talks easily but loses the thread. Both learn to plan what they want to say and to say it so that others listen.",
     keyLearningAreas: [
       "Expressive delivery: articulation, projection, pace, pauses and vocal variety.",
       "Structured ideas, engaging openings, supporting examples and clear conclusions.",
@@ -325,6 +333,7 @@ export const programmes: ProgrammeRecord[] = [
     suitableFor: "13–16 years",
     availabilityLabel: "Enquire for availability",
     overview: "Strengthen the ability to communicate complex ideas with clarity and purpose. Through speeches, debates, presentations and challenging Q&A, students practise evidence-based reasoning, audience adaptation and composed responses under pressure.",
+    whoItSuits: "Teenagers are asked to do more than speak clearly. They have to make a point, back it up and answer the other side. This suits teens who want practice in debate and persuasive speaking, or who present and lead at school.",
     keyLearningAreas: [
       "Advanced delivery, vocal variety, presence and strategic message structure.",
       "Persuasive argument, evidence, assumptions, counterarguments and rebuttals.",
@@ -363,6 +372,7 @@ export const programmes: ProgrammeRecord[] = [
     suitableFor: "17–19 years, including JC, Polytechnic, ITE, IB and equivalent learners",
     availabilityLabel: "Enquire for availability",
     overview: "Practise communicating with clarity and credibility in tertiary, leadership and early professional settings. Sessions develop thoughtful, adaptable communication through presentations, interview practice, persuasive pitches, discussion and realistic interaction.",
+    whoItSuits: "This suits students with interviews, project presentations or internships ahead, and anyone who wants to sound like themselves in a formal setting.",
     keyLearningAreas: [
       "Professional presence, articulation, confident delivery and appropriate formality.",
       "Strategic message design, concise explanation and persuasive presentations.",
@@ -401,6 +411,7 @@ export const programmes: ProgrammeRecord[] = [
     suitableFor: "Intermediate 7–12 years; Advanced 13–16 years",
     availabilityLabel: "Enquire for availability",
     overview: "Develop spoken Mandarin through storytelling, prepared speeches, presentations, persuasive speaking and spontaneous responses. The Intermediate and Advanced pathways build progressively from clearer expression to more demanding reasoning, audience adaptation and influential communication.",
+    whoItSuits: "This suits learners who understand Mandarin but hesitate to speak it, as well as confident speakers who want a richer vocabulary and stronger arguments.",
     keyLearningAreas: [
       "Mandarin pronunciation, articulation, fluency and expressive delivery.",
       "Vocabulary, sentence development and increasingly precise language choices.",
@@ -453,6 +464,7 @@ export const programmes: ProgrammeRecord[] = [
     suitableFor: "Primary, Secondary and Junior College students",
     availabilityLabel: "Enquire for availability",
     overview: "Personalised academic coaching helps learners address gaps, deepen subject understanding and apply ideas more independently. Sessions combine concept teaching, targeted practice, written work and feedback, matched to the student’s school stage and selected subject.",
+    whoItSuits: "This suits students who have fallen behind on a topic, and those who know the content but lose marks in how they write their answers.",
     keyLearningAreas: [
       "Concept understanding and subject-specific knowledge.",
       "Academic vocabulary, writing, essay structure and answer development.",
@@ -460,7 +472,34 @@ export const programmes: ProgrammeRecord[] = [
       "Application, problem-solving and learning from guided corrections.",
       "Revision strategies, time management and independent study habits.",
     ],
-    subjectsByStage: "Primary: English Language; Mother Tongue—Malay and Hindi; Science; Social Studies. Secondary: English Language; Mother Tongue—Malay and Hindi; Humanities; Geography; History; Commerce—Elements of Business Skills. Junior College: General Paper; English Language and Linguistics; Geography; History; Literature in English; Management of Business.",
+    subjectsByStage: [
+      {
+        stage: "Primary",
+        subjects: ["English Language", "Mother Tongue (Malay and Hindi)", "Science", "Social Studies"],
+      },
+      {
+        stage: "Secondary",
+        subjects: [
+          "English Language",
+          "Mother Tongue (Malay and Hindi)",
+          "Humanities",
+          "Geography",
+          "History",
+          "Commerce (Elements of Business Skills)",
+        ],
+      },
+      {
+        stage: "Junior College",
+        subjects: [
+          "General Paper",
+          "English Language and Linguistics",
+          "Geography",
+          "History",
+          "Literature in English",
+          "Management of Business",
+        ],
+      },
+    ],
     format: "Lessons follow a structured but personalised pathway based on the learner’s current abilities and goals. Sessions may include relevant school assignments, examination-style questions, discussion and revision, with gradually greater independence in applying and reviewing work.",
     outcomes: [
       "Understand and apply key subject concepts more confidently.",
@@ -491,6 +530,7 @@ export const programmes: ProgrammeRecord[] = [
     suitableFor: "9–16 years; placement also depends on examination and school level",
     availabilityLabel: "Enquire for availability",
     overview: "Prepare through personalised oral practice, response planning, simulated tasks and constructive feedback. Coaching is adapted to the learner’s examination level, abilities and areas for development.",
+    whoItSuits: "For PSLE oral practice, learners work on reading aloud and stimulus-based conversation: reading a passage with expression, then giving an opinion with reasons and a personal example. Coaching starts from age 9, so Primary 3 and 4 pupils can build these habits well before the P6 oral exam. Secondary students follow a separate pathway for their own examination.",
     keyLearningAreas: [
       "Clear pronunciation, articulation, fluency, pace and vocal expression.",
       "Relevant idea generation, examples and organised responses.",
@@ -528,6 +568,7 @@ export const programmes: ProgrammeRecord[] = [
     suitableFor: "Primary 5–6 students",
     availabilityLabel: "Enquire for availability",
     overview: "Prepare for relevant DSA interviews, auditions, trials and selection tasks through personalised coaching. Practice is matched to the learner’s existing abilities, talent area and target school requirements.",
+    whoItSuits: "This suits Primary 5 and 6 pupils who have a talent to show and want help talking about it. Schools set their own criteria, so bring the details of the schools you are applying to and we’ll match the practice to them.",
     keyLearningAreas: [
       "Communicating interests, strengths, experiences and motivation.",
       "Practice in the selected talent area and relevant selection tasks.",
@@ -564,6 +605,7 @@ export const programmes: ProgrammeRecord[] = [
     suitableFor: "Secondary 3–4 students preparing for DSA-JC",
     availabilityLabel: "Enquire for availability",
     overview: "Prepare for the DSA-JC process through personalised practice in communication, analytical expression and relevant talent-area tasks. Coaching is matched to the learner’s abilities, chosen area and target institution’s requirements.",
+    whoItSuits: "This suits students who have achievements to share but find it hard to explain why they matter. Bring the requirements of the junior colleges you are considering, and we’ll match the practice to them.",
     keyLearningAreas: [
       "Communicating achievements, values, academic interests and aspirations.",
       "Analytical responses, subject knowledge and thoughtful explanation.",
@@ -600,6 +642,7 @@ export const programmes: ProgrammeRecord[] = [
     suitableFor: "Learners aged 7 and above; Grades 1–8",
     availabilityLabel: "Enquire for availability",
     overview: "Personalised coaching develops articulate, adaptable communication through presentations, discussion and practical tasks. Preparation is matched to the learner’s selected grade and current abilities.",
+    whoItSuits: "This suits learners who like having a clear goal to work towards. We match the grade to the learner’s current abilities, so preparation builds everyday communication skills as well as exam readiness.",
     keyLearningAreas: [
       "Speech and presentation structure, message development and audience awareness.",
       "Articulation, projection, pace, expression and non-verbal delivery.",
@@ -638,6 +681,7 @@ export const programmes: ProgrammeRecord[] = [
     suitableFor: "Primary 1 through tertiary-level learners, subject to the competition’s current eligibility",
     availabilityLabel: "Enquire for availability",
     overview: "Focused, personalised coaching helps learners develop meaningful ideas and communicate them effectively on a competition stage. Preparation addresses speech content, structure, delivery and individual expression, matched to the learner and relevant competition category.",
+    whoItSuits: "This suits learners who enjoy the stage, and first-time competitors who want to know what to expect. Entry rules can change, so please check the current eligibility with us before you start.",
     keyLearningAreas: [
       "Language and delivery: diction, fluency, word choice, presence and poise.",
       "Content and relevance: clear structure, developed ideas and supporting detail.",
@@ -675,6 +719,7 @@ export const programmes: ProgrammeRecord[] = [
     suitableFor: "7–16 years, grouped into 7–9, 10–12 and 13–16",
     availabilityLabel: "Launching January 2027",
     overview: "FutureReady Leaders brings leadership, entrepreneurship, innovation and digital marketing together through practical challenges and a progressive team venture. Learners identify needs, develop and test ideas, explore simple business decisions and communicate the value of their solutions.",
+    whoItSuits: "Learners are grouped by age, so a 7-year-old and a 15-year-old take on very different challenges. It suits children who are full of ideas, and those who need practice explaining their ideas to a team.",
     keyLearningAreas: [
       "Leadership, self-awareness, responsibility, communication and teamwork.",
       "Customer needs, entrepreneurial thinking and meaningful problem-solving.",
@@ -729,7 +774,7 @@ export const programmes: ProgrammeRecord[] = [
           "Apply cost, pricing and basic margin concepts.",
           "Build and justify brand, channel and campaign choices.",
           "Examine ethical implications of marketing, data, AI and impact claims.",
-          "Present and defend a venture concept using research, prototype evidence and considered responses to",
+          "Present and defend a venture concept using research, prototype evidence and considered responses to questions.",
         ],
       },
     ],
@@ -756,6 +801,7 @@ export const programmes: ProgrammeRecord[] = [
     suitableFor: "13 and above: Secondary 13–16; Advanced 17–19; Professional 20+",
     availabilityLabel: "Launching January 2027",
     overview: "Marketing Minds connects consumer insight, brand strategy, content and campaigns with practical measurement. Learners follow the same broad marketing journey at increasing levels of independence, strategic reasoning and commercial application, producing work they can explain, revise and present.",
+    whoItSuits: "Three levels keep teenagers, young adults and working adults with people at a similar stage. It suits students who are curious about how brands work, and adults who want a structured way to plan and measure a campaign.",
     keyLearningAreas: [
       "Brand foundations, positioning, identity, messaging and storytelling.",
       "Consumer insight, audience research and competitor understanding.",
@@ -810,13 +856,24 @@ export const programmes: ProgrammeRecord[] = [
           "Build coherent brand, content and customer-experience systems.",
           "Plan campaign investment, acquisition, conversion, CRM and retention journeys.",
           "Evaluate commercial metrics, attribution limits and performance; recommend justified improvements.",
-          "Integrate AI responsibly and present professional recommendations with clear evidence and",
+          "Integrate AI responsibly and present professional recommendations with clear evidence and commercial reasoning.",
         ],
       },
     ],
-    modules: "Ten two-week modules: Brand Builder; Know Your Audience; Brand Identity & Storytelling; Content That Connects; Short-Form Video, Creators & Community; AI for Modern Marketing; Search & Discovery Marketing; Integrated Campaign Planning; Customer Journey & Conversion; Analytics, Optimisation & Responsible Advertising.",
+    modules: [
+      "Brand Builder",
+      "Know Your Audience",
+      "Brand Identity & Storytelling",
+      "Content That Connects",
+      "Short-Form Video, Creators & Community",
+      "AI for Modern Marketing",
+      "Search & Discovery Marketing",
+      "Integrated Campaign Planning",
+      "Customer Journey & Conversion",
+      "Analytics, Optimisation & Responsible Advertising",
+    ],
     extras: [
-      "Final four-week application: Secondary—Brand & Campaign Showcase; Advanced—Integrated Marketing Campaign Challenge; Professional—Applied Marketing Strategy Challenge.",
+      "The last four weeks are an applied project: the Brand & Campaign Showcase for Secondary learners, the Integrated Marketing Campaign Challenge for Advanced, and the Applied Marketing Strategy Challenge for Professional.",
     ],
     details: {
       duration: "24 weeks (about 6 months)",

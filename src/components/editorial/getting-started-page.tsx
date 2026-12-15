@@ -13,21 +13,40 @@ import { EnquiryForm } from "@/components/site/enquiry-form";
 import { Button } from "@/components/ui/button";
 import { buildWhatsAppUrl } from "@/lib/enquiry";
 import { homepageCopy } from "@/lib/homepage";
-import { loremParagraph, loremSentence } from "@/lib/lorem";
 
-const steps = homepageCopy.gettingStarted.steps.map((step, index) => ({
+const steps = homepageCopy.gettingStarted.steps.map((step) => ({
   title: step.title,
-  body: loremSentence(20, index * 5 + 3),
+  body: step.copy,
 }));
 
-/** Questions the client's brief asks for; answers are still placeholder copy. */
+/** The questions the client's brief asks for. No prices or trial offers until they are confirmed. */
 const questions = [
-  "How do I choose a programme?",
-  "How is the right level decided?",
-  "When are classes held, and what are the fees?",
-  "Can we ask about a trial or an assessment?",
-  "What happens after I send an enquiry?",
-].map((question, index) => ({ question, answer: loremParagraph(2, index * 5 + 4) }));
+  {
+    question: "How do I choose a programme?",
+    answer:
+      "Start with the learner’s age and what you’d like them to work on. For confidence and clear speech, look at our public speaking classes, which start from age 6. For younger children, the Junior Literacy Programme combines phonics with speech and drama. Tell us about the learner’s interests and goals, and our team can explain the options that suit.",
+  },
+  {
+    question: "How is the right level decided?",
+    answer:
+      "Age is a guide. We also consider what the learner can already do and what they’re working towards, such as the PSLE oral or a DSA interview. If a programme needs a placement or an assessment, we’ll explain how it works.",
+  },
+  {
+    question: "When are classes held, and what are the fees?",
+    answer:
+      "Our public speaking classes run once a week for 90 minutes at our Upper Thomson centre. Other programmes vary, and each programme page lists its lesson length. Contact us for the current timetable and fees.",
+  },
+  {
+    question: "Can we ask about a trial or an assessment?",
+    answer:
+      "Yes, please do. Trial classes and assessments depend on the programme, so tell us which one you’re interested in and we’ll let you know what’s available.",
+  },
+  {
+    question: "What happens after I send an enquiry?",
+    answer:
+      "Our team will contact you using the details you give us. We’ll talk about the learner, suggest suitable programmes and answer your questions about timetable and fees. You can also message us on WhatsApp.",
+  },
+];
 
 export function GettingStartedPage() {
   return (
@@ -40,7 +59,7 @@ export function GettingStartedPage() {
             journey
           </Scribble>,
         ]}
-        lede={loremParagraph(2, 5)}
+        lede="Explore our programmes, speak with our team and find a suitable learning pathway for you or your child."
         photos={[
           {
             src: "/images/site/vibrant-journey-left.webp",
@@ -86,7 +105,8 @@ export function GettingStartedPage() {
               ]}
             />
             <p className="ed-body mt-7 text-[17px] leading-relaxed" suppressHydrationWarning data-reveal="fade">
-              {loremParagraph(1, 14)}
+              Our team at Speech Academy Asia Upper Thomson and M &amp; A Education can help you explore the
+              options, one step at a time.
             </p>
             <div className="relative mt-10 hidden max-w-[420px] lg:block">
               <EdImage
@@ -119,7 +139,7 @@ export function GettingStartedPage() {
             ]}
           />
           <p className="ed-body mt-7 text-[17px] leading-relaxed" suppressHydrationWarning data-reveal="fade">
-            {loremSentence(18, 8)}
+            Some quick answers before you enquire. If your question isn’t here, send us a message.
           </p>
           <a
             href={buildWhatsAppUrl()}
@@ -158,7 +178,8 @@ export function GettingStartedPage() {
               ]}
             />
             <p className="ed-body mt-7 mb-12 text-[17px]" suppressHydrationWarning data-reveal="fade">
-              {loremParagraph(1, 17)}
+              Ask about a programme, a visit or a trial class. Send the form, or reach us directly using the
+              details below.
             </p>
             <div suppressHydrationWarning data-reveal="fade">
               <ContactDetails />
@@ -171,8 +192,8 @@ export function GettingStartedPage() {
           >
             <EnquiryForm
               source="getting-started"
-              title="Lorem ipsum dolor"
-              description={loremSentence(18, 25)}
+              title="Tell us about the learner"
+              description="Age, interests and goals are a good start. We don’t need your child’s full name."
             />
           </div>
         </div>

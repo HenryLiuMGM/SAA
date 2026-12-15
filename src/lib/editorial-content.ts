@@ -1,7 +1,6 @@
 /**
  * Direction A presentation data: imagery and frame shapes per programme
- * pathway. Real programme names/ages come from lib/programmes; body copy is
- * lorem ipsum until final content arrives.
+ * pathway. Programme names, ages and copy come from lib/programmes.
  */
 
 import {

@@ -29,9 +29,9 @@ export function SiteFooter() {
           <div className="space-y-5">
             <DualLogo size="footer" />
             <p className="ed-lead max-w-[14ch] text-[1.75rem] text-white" suppressHydrationWarning data-reveal="fade">
-              Lorem ipsum dolor sit{" "}
+              Every voice is worth{" "}
               <Scribble variant="underline" className="[--scribble:#ff6b86]">
-                amet
+                hearing
               </Scribble>
               .
             </p>

@@ -7,7 +7,6 @@ import { Lines } from "@/components/editorial/lines";
 import { Scribble } from "@/components/editorial/scribble";
 import { EnquireCta } from "@/components/site/enquire-cta";
 import { Button } from "@/components/ui/button";
-import { loremSentence } from "@/lib/lorem";
 import { programmeCategories, programmes } from "@/lib/programmes";
 
 const facts = [
@@ -36,22 +35,21 @@ export function HomeHero() {
             mode="hero"
             className="ed-display hero-title text-ink"
             lines={[
-              "Lorem ipsum",
               <>
-                dolor sit{" "}
+                Public{" "}
                 <Scribble variant="underline" auto delay={950}>
-                  amet
+                  speaking
                 </Scribble>
-                ,
               </>,
-              "consectetur elit.",
+              "classes for kids",
+              "in Upper Thomson",
             ]}
           />
           <p
             className="ed-body hero-lede hero-fade max-w-[44ch] text-[17px] leading-relaxed sm:text-[18px]"
             style={delay(450)}
           >
-            {loremSentence(16, 3)}
+            Confidence grows with practice. We also teach literacy, PSLE oral and future skills with M &amp; A Education.
           </p>
           <div className="hero-actions hero-fade flex flex-wrap items-center gap-2.5 sm:gap-3" style={delay(600)}>
             <Button

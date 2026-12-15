@@ -6,12 +6,12 @@ import { ArrowRight, ArrowUpRight } from "@/components/editorial/icons";
 import { Lines } from "@/components/editorial/lines";
 import { PageHero } from "@/components/editorial/page-hero";
 import { Scribble } from "@/components/editorial/scribble";
-import { loremParagraph, loremSentence } from "@/lib/lorem";
 import { siteConfig } from "@/lib/site";
 import {
   editionHref,
   getArchiveEditions,
   getCurrentEdition,
+  insideStoryPageCopy,
   type NewsletterEdition,
 } from "@/lib/the-inside-story";
 
@@ -28,7 +28,7 @@ export function InsideStoryPage() {
             story
           </Scribble>,
         ]}
-        lede={loremParagraph(2, 7)}
+        lede={insideStoryPageCopy.description}
         photos={[
           {
             src: "/images/site/vibrant-journey-bottom-right.webp",
@@ -117,7 +117,7 @@ export function InsideStoryPage() {
             ]}
           />
           <p className="ed-body mt-6 text-[17px] leading-relaxed" suppressHydrationWarning data-reveal="fade">
-            {loremSentence(16, 13)}
+            Follow us between newsletters for centre news and moments from class.
           </p>
         </div>
         <ul className="border-t border-ink/12" suppressHydrationWarning data-reveal="stagger">
@@ -138,8 +138,8 @@ export function InsideStoryPage() {
       </section>
 
       <CtaBand
-        seed={12}
-        lines={["Lorem ipsum dolor", <>sit amet <Scribble key="s">elit</Scribble>?</>]}
+        lines={["Your child’s story", <>could <Scribble key="s">start</Scribble> here</>]}
+        body="Ask us what’s coming up at the centre and which programme would suit your child."
       />
     </>
   );

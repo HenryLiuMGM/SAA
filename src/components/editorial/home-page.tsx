@@ -14,7 +14,6 @@ import { EnquiryForm } from "@/components/site/enquiry-form";
 import { Button } from "@/components/ui/button";
 import { getPathwayCards } from "@/lib/editorial-content";
 import { homepageCopy } from "@/lib/homepage";
-import { loremParagraph, loremSentence } from "@/lib/lorem";
 
 const approachRows = [
   {
@@ -27,11 +26,12 @@ const approachRows = [
     doodle: { variant: "speech", className: "-top-3 right-0 w-20 lg:-right-4 lg:top-4 lg:w-32" },
     link: { label: "See all programmes", href: "/our-programmes" },
     lines: [
-      "Lorem ipsum dolor",
+      "Confidence comes",
       <>
-        sit amet <Scribble key="s">elit</Scribble>.
+        from <Scribble key="s">practice</Scribble>.
       </>,
     ],
+    body: "Children get better at speaking by speaking. In our public speaking classes for kids, they try a story, a speech or a quick reply, hear what worked, then try again.",
   },
   {
     image: {
@@ -43,15 +43,16 @@ const approachRows = [
     doodle: { variant: "burst", className: "-top-4 right-2 w-14 lg:right-8 lg:-top-2 lg:w-24" },
     link: { label: "See how it works", href: "/getting-started" },
     lines: [
-      "Sed do eiusmod",
+      "The right place",
       <>
-        tempor{" "}
+        to{" "}
         <Scribble key="s" variant="swash">
-          magna
+          begin
         </Scribble>
         .
       </>,
     ],
+    body: "Age is only a guide. We ask about your child’s interests, strengths and goals, then suggest a programme and level that will stretch them without overwhelming them.",
   },
   {
     image: {
@@ -62,26 +63,29 @@ const approachRows = [
     doodle: { variant: "star", className: "right-1 bottom-2 w-16 lg:right-4 lg:bottom-10 lg:w-24" },
     link: { label: "Plan a visit", href: "/contact-us" },
     lines: [
-      "Ut enim ad minim",
+      "Skills for school",
       <>
-        veniam{" "}
+        and{" "}
         <Scribble key="s" variant="circle">
-          quis
+          beyond
         </Scribble>
         .
       </>,
     ],
+    body: "Practice is built around real tasks: a class presentation, a PSLE oral conversation, an interview, or a project pitched to an audience.",
   },
 ] as const;
 
 const worldTiles = [
   {
     title: "About Us",
+    body: "Who we are, how we teach and why we work with M & A Education.",
     href: "/about-us",
     image: { src: "/images/site/discover-out-story.webp", alt: "Learners cheering outside the centre" },
   },
   {
     title: "The Inside Story",
+    body: "Newsletters and centre news, with the latest edition first.",
     href: "/the-inside-story",
     image: {
       src: "/images/site/discover-our-story-2.webp",
@@ -90,6 +94,7 @@ const worldTiles = [
   },
   {
     title: "Through Our Lens",
+    body: "Performances, debates and everyday classroom moments, in photos and video.",
     href: "/through-our-lens",
     image: {
       src: "/images/site/vibrant-journey-bottom-right.webp",
@@ -100,9 +105,9 @@ const worldTiles = [
 
 export function HomePage() {
   const cards = getPathwayCards();
-  const steps = homepageCopy.gettingStarted.steps.map((step, index) => ({
+  const steps = homepageCopy.gettingStarted.steps.map((step) => ({
     title: step.title,
-    body: loremSentence(16, index * 5 + 3),
+    body: step.copy,
   }));
 
   return (
@@ -113,9 +118,9 @@ export function HomePage() {
       <section className="ed-container grid gap-12 py-24 sm:py-32 lg:grid-cols-[1.6fr_1fr] lg:gap-24">
         <div suppressHydrationWarning data-reveal="fade">
           <p className="ed-lead text-ink">
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do{" "}
-            <Scribble variant="circle" className="mr-[0.13em]!">eiusmod</Scribble> tempor incididunt ut labore et dolore
-            magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation.
+            We help children find their{" "}
+            <Scribble variant="circle" className="mr-[0.13em]!">voice</Scribble> and teach them to use it well: in
+            class, in oral exams, on stage and in everyday conversation.
           </p>
         </div>
         <div
@@ -124,7 +129,11 @@ export function HomePage() {
           data-reveal="fade"
           style={{ "--d": "150ms" } as CSSProperties}
         >
-          <p className="ed-body">{loremParagraph(2, 4)}</p>
+          <p className="ed-body">
+            Speech Academy Asia Upper Thomson works with M &amp; A Education to teach learners from 18
+            months to adulthood. We serve families in Upper Thomson, Bishan, Sin Ming, Marymount and
+            Ang Mo Kio.
+          </p>
         </div>
       </section>
 
@@ -150,7 +159,10 @@ export function HomePage() {
             />
           </div>
           <div className="max-w-sm" suppressHydrationWarning data-reveal="fade">
-            <p className="mb-5 text-[16px] leading-relaxed text-ink-soft">{loremSentence(18, 9)}</p>
+            <p className="mb-5 text-[16px] leading-relaxed text-ink-soft">
+              From phonics and drama to debate, PSLE oral and marketing, every programme is here,
+              grouped by pathway with ages beside each one.
+            </p>
             <Link href="/our-programmes" className="ed-link">
               Compare in detail
               <ArrowRight className="size-4" />
@@ -210,7 +222,7 @@ export function HomePage() {
                     style={{ "--d": "200ms" } as CSSProperties}
                   >
                     <p className="ed-body mt-7 text-[17px] leading-relaxed">
-                      {loremParagraph(2, index * 6 + 1)}
+                      {row.body}
                     </p>
                     <Link href={row.link.href} className="ed-link mt-8">
                       {row.link.label}
@@ -243,7 +255,8 @@ export function HomePage() {
               ]}
             />
             <p className="ed-body mt-7" suppressHydrationWarning data-reveal="fade">
-              {loremParagraph(1, 14)}
+              A short conversation is enough to start. Tell us about the learner and we’ll help you
+              find a suitable programme.
             </p>
             <div className="mt-9 flex flex-wrap gap-3" suppressHydrationWarning data-reveal="fade">
               <EnquireCta label="Start an enquiry" size="lg" />
@@ -280,7 +293,7 @@ export function HomePage() {
             suppressHydrationWarning
             data-reveal="fade"
           >
-            {loremSentence(16, 21)}
+            Get to know the people, experiences and ideas behind our learning community.
           </p>
         </div>
         <ul className="grid gap-10 md:grid-cols-3 md:gap-6">
@@ -302,7 +315,7 @@ export function HomePage() {
                       {tile.title}
                     </h3>
                     <p className="mt-2 text-[15px] leading-relaxed text-ink-soft">
-                      {loremSentence(12, index * 3 + 30)}
+                      {tile.body}
                     </p>
                   </div>
                   <span
@@ -327,11 +340,10 @@ export function HomePage() {
         >
           <Sparkle className="mx-auto mb-8 size-8 text-brand" />
           <blockquote className="ed-lead text-[clamp(1.75rem,3.4vw,2.75rem)] text-ink">
-            “Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor
-            incididunt ut labore et dolore magna aliqua.”
+            “Speech Academy Asia boosted my children’s confidence and speaking skills.”
           </blockquote>
           <figcaption className="mt-7 text-[15px] text-ink-soft">
-            Lorem ipsum, parent of a Primary 4 learner
+            Ms Jaslyn, parent
           </figcaption>
         </figure>
       </section>
@@ -354,7 +366,8 @@ export function HomePage() {
               ]}
             />
             <p className="ed-body mt-7 mb-12" suppressHydrationWarning data-reveal="fade">
-              {loremParagraph(1, 17)}
+              Not sure where to begin? Tell us a little about the learner and your goals, or message us on
+              WhatsApp.
             </p>
             <div suppressHydrationWarning data-reveal="fade">
               <ContactDetails />
@@ -367,8 +380,8 @@ export function HomePage() {
           >
             <EnquiryForm
               source="homepage"
-              title="Lorem ipsum dolor"
-              description={loremSentence(18, 25)}
+              title="How can we help?"
+              description="Share a few details and our team will help you explore a suitable programme. We don’t need your child’s full name."
             />
           </div>
         </div>

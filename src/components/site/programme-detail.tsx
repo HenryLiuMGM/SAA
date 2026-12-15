@@ -12,7 +12,6 @@ import { Button } from "@/components/ui/button";
 import { frameShapes, getProgrammePhoto } from "@/lib/editorial-content";
 import { buildWhatsAppUrl } from "@/lib/enquiry";
 import { homepageCopy } from "@/lib/homepage";
-import { loremParagraph, loremSentence } from "@/lib/lorem";
 import {
   getProgrammesByCategory,
   isOutcomeGroup,
@@ -26,13 +25,13 @@ type ProgrammeDetailProps = {
   programme: ProgrammeRecord;
 };
 
-function LoremList({ count, seed }: { count: number; seed: number }) {
+function SparkleList({ items }: { items: string[] }) {
   return (
     <ul className="grid gap-4" suppressHydrationWarning data-reveal="stagger">
-      {Array.from({ length: count }, (_, index) => (
-        <li key={index} className="flex gap-4 text-[16px] leading-relaxed text-ink-soft">
+      {items.map((item) => (
+        <li key={item} className="flex gap-4 text-[16px] leading-relaxed text-ink-soft">
           <Sparkle className="mt-1.5 size-3.5 shrink-0 text-brand" />
-          <span>{loremSentence(10 + (index % 4), seed + index * 3)}</span>
+          <span>{item}</span>
         </li>
       ))}
     </ul>
@@ -51,7 +50,6 @@ export function ProgrammeDetail({ programme }: ProgrammeDetailProps) {
   const category = programmeCategories.find((item) => item.id === programme.categoryId);
   const categoryIndex = programmeCategories.findIndex((item) => item.id === programme.categoryId);
   const photo = getProgrammePhoto(programme);
-  const seed = programme.slug.length;
   const related = getProgrammesByCategory(programme.categoryId)
     .filter((item) => item.slug !== programme.slug)
     .slice(0, 3);
@@ -64,9 +62,9 @@ export function ProgrammeDetail({ programme }: ProgrammeDetailProps) {
     { label: "Availability", value: programme.availabilityLabel },
   ];
 
-  const steps = homepageCopy.gettingStarted.steps.slice(0, 3).map((step, index) => ({
+  const steps = homepageCopy.gettingStarted.steps.slice(0, 3).map((step) => ({
     title: step.title,
-    body: loremSentence(14, seed + index * 4),
+    body: step.copy,
   }));
 
   return (
@@ -110,7 +108,7 @@ export function ProgrammeDetail({ programme }: ProgrammeDetailProps) {
             className="ed-lead hero-fade mt-7 max-w-[36ch] text-[clamp(1.15rem,1.6vw,1.4rem)] text-ink-soft"
             style={{ "--d": "380ms" } as CSSProperties}
           >
-            {loremSentence(14, seed)}
+            {programme.cardSummary}
           </p>
           <div
             className="hero-fade mt-10 flex flex-wrap gap-3"
@@ -164,48 +162,78 @@ export function ProgrammeDetail({ programme }: ProgrammeDetailProps) {
           <section aria-labelledby="overview-heading">
             <SectionHeading id="overview-heading">Overview</SectionHeading>
             <div className="grid gap-5 text-[17px] leading-[1.75] text-ink-soft" suppressHydrationWarning data-reveal="fade">
-              <p>{loremParagraph(3, seed + 2)}</p>
-              <p>{loremParagraph(2, seed + 9)}</p>
+              <p>{programme.overview}</p>
+              <p>{programme.whoItSuits}</p>
             </div>
           </section>
 
           <section aria-labelledby="learning-heading">
             <SectionHeading id="learning-heading">Key learning areas</SectionHeading>
-            <LoremList count={programme.keyLearningAreas.length} seed={seed + 4} />
+            <SparkleList items={programme.keyLearningAreas} />
+            {programme.subjectsByStage?.length ? (
+              <div className="mt-12">
+                <h3 className="mb-2 font-display text-[1.5rem] leading-[1.15] text-ink">Subjects by stage</h3>
+                <dl className="divide-y divide-ink/10">
+                  {programme.subjectsByStage.map(({ stage, subjects }) => (
+                    <div key={stage} className="grid gap-1 py-4 sm:grid-cols-[160px_1fr] sm:gap-6">
+                      <dt className="text-[16px] font-semibold text-ink">{stage}</dt>
+                      <dd className="text-[16px] leading-relaxed text-ink-soft">{subjects.join(", ")}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+            ) : null}
           </section>
 
           <section aria-labelledby="format-heading">
             <SectionHeading id="format-heading">How lessons work</SectionHeading>
             <p className="text-[17px] leading-[1.75] text-ink-soft" suppressHydrationWarning data-reveal="fade">
-              {loremParagraph(3, seed + 6)}
+              {programme.format}
             </p>
             {programme.pathways?.length ? (
               <ul className="mt-8 grid gap-4 sm:grid-cols-2" suppressHydrationWarning data-reveal="stagger">
-                {programme.pathways.map((pathway, index) => (
+                {programme.pathways.map((pathway) => (
                   <li key={pathway.label} className="rounded-[24px] bg-blush px-6 py-6">
                     <p className="font-display text-[1.25rem] text-ink">{pathway.label}</p>
                     <p className="mt-2 text-[15px] leading-relaxed text-ink-soft">
-                      {loremSentence(13, seed + index * 2)}
+                      {pathway.copy}
                     </p>
                   </li>
                 ))}
               </ul>
             ) : null}
+            {programme.modules?.length ? (
+              <div className="mt-12">
+                <h3 className="mb-5 font-display text-[1.5rem] leading-[1.15] text-ink">The modules</h3>
+                <ol className="grid list-decimal gap-x-10 gap-y-3 pl-6 text-[16px] leading-relaxed text-ink-soft marker:font-semibold marker:text-brand sm:grid-cols-2">
+                  {programme.modules.map((item) => (
+                    <li key={item} className="pl-2">
+                      {item}
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            ) : null}
+            {programme.extras?.map((extra) => (
+              <p key={extra} className="mt-8 text-[17px] leading-[1.75] text-ink-soft">
+                {extra}
+              </p>
+            ))}
           </section>
 
           <section aria-labelledby="outcomes-heading">
-            <SectionHeading id="outcomes-heading">What your child will gain</SectionHeading>
+            <SectionHeading id="outcomes-heading">What learners work towards</SectionHeading>
             {isOutcomeGroup(programme.outcomes) ? (
               <div className="grid gap-10 sm:grid-cols-2">
-                {programme.outcomes.map((group, index) => (
+                {programme.outcomes.map((group) => (
                   <div key={group.label}>
                     <h3 className="mb-5 font-sans text-[15px] font-semibold text-ink">{group.label}</h3>
-                    <LoremList count={group.items.length} seed={seed + index * 5} />
+                    <SparkleList items={group.items} />
                   </div>
                 ))}
               </div>
             ) : (
-              <LoremList count={programme.outcomes.length} seed={seed + 12} />
+              <SparkleList items={programme.outcomes} />
             )}
           </section>
         </div>
@@ -224,7 +252,7 @@ export function ProgrammeDetail({ programme }: ProgrammeDetailProps) {
               ))}
             </dl>
             <p className="mt-5 text-[14px] leading-relaxed text-ink-soft">
-              {loremSentence(12, seed)}
+              Contact us for current fees and availability. {programme.providerLine}
             </p>
             <EnquireCta
               programme={programme.title}
@@ -252,7 +280,8 @@ export function ProgrammeDetail({ programme }: ProgrammeDetailProps) {
               lines={["What happens", <>after you <Scribble key="s">enquire</Scribble></>]}
             />
             <p className="ed-body mt-6" suppressHydrationWarning data-reveal="fade">
-              {loremSentence(20, seed + 3)}
+              We start with a conversation about the learner. You’ll know the level, timetable and fees before
+              you decide.
             </p>
           </div>
           <Journey steps={steps} compact />
@@ -298,8 +327,8 @@ export function ProgrammeDetail({ programme }: ProgrammeDetailProps) {
 
       <CtaBand
         programme={programme.title}
-        seed={seed}
-        lines={["Lorem ipsum dolor", <>sit amet <Scribble key="s" variant="swash">elit</Scribble>?</>]}
+        lines={["Is this the", <>right <Scribble key="s" variant="swash">fit</Scribble>?</>]}
+        body="Tell us about the learner and we’ll talk through the level, timetable and current fees. If another programme would suit better, we’ll say so."
       />
     </article>
   );

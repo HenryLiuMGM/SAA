@@ -24,6 +24,10 @@ export type NewsletterEdition = {
   isCurrent: boolean;
   /** Two photos shown inside the edition. */
   photos: readonly { src: string; alt: string }[];
+  /** Opening line beside the story. */
+  lead: string;
+  /** Story text. Only events we have a record of (see through-our-lens.ts). */
+  sections: readonly { heading?: string; body: string }[];
 };
 
 export const newsletterEditions: NewsletterEdition[] = [
@@ -34,6 +38,20 @@ export const newsletterEditions: NewsletterEdition[] = [
     sortKey: "2026-09",
     excerpt:
       "A special edition featuring our September Holiday Workshops, student experiences and what's next at the centre.",
+    lead: "Our learners picked up the microphone and ran the show.",
+    sections: [
+      {
+        body: "This edition looks back at our September Holiday Workshops, with student experiences and a look at what’s next at the centre.",
+      },
+      {
+        heading: "Students On Air",
+        body: "Student emcees, a junior reporter and a radio DJ took to the camera to introduce our creative writing and Silat sessions.",
+      },
+      {
+        heading: "A National Day dance",
+        body: "In August, students danced together at the Upper Thomson centre to celebrate National Day.",
+      },
+    ],
     coverSrc: "/images/site/discover-our-story-2.webp",
     coverAlt: "Students presenting on stage at a centre showcase",
     isCurrent: true,
@@ -49,6 +67,16 @@ export const newsletterEditions: NewsletterEdition[] = [
     sortKey: "2026-07",
     excerpt:
       "Two programmes. Six days of learning, expression and confident speaking.",
+    lead: "Two programmes, six days and plenty of chances to speak up.",
+    sections: [
+      {
+        body: "Chatter Champs and Wonders of Reading ran over the June holidays. Across six days, learners read, expressed their ideas and practised speaking with confidence.",
+      },
+      {
+        heading: "Voices in Action",
+        body: "June also brought our showcase, with students performing for parents and judges. Debaters argued over whether homework should be banned, young reporters delivered a news segment, and storytellers performed The Lost Backpack.",
+      },
+    ],
     coverSrc: "/images/site/discover-our-story-3.webp",
     coverAlt: "A row of smiling learners waiting for their turn",
     isCurrent: false,
@@ -64,6 +92,12 @@ export const newsletterEditions: NewsletterEdition[] = [
     sortKey: "2026-03",
     excerpt:
       "Celebrating our students' growth, recent activities and highlights from the term.",
+    lead: "A look back at the term, and at how our students have grown.",
+    sections: [
+      {
+        body: "For more of our students in action, from classroom practice to the June showcase, visit our gallery.",
+      },
+    ],
     coverSrc: "/images/site/vibrant-left.webp",
     coverAlt: "Two learners on stage with their speaking trophies",
     isCurrent: false,

@@ -8,7 +8,6 @@ import { ArrowRight } from "@/components/editorial/icons";
 import { Lines } from "@/components/editorial/lines";
 import { Scribble } from "@/components/editorial/scribble";
 import { categoryVisuals, frameShapes } from "@/lib/editorial-content";
-import { loremParagraph, loremSentence } from "@/lib/lorem";
 import {
   getProgrammesByCategory,
   programmeCategories,
@@ -35,7 +34,9 @@ export function ProgrammesPage() {
             className="ed-body hero-fade mt-8 text-[18px] leading-relaxed"
             style={{ "--d": "500ms" } as CSSProperties}
           >
-            {loremParagraph(2, 3)}
+            Find enrichment classes for every stage: early literacy with speech and drama, public speaking
+            courses for kids and teens, PSLE oral coaching and future skills. Choose from programmes by
+            Speech Academy Asia Upper Thomson and M &amp; A Education.
           </p>
           <p
             className="hero-fade mt-8 text-[15px] text-ink-soft"
@@ -96,7 +97,7 @@ export function ProgrammesPage() {
                   lines={[category.title]}
                 />
                 <p className="ed-body mt-6" suppressHydrationWarning data-reveal="fade">
-                  {loremSentence(22, categoryIndex * 7 + 4)}
+                  {category.intro}
                 </p>
                 <EdImage
                   src={visual.image.src}
@@ -108,7 +109,7 @@ export function ProgrammesPage() {
               </div>
 
               <ul className="border-t border-ink/12" suppressHydrationWarning data-reveal="stagger">
-                {list.map((programme, index) => (
+                {list.map((programme) => (
                   <li key={programme.slug} className="border-b border-ink/12">
                     <Link
                       href={`/programmes/${programme.slug}`}
@@ -133,7 +134,7 @@ export function ProgrammesPage() {
                           {programme.title}
                         </h3>
                         <p className="mt-3 max-w-[52ch] text-[15px] leading-relaxed text-ink-soft">
-                          {loremSentence(14, index * 5 + categoryIndex * 3)}
+                          {programme.cardSummary}
                         </p>
                       </div>
                       <span
@@ -152,7 +153,8 @@ export function ProgrammesPage() {
       })}
 
       <CtaBand
-        lines={["Lorem ipsum dolor", <>sit amet <Scribble key="s">elit</Scribble>?</>]}
+        lines={["Not sure which", <>one <Scribble key="s">fits</Scribble>?</>]}
+        body="Tell us the learner’s age and what you’d like them to work on. We’ll suggest where to start, and you can ask about timetables, fees and trial classes."
       />
     </>
   );

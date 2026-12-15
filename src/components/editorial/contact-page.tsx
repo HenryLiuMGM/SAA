@@ -5,9 +5,12 @@ import { Doodle } from "@/components/editorial/doodle";
 import { EdImage } from "@/components/editorial/ed-image";
 import { Lines } from "@/components/editorial/lines";
 import { Scribble } from "@/components/editorial/scribble";
-import { loremParagraph, loremSentence } from "@/lib/lorem";
 
-const nextSteps = ["Send your enquiry", "We talk it through", "Choose a start date"];
+const nextSteps = [
+  { title: "Send your enquiry", body: "Use the form below, WhatsApp, phone or email." },
+  { title: "We talk it through", body: "We ask about the learner and suggest suitable programmes." },
+  { title: "Choose a start date", body: "Confirm the timetable, fees and first lesson." },
+];
 
 export function ContactPage() {
   return (
@@ -32,7 +35,8 @@ export function ContactPage() {
               className="ed-body hero-fade mt-8 text-[18px] leading-relaxed"
               style={{ "--d": "450ms" } as CSSProperties}
             >
-              {loremParagraph(2, 8)}
+              Speak with the team at Speech Academy Asia Upper Thomson and M &amp; A Education about
+              programmes, availability or visiting our centre.
             </p>
           </div>
           <div className="relative hidden h-[400px] lg:block">
@@ -55,14 +59,14 @@ export function ContactPage() {
           aria-label="What happens after you enquire"
         >
           {nextSteps.map((step, index) => (
-            <li key={step} className="flex gap-4">
+            <li key={step.title} className="flex gap-4">
               <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-blush font-display text-[16px] text-brand">
                 {index + 1}
               </span>
               <div>
-                <p className="font-semibold text-ink">{step}</p>
+                <p className="font-semibold text-ink">{step.title}</p>
                 <p className="mt-1 text-[15px] leading-relaxed text-ink-soft">
-                  {loremSentence(9, index * 4 + 6)}
+                  {step.body}
                 </p>
               </div>
             </li>
