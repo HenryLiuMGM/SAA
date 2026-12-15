@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { CtaBand } from "@/components/editorial/blocks";
 import { EdImage } from "@/components/editorial/ed-image";
-import { ArrowRight, ArrowUpRight } from "@/components/editorial/icons";
+import { ArrowRight } from "@/components/editorial/icons";
 import { Lines } from "@/components/editorial/lines";
 import { PageHero } from "@/components/editorial/page-hero";
 import { Scribble } from "@/components/editorial/scribble";
@@ -116,21 +116,20 @@ export function InsideStoryPage() {
               </Scribble>,
             ]}
           />
-          <p className="ed-body mt-6 text-[17px] leading-relaxed" suppressHydrationWarning data-reveal="fade">
+          <p className="ed-body mt-6 text-[17px] leading-relaxed">
             Follow us between newsletters for centre news and moments from class.
           </p>
         </div>
-        <ul className="border-t border-ink/12" suppressHydrationWarning data-reveal="stagger">
+        <ul className="border-t border-ink/12">
           {siteConfig.social.map((channel) => (
             <li key={channel.label} className="border-b border-ink/12">
               <a
                 href={channel.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex items-center justify-between gap-6 py-5 font-display text-[clamp(1.5rem,2.4vw,2.125rem)] leading-[1.12] text-ink transition-colors duration-500 hover:text-brand"
+                className="block py-5 font-display text-[clamp(1.5rem,2.4vw,2.125rem)] leading-[1.12] text-ink transition-colors duration-500 hover:text-brand"
               >
                 {channel.label}
-                <ArrowUpRight className="size-7 text-brand transition-transform duration-700 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:rotate-45" />
               </a>
             </li>
           ))}
@@ -148,7 +147,7 @@ export function InsideStoryPage() {
 /** Cover, date, title and excerpt; the whole card opens the edition. */
 export function EditionCards({ editions }: { editions: NewsletterEdition[] }) {
   return (
-    <ul className="grid gap-5 md:grid-cols-2" suppressHydrationWarning data-reveal="stagger">
+    <ul className="grid gap-5 md:grid-cols-2">
       {editions.map((edition) => (
         <li key={edition.id}>
           <Link
@@ -164,8 +163,8 @@ export function EditionCards({ editions }: { editions: NewsletterEdition[] }) {
                 className="object-cover object-[50%_35%] transition-transform duration-[1400ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.05]"
               />
             </div>
-            <div className="flex flex-1 items-end justify-between gap-6 px-3 pt-6 pb-4 sm:px-5 sm:pb-5">
-              <div className="self-start">
+            <div className="flex flex-1 flex-col items-start justify-between gap-5 px-3 pt-6 pb-5 sm:px-5 sm:pb-6">
+              <div>
                 <p className="text-[15px] text-ink-soft">{edition.dateLabel}</p>
                 <h3 className="mt-1.5 font-display text-[clamp(1.5rem,2.2vw,2rem)] leading-[1.12] text-ink transition-colors duration-500 group-hover:text-brand">
                   {edition.title}
@@ -174,12 +173,7 @@ export function EditionCards({ editions }: { editions: NewsletterEdition[] }) {
                   {edition.excerpt}
                 </p>
               </div>
-              <span
-                aria-hidden
-                className="flex size-12 shrink-0 items-center justify-center rounded-full bg-blush text-brand transition-[background-color,color,transform] duration-700 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:scale-110 group-hover:bg-brand group-hover:text-white"
-              >
-                <ArrowRight className="size-5" />
-              </span>
+              <span className="ed-link text-[15px]">Read this edition</span>
             </div>
           </Link>
         </li>

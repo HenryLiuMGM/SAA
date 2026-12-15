@@ -74,7 +74,7 @@ export function SiteHeader() {
                     href={link.href}
                     aria-current={active ? "page" : undefined}
                     className={cn(
-                      "ed-link text-[15px] font-medium",
+                      "ed-link ed-link--plain text-[15px] font-medium",
                       active && "text-brand",
                     )}
                   >

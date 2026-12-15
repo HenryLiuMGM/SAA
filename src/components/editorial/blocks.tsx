@@ -1,5 +1,4 @@
 import { Fragment, type ReactNode } from "react";
-import { ArrowUpRight } from "@/components/editorial/icons";
 import { Lines } from "@/components/editorial/lines";
 import { EnquireCta } from "@/components/site/enquire-cta";
 import { Button } from "@/components/ui/button";
@@ -31,7 +30,7 @@ export function CtaBand({
             className="ed-display text-[clamp(2.2rem,5vw,4.25rem)] text-ink"
             lines={lines}
           />
-          <div suppressHydrationWarning data-reveal="fade">
+          <div>
             <p className="mb-7 max-w-md text-[16px] leading-relaxed text-ink-soft">
               {body}
             </p>
@@ -82,7 +81,6 @@ export function ContactDetails({
           className="ed-link mt-3 text-[15px]"
         >
           Get directions
-          <ArrowUpRight className="size-4" />
         </a>
       </div>
 

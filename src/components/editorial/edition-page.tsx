@@ -3,7 +3,6 @@ import type { CSSProperties } from "react";
 import { CtaBand } from "@/components/editorial/blocks";
 import { Doodle } from "@/components/editorial/doodle";
 import { EdImage } from "@/components/editorial/ed-image";
-import { ArrowRight } from "@/components/editorial/icons";
 import { EditionCards } from "@/components/editorial/inside-story-page";
 import { Lines } from "@/components/editorial/lines";
 import { Scribble } from "@/components/editorial/scribble";
@@ -60,14 +59,12 @@ export function EditionPage({ edition }: { edition: NewsletterEdition }) {
       <div className="ed-container grid gap-12 py-16 sm:py-24 lg:grid-cols-[0.5fr_1fr] lg:gap-20">
         <p
           className="ed-lead text-[clamp(1.5rem,2.2vw,1.9rem)] text-ink lg:max-w-[18ch]"
-          suppressHydrationWarning
-          data-reveal="fade"
         >
           {edition.lead}
         </p>
         <div className="max-w-[64ch] text-[18px] leading-[1.75] text-ink-soft">
           {edition.sections.map((section) => (
-            <div key={section.body} className="mb-12" suppressHydrationWarning data-reveal="fade">
+            <div key={section.body} className="mb-12">
               {section.heading ? (
                 <h2 className="mb-5 font-display text-[clamp(1.75rem,2.8vw,2.4rem)] leading-[1.12] text-ink">
                   {section.heading}
@@ -78,7 +75,6 @@ export function EditionPage({ edition }: { edition: NewsletterEdition }) {
           ))}
           <Link href="/through-our-lens" className="ed-link">
             See photos and videos in Through Our Lens
-            <ArrowRight className="size-4" />
           </Link>
         </div>
       </div>
@@ -114,7 +110,6 @@ export function EditionPage({ edition }: { edition: NewsletterEdition }) {
             />
             <Link href="/the-inside-story" className="ed-link">
               All editions
-              <ArrowRight className="size-4" />
             </Link>
           </div>
           <EditionCards editions={others} />

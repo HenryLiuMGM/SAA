@@ -149,7 +149,7 @@ export function MenuOverlay({ open, onClose, pathname }: MenuOverlayProps) {
                                     onClick={navigate}
                                     aria-current={isActive(pathname, child.href) ? "page" : undefined}
                                     className={cn(
-                                      "ed-link min-h-11 text-[17px] font-medium",
+                                      "ed-link ed-link--plain min-h-11 text-[17px] font-medium",
                                       isActive(pathname, child.href) && "text-brand",
                                     )}
                                   >
@@ -176,7 +176,7 @@ export function MenuOverlay({ open, onClose, pathname }: MenuOverlayProps) {
                       <Link
                         href={`/our-programmes#${category.id}`}
                         onClick={navigate}
-                        className="ed-link text-[17px] font-medium"
+                        className="ed-link ed-link--plain text-[17px] font-medium"
                       >
                         {category.title}
                       </Link>

@@ -14,20 +14,6 @@ export function ArrowRight({ className }: IconProps) {
   );
 }
 
-export function ArrowUpRight({ className }: IconProps) {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" aria-hidden focusable="false" className={className}>
-      <path
-        d="M7 17 17 7m0 0H9m8 0v8"
-        stroke="currentColor"
-        strokeWidth="1.7"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
-
 /** Soft eight-point sparkle used as a playful accent. */
 export function Sparkle({ className }: IconProps) {
   return (

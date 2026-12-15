@@ -3,7 +3,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
-import { ArrowRight } from "@/components/editorial/icons";
 import type { PathwayCard } from "@/lib/editorial-content";
 import { cn } from "@/lib/utils";
 
@@ -16,8 +15,6 @@ export function ProgrammeDirectory({ cards }: { cards: PathwayCard[] }) {
   return (
     <ul
       className="grid gap-4 md:grid-cols-2 lg:grid-cols-6 lg:gap-5"
-      suppressHydrationWarning
-      data-reveal="stagger"
     >
       {cards.map((card, index) => (
         <PathwayPanel key={card.id} card={card} wide={index < 2} />
@@ -113,24 +110,13 @@ function PathwayPanel({ card, wide }: { card: PathwayCard; wide: boolean }) {
                 onMouseEnter={() => show(programme.slug)}
                 onFocus={() => show(programme.slug)}
                 onBlur={() => setActive(null)}
-                className="group flex min-h-[60px] items-center justify-between gap-4 py-2.5"
+                className="group flex min-h-[60px] items-center py-2.5"
               >
                 <span className="transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-1.5">
-                  <span className="block text-[16px] leading-snug font-semibold">{programme.name}</span>
+                  <span className="block text-[16px] leading-snug font-semibold decoration-1 underline-offset-4 group-hover:underline">{programme.name}</span>
                   <span className={cn("block text-[14px]", featured ? "text-white/85" : "text-ink-soft")}>
                     {programme.ages}
                   </span>
-                </span>
-                <span
-                  aria-hidden
-                  className={cn(
-                    "flex size-8 shrink-0 items-center justify-center rounded-full transition-[transform,background-color,color] duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:scale-110",
-                    featured
-                      ? "bg-white/15 group-hover:bg-white group-hover:text-brand"
-                      : "bg-blush text-brand group-hover:bg-brand group-hover:text-white",
-                  )}
-                >
-                  <ArrowRight className="size-4" />
                 </span>
               </Link>
             </li>

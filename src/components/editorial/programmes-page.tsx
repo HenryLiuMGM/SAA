@@ -4,7 +4,6 @@ import { CtaBand } from "@/components/editorial/blocks";
 import { CategoryNav } from "@/components/editorial/category-nav";
 import { Doodle } from "@/components/editorial/doodle";
 import { EdImage } from "@/components/editorial/ed-image";
-import { ArrowRight } from "@/components/editorial/icons";
 import { Lines } from "@/components/editorial/lines";
 import { Scribble } from "@/components/editorial/scribble";
 import { categoryVisuals, frameShapes } from "@/lib/editorial-content";
@@ -96,7 +95,7 @@ export function ProgrammesPage() {
                   className="ed-display text-[clamp(2.25rem,4.4vw,3.75rem)] text-ink"
                   lines={[category.title]}
                 />
-                <p className="ed-body mt-6" suppressHydrationWarning data-reveal="fade">
+                <p className="ed-body mt-6">
                   {category.intro}
                 </p>
                 <EdImage
@@ -108,12 +107,12 @@ export function ProgrammesPage() {
                 />
               </div>
 
-              <ul className="border-t border-ink/12" suppressHydrationWarning data-reveal="stagger">
+              <ul className="border-t border-ink/12">
                 {list.map((programme) => (
                   <li key={programme.slug} className="border-b border-ink/12">
                     <Link
                       href={`/programmes/${programme.slug}`}
-                      className="group relative isolate grid grid-cols-[1fr_auto] items-center gap-5 py-7 sm:gap-10 sm:py-10"
+                      className="group relative isolate block py-7 sm:py-10"
                     >
                       <span
                         aria-hidden
@@ -136,13 +135,8 @@ export function ProgrammesPage() {
                         <p className="mt-3 max-w-[52ch] text-[15px] leading-relaxed text-ink-soft">
                           {programme.cardSummary}
                         </p>
+                        <span className="ed-link mt-4 text-[15px]">View programme</span>
                       </div>
-                      <span
-                        aria-hidden
-                        className="flex size-11 items-center justify-center sm:size-12 rounded-full border border-ink/15 text-ink transition-[background-color,color,border-color,transform] duration-700 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:scale-110 group-hover:border-brand group-hover:bg-brand group-hover:text-white"
-                      >
-                        <ArrowRight className="size-5" />
-                      </span>
                     </Link>
                   </li>
                 ))}

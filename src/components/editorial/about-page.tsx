@@ -3,7 +3,6 @@ import Link from "next/link";
 import { CtaBand } from "@/components/editorial/blocks";
 import { Doodle } from "@/components/editorial/doodle";
 import { EdImage } from "@/components/editorial/ed-image";
-import { ArrowRight } from "@/components/editorial/icons";
 import { Lines } from "@/components/editorial/lines";
 import { PageHero } from "@/components/editorial/page-hero";
 import { PortraitPlaceholder } from "@/components/editorial/portrait-placeholder";
@@ -54,7 +53,7 @@ const principles = [
   },
   {
     title: "Purposeful application",
-    body: "Lessons lead somewhere real: a presentation, a school task, a competition speech or a project.",
+    body: "Learners put their skills to use in a presentation, a school task, a competition speech or a project.",
     image: {
       src: "/images/site/vibrant-left.webp",
       alt: "Two learners on stage with their speaking trophies",
@@ -119,16 +118,12 @@ export function AboutPage() {
         <div>
           <p
             className="ed-lead text-[clamp(1.4rem,2.2vw,1.9rem)] text-ink"
-            suppressHydrationWarning
-            data-reveal="fade"
           >
             We are a learning centre at 215H Upper Thomson Road. Children, teens and adults come here to
             find their voice, strengthen their schoolwork and learn skills they’ll keep using.
           </p>
           <ul
             className="mt-12 grid gap-4 sm:grid-cols-2 lg:gap-5"
-            suppressHydrationWarning
-            data-reveal="stagger"
           >
             {partners.map((partner) => (
               <li
@@ -170,8 +165,6 @@ export function AboutPage() {
               />
               <p
                 className="mt-7 max-w-[46ch] text-[17px] leading-relaxed text-white/85"
-                suppressHydrationWarning
-                data-reveal="fade"
               >
                 Working with M &amp; A Education lets us offer more under one roof: early learning, academic
                 coaching, leadership, innovation and digital marketing, alongside our public speaking
@@ -180,22 +173,19 @@ export function AboutPage() {
             </div>
             <div
               className="self-end"
-              suppressHydrationWarning
-              data-reveal="fade"
             >
               <Link
                 href="/our-programmes"
-                className="group flex items-center justify-between gap-6 border-t border-white/25 py-6"
+                className="group block border-t border-white/25 py-6"
               >
                 <span>
                   <span className="block text-[15px] text-white/85">
                     Open for enquiries
                   </span>
-                  <span className="mt-1 block font-display text-[1.75rem] leading-[1.1]">
+                  <span className="mt-1 block font-display text-[1.75rem] leading-[1.2] underline decoration-white/40 decoration-1 underline-offset-[6px] transition-colors duration-300 group-hover:decoration-white">
                     {openCount} programmes
                   </span>
                 </span>
-                <RoundArrow />
               </Link>
               <div className="border-t border-white/25 pt-6">
                 <p className="text-[15px] text-white/85">
@@ -206,12 +196,11 @@ export function AboutPage() {
                     <li key={item.slug}>
                       <Link
                         href={`/programmes/${item.slug}`}
-                        className="group flex items-center justify-between gap-6 py-2.5"
+                        className="group block py-2.5"
                       >
-                        <span className="font-display text-[1.5rem] leading-[1.15]">
+                        <span className="font-display text-[1.5rem] leading-[1.2] underline decoration-white/40 decoration-1 underline-offset-[6px] transition-colors duration-300 group-hover:decoration-white">
                           {item.title.split(":")[0]}
                         </span>
-                        <RoundArrow />
                       </Link>
                     </li>
                   ))}
@@ -262,8 +251,6 @@ export function AboutPage() {
           />
           <div
             className="mt-8 grid max-w-[60ch] gap-5 text-[17px] leading-relaxed text-ink-soft"
-            suppressHydrationWarning
-            data-reveal="fade"
           >
             <p className="ed-lead text-[1.45rem] text-ink">
               At Speech Academy Asia Upper Thomson, we believe that every child
@@ -282,8 +269,6 @@ export function AboutPage() {
           </div>
           <p
             className="mt-8 border-t border-line pt-6 text-[16px] text-ink"
-            suppressHydrationWarning
-            data-reveal="fade"
           >
             <span className="block font-display text-[1.5rem] leading-[1.2]">
               {founder.name}
@@ -355,16 +340,12 @@ export function AboutPage() {
           />
           <p
             className="max-w-sm text-[16px] leading-relaxed text-ink-soft"
-            suppressHydrationWarning
-            data-reveal="fade"
           >
             The educators who plan the lessons, listen closely and give the feedback.
           </p>
         </div>
         <ul
           className="grid grid-cols-2 gap-x-4 gap-y-10 lg:grid-cols-4 lg:gap-6"
-          suppressHydrationWarning
-          data-reveal="stagger"
         >
           {team.map((member, index) => (
             <li key={index}>
@@ -394,11 +375,8 @@ export function AboutPage() {
           <Link
             href="/through-our-lens"
             className="ed-link"
-            suppressHydrationWarning
-            data-reveal="fade"
           >
             See more through our lens
-            <ArrowRight className="size-4" />
           </Link>
         </div>
         <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-12">
@@ -437,16 +415,5 @@ export function AboutPage() {
         body="Our centre is at 215H Upper Thomson Road, and the nearest MRT is Upper Thomson. Message us first and we’ll find a good time for you to visit."
       />
     </>
-  );
-}
-
-function RoundArrow() {
-  return (
-    <span
-      aria-hidden
-      className="flex size-11 shrink-0 items-center justify-center rounded-full bg-white/15 transition-[transform,background-color,color] duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:scale-110 group-hover:bg-white group-hover:text-brand"
-    >
-      <ArrowRight className="size-5" />
-    </span>
   );
 }

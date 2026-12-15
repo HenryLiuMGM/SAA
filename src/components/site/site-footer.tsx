@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { ArrowUpRight } from "@/components/editorial/icons";
 import { Scribble } from "@/components/editorial/scribble";
 import { DualLogo } from "@/components/site/dual-logo";
 import { buildWhatsAppUrl } from "@/lib/enquiry";
@@ -28,7 +27,7 @@ export function SiteFooter() {
         <div className="grid gap-12 pb-14 sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_0.8fr_1.1fr] lg:gap-10">
           <div className="space-y-5">
             <DualLogo size="footer" />
-            <p className="ed-lead max-w-[14ch] text-[1.75rem] text-white" suppressHydrationWarning data-reveal="fade">
+            <p className="ed-lead max-w-[14ch] text-[1.75rem] text-white">
               Every voice is worth{" "}
               <Scribble variant="underline" className="[--scribble:#ff6b86]">
                 hearing
@@ -95,10 +94,9 @@ export function SiteFooter() {
                   href={channel.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-[14px] text-white/60 transition-colors hover:text-white"
+                  className="text-[14px] text-white/60 transition-colors hover:text-white"
                 >
                   {channel.label}
-                  <ArrowUpRight className="size-3.5" />
                 </a>
               ))}
             </li>

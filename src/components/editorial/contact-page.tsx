@@ -80,16 +80,12 @@ export function ContactPage() {
         aria-label="Enquiry form and centre details"
       >
         <div className="ed-container grid gap-14 lg:grid-cols-[1.2fr_0.8fr] lg:gap-20">
-          <div suppressHydrationWarning data-reveal="fade">
+          <div>
             <Suspense fallback={<ContactEnquiryFallback />}>
               <ContactEnquiry />
             </Suspense>
           </div>
-          <div
-            suppressHydrationWarning
-            data-reveal="fade"
-            style={{ "--d": "150ms" } as CSSProperties}
-          >
+          <div>
             <ContactDetails showMap />
           </div>
         </div>

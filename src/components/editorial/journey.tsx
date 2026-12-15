@@ -94,7 +94,7 @@ function JourneyItem({
           {number}
         </motion.span>
       </span>
-      <div className="pt-2 sm:pt-3" suppressHydrationWarning data-reveal="fade">
+      <div className="pt-2 sm:pt-3">
         <h3
           className={cn(
             "font-display leading-[1.15] text-ink",

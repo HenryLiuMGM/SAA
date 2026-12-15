@@ -1,10 +1,9 @@
 import Link from "next/link";
-import type { CSSProperties } from "react";
 import { ContactDetails } from "@/components/editorial/blocks";
 import { Doodle } from "@/components/editorial/doodle";
 import { EdImage } from "@/components/editorial/ed-image";
 import { HomeHero } from "@/components/editorial/home-hero";
-import { ArrowRight, Sparkle } from "@/components/editorial/icons";
+import { ArrowRight } from "@/components/editorial/icons";
 import { Journey } from "@/components/editorial/journey";
 import { Lines } from "@/components/editorial/lines";
 import { ProgrammeDirectory } from "@/components/editorial/programme-directory";
@@ -72,7 +71,7 @@ const approachRows = [
         .
       </>,
     ],
-    body: "Practice is built around real tasks: a class presentation, a PSLE oral conversation, an interview, or a project pitched to an audience.",
+    body: "Practice is built around the tasks learners face: a class presentation, a PSLE oral conversation, an interview, or a project pitched to an audience.",
   },
 ] as const;
 
@@ -125,9 +124,6 @@ export function HomePage() {
         </div>
         <div
           className="flex flex-col justify-end gap-8"
-          suppressHydrationWarning
-          data-reveal="fade"
-          style={{ "--d": "150ms" } as CSSProperties}
         >
           <p className="ed-body">
             Speech Academy Asia Upper Thomson works with M &amp; A Education to teach learners from 18
@@ -158,7 +154,7 @@ export function HomePage() {
               ]}
             />
           </div>
-          <div className="max-w-sm" suppressHydrationWarning data-reveal="fade">
+          <div className="max-w-sm">
             <p className="mb-5 text-[16px] leading-relaxed text-ink-soft">
               From phonics and drama to debate, PSLE oral and marketing, every programme is here,
               grouped by pathway with ages beside each one.
@@ -173,8 +169,6 @@ export function HomePage() {
           <ProgrammeDirectory cards={cards} />
           <div
             className="mt-10 flex flex-wrap items-center justify-center gap-x-6 gap-y-4 text-center sm:mt-12"
-            suppressHydrationWarning
-            data-reveal="fade"
           >
             <p className="text-[17px] text-ink">Not sure which programme fits?</p>
             <EnquireCta label="Ask our team" />
@@ -216,17 +210,12 @@ export function HomePage() {
                     className="ed-display text-[clamp(2.2rem,4.4vw,4rem)] text-ink"
                     lines={[...row.lines]}
                   />
-                  <div
-                    suppressHydrationWarning
-                    data-reveal="fade"
-                    style={{ "--d": "200ms" } as CSSProperties}
-                  >
+                  <div>
                     <p className="ed-body mt-7 text-[17px] leading-relaxed">
                       {row.body}
                     </p>
                     <Link href={row.link.href} className="ed-link mt-8">
                       {row.link.label}
-                      <ArrowRight className="size-4" />
                     </Link>
                   </div>
                 </div>
@@ -254,11 +243,11 @@ export function HomePage() {
                 </Scribble>,
               ]}
             />
-            <p className="ed-body mt-7" suppressHydrationWarning data-reveal="fade">
+            <p className="ed-body mt-7">
               A short conversation is enough to start. Tell us about the learner and we’ll help you
               find a suitable programme.
             </p>
-            <div className="mt-9 flex flex-wrap gap-3" suppressHydrationWarning data-reveal="fade">
+            <div className="mt-9 flex flex-wrap gap-3">
               <EnquireCta label="Start an enquiry" size="lg" />
               <Button
                 render={<Link href="/our-programmes" />}
@@ -290,8 +279,6 @@ export function HomePage() {
           </div>
           <p
             className="max-w-sm text-[16px] leading-relaxed text-ink-soft"
-            suppressHydrationWarning
-            data-reveal="fade"
           >
             Get to know the people, experiences and ideas behind our learning community.
           </p>
@@ -309,21 +296,13 @@ export function HomePage() {
                   imageClassName="transition-transform duration-[1400ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.05]"
                   className={index === 1 ? "pebble-arch aspect-[4/5]" : "aspect-[4/5] rounded-[32px]"}
                 />
-                <div className="mt-6 flex items-start justify-between gap-4">
-                  <div>
-                    <h3 className="font-display text-[1.75rem] text-ink transition-colors duration-500 group-hover:text-brand">
-                      {tile.title}
-                    </h3>
-                    <p className="mt-2 text-[15px] leading-relaxed text-ink-soft">
-                      {tile.body}
-                    </p>
-                  </div>
-                  <span
-                    aria-hidden
-                    className="mt-1 flex size-11 shrink-0 items-center justify-center rounded-full bg-blush text-brand transition-[background-color,color,transform] duration-700 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:scale-110 group-hover:bg-brand group-hover:text-white"
-                  >
-                    <ArrowRight className="size-5" />
-                  </span>
+                <div className="mt-6">
+                  <h3 className="font-display text-[1.75rem] text-ink transition-colors duration-500 group-hover:text-brand">
+                    {tile.title}
+                  </h3>
+                  <p className="mt-2 text-[15px] leading-relaxed text-ink-soft">
+                    {tile.body}
+                  </p>
                 </div>
               </Link>
             </li>
@@ -338,7 +317,6 @@ export function HomePage() {
           suppressHydrationWarning
           data-reveal="fade"
         >
-          <Sparkle className="mx-auto mb-8 size-8 text-brand" />
           <blockquote className="ed-lead text-[clamp(1.75rem,3.4vw,2.75rem)] text-ink">
             “Speech Academy Asia boosted my children’s confidence and speaking skills.”
           </blockquote>
@@ -365,19 +343,13 @@ export function HomePage() {
                 </>,
               ]}
             />
-            <p className="ed-body mt-7 mb-12" suppressHydrationWarning data-reveal="fade">
+            <p className="ed-body mt-7 mb-12">
               Not sure where to begin? Tell us a little about the learner and your goals, or message us on
               WhatsApp.
             </p>
-            <div suppressHydrationWarning data-reveal="fade">
-              <ContactDetails />
-            </div>
+            <ContactDetails />
           </div>
-          <div
-            suppressHydrationWarning
-            data-reveal="fade"
-            style={{ "--d": "150ms" } as CSSProperties}
-          >
+          <div>
             <EnquiryForm
               source="homepage"
               title="How can we help?"

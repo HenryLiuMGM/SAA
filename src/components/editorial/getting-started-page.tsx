@@ -1,10 +1,8 @@
 import Link from "next/link";
-import type { CSSProperties } from "react";
 import { ContactDetails } from "@/components/editorial/blocks";
 import { Doodle } from "@/components/editorial/doodle";
 import { EdImage } from "@/components/editorial/ed-image";
 import { Faq } from "@/components/editorial/faq";
-import { ArrowRight } from "@/components/editorial/icons";
 import { Journey } from "@/components/editorial/journey";
 import { Lines } from "@/components/editorial/lines";
 import { PageHero } from "@/components/editorial/page-hero";
@@ -104,7 +102,7 @@ export function GettingStartedPage() {
                 </Scribble>,
               ]}
             />
-            <p className="ed-body mt-7 text-[17px] leading-relaxed" suppressHydrationWarning data-reveal="fade">
+            <p className="ed-body mt-7 text-[17px] leading-relaxed">
               Our team at Speech Academy Asia Upper Thomson and M &amp; A Education can help you explore the
               options, one step at a time.
             </p>
@@ -138,7 +136,7 @@ export function GettingStartedPage() {
               </>,
             ]}
           />
-          <p className="ed-body mt-7 text-[17px] leading-relaxed" suppressHydrationWarning data-reveal="fade">
+          <p className="ed-body mt-7 text-[17px] leading-relaxed">
             Some quick answers before you enquire. If your question isn’t here, send us a message.
           </p>
           <a
@@ -146,11 +144,8 @@ export function GettingStartedPage() {
             target="_blank"
             rel="noopener noreferrer"
             className="ed-link mt-8"
-            suppressHydrationWarning
-            data-reveal="fade"
           >
             Ask us on WhatsApp
-            <ArrowRight className="size-4" />
           </a>
         </div>
         <Faq items={questions} />
@@ -177,19 +172,13 @@ export function GettingStartedPage() {
                 </>,
               ]}
             />
-            <p className="ed-body mt-7 mb-12 text-[17px]" suppressHydrationWarning data-reveal="fade">
+            <p className="ed-body mt-7 mb-12 text-[17px]">
               Ask about a programme, a visit or a trial class. Send the form, or reach us directly using the
               details below.
             </p>
-            <div suppressHydrationWarning data-reveal="fade">
-              <ContactDetails />
-            </div>
+            <ContactDetails />
           </div>
-          <div
-            suppressHydrationWarning
-            data-reveal="fade"
-            style={{ "--d": "150ms" } as CSSProperties}
-          >
+          <div>
             <EnquiryForm
               source="getting-started"
               title="Tell us about the learner"

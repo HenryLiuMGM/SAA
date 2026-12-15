@@ -50,7 +50,7 @@ export function LensGallery() {
     <>
       {featured?.youtubeId ? (
         <section className="ed-container pb-16 sm:pb-24" aria-label="Featured video">
-          <div suppressHydrationWarning data-reveal="fade">
+          <div>
             <button
               type="button"
               onClick={(event) => open([featured], featured, event.currentTarget)}

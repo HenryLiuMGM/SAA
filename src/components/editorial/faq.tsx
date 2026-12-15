@@ -11,7 +11,7 @@ export function Faq({ items }: { items: FaqItem[] }) {
   const baseId = useId();
 
   return (
-    <ul className="border-t border-ink/12" suppressHydrationWarning data-reveal="stagger">
+    <ul className="border-t border-ink/12">
       {items.map((item, index) => {
         const isOpen = open === index;
         return (

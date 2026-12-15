@@ -3,7 +3,7 @@ import Link from "next/link";
 import type { CSSProperties } from "react";
 import { CtaBand } from "@/components/editorial/blocks";
 import { EdImage } from "@/components/editorial/ed-image";
-import { ArrowRight, Sparkle } from "@/components/editorial/icons";
+import { ArrowRight } from "@/components/editorial/icons";
 import { Journey } from "@/components/editorial/journey";
 import { Lines } from "@/components/editorial/lines";
 import { Scribble } from "@/components/editorial/scribble";
@@ -25,13 +25,12 @@ type ProgrammeDetailProps = {
   programme: ProgrammeRecord;
 };
 
-function SparkleList({ items }: { items: string[] }) {
+function BulletList({ items }: { items: string[] }) {
   return (
-    <ul className="grid gap-4" suppressHydrationWarning data-reveal="stagger">
+    <ul className="grid list-disc gap-3.5 pl-5 text-[16px] leading-relaxed text-ink-soft marker:text-brand">
       {items.map((item) => (
-        <li key={item} className="flex gap-4 text-[16px] leading-relaxed text-ink-soft">
-          <Sparkle className="mt-1.5 size-3.5 shrink-0 text-brand" />
-          <span>{item}</span>
+        <li key={item} className="pl-1.5">
+          {item}
         </li>
       ))}
     </ul>
@@ -161,7 +160,7 @@ export function ProgrammeDetail({ programme }: ProgrammeDetailProps) {
         <div className="grid gap-20">
           <section aria-labelledby="overview-heading">
             <SectionHeading id="overview-heading">Overview</SectionHeading>
-            <div className="grid gap-5 text-[17px] leading-[1.75] text-ink-soft" suppressHydrationWarning data-reveal="fade">
+            <div className="grid gap-5 text-[17px] leading-[1.75] text-ink-soft">
               <p>{programme.overview}</p>
               <p>{programme.whoItSuits}</p>
             </div>
@@ -169,7 +168,7 @@ export function ProgrammeDetail({ programme }: ProgrammeDetailProps) {
 
           <section aria-labelledby="learning-heading">
             <SectionHeading id="learning-heading">Key learning areas</SectionHeading>
-            <SparkleList items={programme.keyLearningAreas} />
+            <BulletList items={programme.keyLearningAreas} />
             {programme.subjectsByStage?.length ? (
               <div className="mt-12">
                 <h3 className="mb-2 font-display text-[1.5rem] leading-[1.15] text-ink">Subjects by stage</h3>
@@ -187,11 +186,11 @@ export function ProgrammeDetail({ programme }: ProgrammeDetailProps) {
 
           <section aria-labelledby="format-heading">
             <SectionHeading id="format-heading">How lessons work</SectionHeading>
-            <p className="text-[17px] leading-[1.75] text-ink-soft" suppressHydrationWarning data-reveal="fade">
+            <p className="text-[17px] leading-[1.75] text-ink-soft">
               {programme.format}
             </p>
             {programme.pathways?.length ? (
-              <ul className="mt-8 grid gap-4 sm:grid-cols-2" suppressHydrationWarning data-reveal="stagger">
+              <ul className="mt-8 grid gap-4 sm:grid-cols-2">
                 {programme.pathways.map((pathway) => (
                   <li key={pathway.label} className="rounded-[24px] bg-blush px-6 py-6">
                     <p className="font-display text-[1.25rem] text-ink">{pathway.label}</p>
@@ -228,18 +227,18 @@ export function ProgrammeDetail({ programme }: ProgrammeDetailProps) {
                 {programme.outcomes.map((group) => (
                   <div key={group.label}>
                     <h3 className="mb-5 font-sans text-[15px] font-semibold text-ink">{group.label}</h3>
-                    <SparkleList items={group.items} />
+                    <BulletList items={group.items} />
                   </div>
                 ))}
               </div>
             ) : (
-              <SparkleList items={programme.outcomes} />
+              <BulletList items={programme.outcomes} />
             )}
           </section>
         </div>
 
         <aside className="lg:sticky lg:top-[calc(var(--header-h)+32px)] lg:self-start" aria-labelledby="facts-heading">
-          <div className="rounded-[32px] bg-blush p-7 sm:p-9" suppressHydrationWarning data-reveal="fade">
+          <div className="rounded-[32px] bg-blush p-7 sm:p-9">
             <h2 id="facts-heading" className="font-display text-[1.75rem] text-ink">
               At a glance
             </h2>
@@ -279,7 +278,7 @@ export function ProgrammeDetail({ programme }: ProgrammeDetailProps) {
               className="ed-display text-[clamp(2.2rem,4.4vw,3.75rem)] text-ink"
               lines={["What happens", <>after you <Scribble key="s">enquire</Scribble></>]}
             />
-            <p className="ed-body mt-6" suppressHydrationWarning data-reveal="fade">
+            <p className="ed-body mt-6">
               We start with a conversation about the learner. You’ll know the level, timetable and fees before
               you decide.
             </p>
