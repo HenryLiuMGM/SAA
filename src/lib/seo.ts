@@ -5,7 +5,8 @@
  *
  * Rules: title ≤ 60 characters, description 120–160 characters, every page
  * names Upper Thomson. Wording deliberately avoids claims that aren't
- * confirmed yet (free trial, group size, prices; see Phase 1 item 1.9).
+ * confirmed yet (group size, prices; see Phase 1 item 1.9). The free trial is
+ * mentioned only on /free-trial-class, as advertised on the live site.
  */
 
 import type { Metadata } from "next";
@@ -51,6 +52,13 @@ export const gettingStartedSeo: PageSeo = {
     "How to enrol at Speech Academy Asia Upper Thomson: tell us about the learner, explore a suitable programme, confirm the practical details, then begin.",
 };
 
+/** Webflow "/free-trial-class" row: the main Google Ads landing page. */
+export const freeTrialSeo: PageSeo = {
+  title: "Free Public Speaking Trial Class for Kids | Upper Thomson",
+  description:
+    "Book a free public speaking trial class at Speech Academy Asia Upper Thomson. Meet our teachers, get a level assessment, then choose the right programme.",
+};
+
 /** Webflow "/the-inside-story" row. */
 export const insideStorySeo: PageSeo = {
   title: `The Inside Story | ${SITE_NAME}`,
@@ -93,9 +101,10 @@ export const programmeSeo: Record<string, ProgrammeSeo> = {
       "Mandarin immersion for children aged 18 months to 7 years through songs, stories and play at Upper Thomson. No prior Mandarin needed. Enquire today.",
   },
   "junior-literacy": {
-    title: "Junior Literacy Programme (Ages 2–6) | Upper Thomson",
+    title: "Speech and Drama & Phonics for Ages 2–6 | Upper Thomson",
     description:
-      "Early reading and language for children aged 2–6 through phonics, stories, drama and creative activities at Speech Academy Asia Upper Thomson.",
+      "Speech and drama with phonics for children aged 2–6: stories, role-play, movement and early reading in our Junior Literacy Programme at Upper Thomson.",
+    h1: "Junior Literacy: Speech and Drama with Phonics for Ages 2–6",
   },
   "p1-preparatory": {
     title: "P1 Preparatory Programme (Ages 5–6) | Upper Thomson",
@@ -106,6 +115,7 @@ export const programmeSeo: Record<string, ProgrammeSeo> = {
     title: "Public Speaking for 6-Year-Olds | Upper Thomson",
     description:
       "A first public speaking class for six-year-olds: stories, show-and-tell and expressive speaking in a supportive group at Speech Academy Asia Upper Thomson.",
+    h1: "Public Speaking Classes for 6-Year-Olds in Upper Thomson",
   },
   "public-speaking-english-intermediate": {
     title: "Public Speaking Classes for Kids (Ages 7–12) | Upper Thomson",
@@ -117,16 +127,19 @@ export const programmeSeo: Record<string, ProgrammeSeo> = {
     title: "Public Speaking Classes for Teens (13–16) | Upper Thomson",
     description:
       "Public speaking for teens aged 13–16: persuasive speeches, debate, critical thinking and confident Q&A at Speech Academy Asia Upper Thomson. Enquire today.",
+    h1: "Public Speaking Classes for Teens Aged 13–16 in Upper Thomson",
   },
   "public-speaking-young-adults": {
     title: "Public Speaking for Young Adults (17–19) | Upper Thomson",
     description:
       "Interview, presentation and pitch practice for JC, Polytechnic, ITE and IB students aged 17–19 at Speech Academy Asia Upper Thomson. Enquire today.",
+    h1: "Public Speaking for Young Adults Aged 17–19 in Upper Thomson",
   },
   "public-speaking-chinese": {
     title: "Chinese Public Speaking Classes (Ages 7–16) | Upper Thomson",
     description:
       "Speak Mandarin with more confidence through storytelling, speeches and spontaneous responses. Intermediate (7–12) and Advanced (13–16) at Upper Thomson.",
+    h1: "Chinese Public Speaking Classes for Ages 7–16 in Upper Thomson",
   },
   "academic-enrichment-subject-coaching": {
     title: "Academic Enrichment & Subject Coaching | Upper Thomson",

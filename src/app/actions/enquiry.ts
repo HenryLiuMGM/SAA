@@ -10,7 +10,7 @@ import { sendEnquiryEmail } from "@/lib/enquiry-mailer";
 import { logError, logInfo } from "@/lib/logger";
 
 /**
- * Shared enquiry submission for Contact Us and Getting Started.
+ * Shared enquiry submission for every page with an enquiry form.
  * Validates, logs the lead, then emails it to the centre (see enquiry-mailer).
  */
 export async function submitEnquiry(

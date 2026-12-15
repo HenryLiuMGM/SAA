@@ -32,6 +32,10 @@ type EnquiryFormProps = {
   className?: string;
   title?: string;
   description?: string;
+  submitLabel?: string;
+  successTitle?: string;
+  /** Prefilled WhatsApp text, when the default enquiry wording doesn't fit. */
+  whatsappMessage?: string;
   /** Brand-red panel: white copy, light fields, onBrand buttons */
   tone?: "default" | "brand";
 };
@@ -42,6 +46,9 @@ export function EnquiryForm({
   className,
   title = "Send an enquiry",
   description = "Share a little about the learner and how we can reach you. A child’s full name is not required for an initial enquiry.",
+  submitLabel = "Send enquiry",
+  successTitle = "Enquiry received",
+  whatsappMessage,
   tone = "default",
 }: EnquiryFormProps) {
   const isBrand = tone === "brand";
@@ -85,6 +92,7 @@ export function EnquiryForm({
 
   const whatsappHref = useMemo(() => {
     try {
+      if (whatsappMessage) return buildWhatsAppUrl({ message: whatsappMessage });
       return buildWhatsAppUrl({
         programme:
           state.status === "success"
@@ -95,7 +103,7 @@ export function EnquiryForm({
       logError("EnquiryForm.buildWhatsAppUrl", error, { programme });
       return "https://wa.me/6580167159";
     }
-  }, [programme, state.programme, state.status]);
+  }, [programme, state.programme, state.status, whatsappMessage]);
 
   const fieldClass = isBrand
     ? "border-white/25 bg-white text-foreground placeholder:text-muted-foreground"
@@ -132,7 +140,7 @@ export function EnquiryForm({
             headingClass,
           )}
         >
-          Enquiry received
+          {successTitle}
         </h2>
         <p className={cn("mb-6 text-sm leading-relaxed", helperClass)}>
           {state.message}
@@ -433,7 +441,7 @@ export function EnquiryForm({
             size="lg"
             variant={isBrand ? "onBrand" : "default"}
           >
-            {pending ? "Sending…" : "Send enquiry"}
+            {pending ? "Sending…" : submitLabel}
           </Button>
           <Button
             render={

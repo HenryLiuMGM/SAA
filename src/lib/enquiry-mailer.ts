@@ -15,6 +15,7 @@ import type { EnquiryFormValues } from "@/lib/enquiry-form";
 const SOURCE_LABELS: Record<EnquiryFormValues["source"], string> = {
   homepage: "Homepage",
   "contact-us": "Contact Us page",
+  "free-trial-class": "Free Trial Class page",
   "getting-started": "Getting Started page",
 };
 
@@ -72,6 +73,8 @@ function whatsappLink(details: string) {
 export function buildEnquiryEmail(lead: EnquiryFormValues, receivedAt: Date) {
   const isEmailContact = lead.contactMethod === "Email";
   const isPhoneContact = !isEmailContact;
+  const isTrial = lead.source === "free-trial-class";
+  const heading = isTrial ? "New free trial request" : "New website enquiry";
 
   const rows: [string, string][] = [
     ["Name", lead.enquirerName],
@@ -85,7 +88,7 @@ export function buildEnquiryEmail(lead: EnquiryFormValues, receivedAt: Date) {
   ];
 
   const text = [
-    "New website enquiry",
+    heading,
     "",
     ...rows.map(([label, value]) => `${label}: ${value}`),
     "",
@@ -99,7 +102,7 @@ export function buildEnquiryEmail(lead: EnquiryFormValues, receivedAt: Date) {
     : `<p style="margin:20px 0 0;color:#555">Reply to this email to respond to the parent directly.</p>`;
 
   const html = `<!doctype html><html><body style="font-family:Arial,Helvetica,sans-serif;color:#1a1a1a;margin:0;padding:24px">
-<h2 style="margin:0 0 16px;color:#c8102e">New website enquiry</h2>
+<h2 style="margin:0 0 16px;color:#c8102e">${heading}</h2>
 <table cellpadding="8" cellspacing="0" style="border-collapse:collapse;max-width:600px;width:100%">
 ${rows
   .map(
@@ -112,7 +115,7 @@ ${action}
 </body></html>`;
 
   const subject = headerSafe(
-    `New enquiry: ${lead.enquirerName} · ${lead.programme} · ${lead.learnerStage}`,
+    `${isTrial ? "Free trial request" : "New enquiry"}: ${lead.enquirerName} · ${lead.programme} · ${lead.learnerStage}`,
   );
 
   return {

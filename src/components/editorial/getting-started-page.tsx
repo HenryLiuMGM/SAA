@@ -17,7 +17,7 @@ const steps = homepageCopy.gettingStarted.steps.map((step) => ({
   body: step.copy,
 }));
 
-/** The questions the client's brief asks for. No prices or trial offers until they are confirmed. */
+/** The questions the client's brief asks for. No prices until they are confirmed. */
 const questions = [
   {
     question: "How do I choose a programme?",
@@ -37,7 +37,7 @@ const questions = [
   {
     question: "Can we ask about a trial or an assessment?",
     answer:
-      "Yes, please do. Trial classes and assessments depend on the programme, so tell us which one you’re interested in and we’ll let you know what’s available.",
+      "Yes. Our public speaking trial class is free and includes a level assessment; you can book it from the Free Trial Class page. For other programmes, tell us which one you’re interested in and we’ll let you know what’s available.",
   },
   {
     question: "What happens after I send an enquiry?",

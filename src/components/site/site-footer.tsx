@@ -7,6 +7,7 @@ import { footerLinkGroups, siteConfig } from "@/lib/site";
 const exploreLinks = [
   { label: "Home", href: "/" },
   { label: "Our Programmes", href: "/our-programmes" },
+  { label: "Free Trial Class", href: "/free-trial-class" },
   { label: "Getting Started", href: "/getting-started" },
   { label: "About Us", href: "/about-us" },
   { label: "The Inside Story", href: "/the-inside-story" },

@@ -14,8 +14,6 @@ const nextConfig: NextConfig = {
       // Old Webflow URLs (live sitemap, ads, Google Business Profile links).
       // /home never existed as a page — Webflow linked to it by mistake.
       { source: "/home", destination: "/", permanent: true },
-      // Temporary until the matching standalone pages ship, then repoint.
-      { source: "/free-trial-class", destination: "/contact-us", permanent: false },
       { source: "/admissions", destination: "/getting-started", permanent: true },
       // Same programme (ages 7–12) lives on its own page here, so this one is permanent.
       {

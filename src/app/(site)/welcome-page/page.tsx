@@ -7,6 +7,8 @@ export const metadata = {
   title: "Welcome",
   description:
     "Welcome to Speech Academy Asia Upper Thomson. Start your communication journey with us.",
+  // Thin landing page: keep it out of search results.
+  robots: { index: false, follow: true },
 };
 
 export default function WelcomePage() {

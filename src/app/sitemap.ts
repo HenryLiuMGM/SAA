@@ -10,6 +10,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: siteConfig.url, changeFrequency: "monthly", priority: 1 },
     { url: `${siteConfig.url}/our-programmes`, changeFrequency: "monthly", priority: 0.9 },
+    { url: `${siteConfig.url}/free-trial-class`, changeFrequency: "monthly", priority: 0.9 },
     { url: `${siteConfig.url}/getting-started`, changeFrequency: "monthly", priority: 0.7 },
     { url: `${siteConfig.url}/contact-us`, changeFrequency: "yearly", priority: 0.7 },
     { url: `${siteConfig.url}/about-us`, changeFrequency: "monthly", priority: 0.6 },

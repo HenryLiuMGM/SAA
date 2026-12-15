@@ -1,4 +1,4 @@
-import type { CSSProperties, ReactNode } from "react";
+import { Fragment, type CSSProperties, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
 type LinesProps = {
@@ -33,11 +33,15 @@ export function Lines({
       style={{ "--d": `${delay}ms` } as CSSProperties}
     >
       {lines.map((line, index) => (
-        <span key={index} className="line-mask">
-          <span className="line-inner" style={{ "--i": index } as CSSProperties}>
-            {line}
+        <Fragment key={index}>
+          {/* Invisible between block lines, but keeps words apart for search engines and screen readers. */}
+          {index > 0 ? " " : null}
+          <span className="line-mask">
+            <span className="line-inner" style={{ "--i": index } as CSSProperties}>
+              {line}
+            </span>
           </span>
-        </span>
+        </Fragment>
       ))}
     </Tag>
   );
