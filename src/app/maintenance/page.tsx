@@ -4,72 +4,112 @@ import { buildWhatsAppUrl } from "@/lib/enquiry";
 import { siteConfig } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: { absolute: `Website under maintenance | ${siteConfig.brands.primary.name}` },
-  description: `Our website is being updated. Please WhatsApp ${siteConfig.brands.primary.name} on ${siteConfig.contact.phoneDisplay} for more information.`,
+  title: { absolute: `We're open as usual | ${siteConfig.brands.primary.name}` },
+  description: `Our website is being updated, but ${siteConfig.brands.primary.name} is open as usual. WhatsApp us on ${siteConfig.contact.phoneDisplay} for more information.`,
   robots: { index: false, follow: false },
 };
 
 /**
  * Shown in place of every page while maintenance mode is on (src/proxy.ts).
  * Lives outside the (site) group, so it has no header, footer or menu.
+ * Leads with "we're still open" so nobody mistakes the centre for closed.
  */
 export default function MaintenancePage() {
   const { primary, partner } = siteConfig.brands;
-  const { phoneDisplay } = siteConfig.contact;
+  const { contact } = siteConfig;
 
   return (
     <main
       data-track-location="maintenance"
-      className="flex min-h-svh flex-1 flex-col items-center justify-center bg-blush px-[var(--gutter)] py-16 text-center"
+      className="flex min-h-svh flex-1 items-center bg-blush py-12 sm:py-16"
     >
-      <div className="flex items-center gap-4 sm:gap-6">
-        <Image
-          src={primary.logoSrc}
-          alt={primary.logoAlt}
-          width={114}
-          height={48}
-          preload
-          loading="eager"
-          className="h-12 w-auto object-contain sm:h-14"
-        />
-        <span aria-hidden className="h-9 w-px bg-line" />
-        <Image
-          src={partner.logoSrc}
-          alt={partner.logoAlt}
-          width={92}
-          height={44}
-          preload
-          loading="eager"
-          className="h-11 w-auto object-contain sm:h-13"
-        />
+      {/* Phones: message, photo, details. Desktop: message and details left, photo right. */}
+      <div className="ed-container grid gap-10 lg:grid-cols-[1.1fr_1fr] lg:grid-rows-[auto_auto] lg:gap-x-20 lg:gap-y-12">
+        <div className="lg:self-end">
+          <div className="flex items-center gap-4 sm:gap-6">
+            <Image
+              src={primary.logoSrc}
+              alt={primary.logoAlt}
+              width={114}
+              height={48}
+              preload
+              loading="eager"
+              className="h-12 w-auto object-contain sm:h-14"
+            />
+            <span aria-hidden className="h-9 w-px bg-line" />
+            <Image
+              src={partner.logoSrc}
+              alt={partner.logoAlt}
+              width={92}
+              height={44}
+              preload
+              loading="eager"
+              className="h-11 w-auto object-contain sm:h-13"
+            />
+          </div>
+
+          <h1 className="ed-display mt-10 max-w-[14ch] text-[clamp(2.4rem,5.4vw,4.5rem)] text-ink sm:mt-14">
+            Our centre is open as usual
+          </h1>
+          <p className="mt-6 max-w-[44ch] text-[18px] leading-relaxed text-ink-soft">
+            Our website is under maintenance for now, but the centre is open and our
+            team is here to help. For programmes, timetables or a visit, please
+            contact us on WhatsApp.
+          </p>
+
+          <a
+            href={buildWhatsAppUrl()}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-9 inline-flex min-h-14 items-center gap-3 rounded-full bg-[#1f9e55] px-7 text-[18px] font-semibold text-white transition-colors duration-300 hover:bg-[#188a49] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1f9e55]"
+          >
+            <WhatsAppIcon className="size-6" />
+            <span>
+              <span className="sr-only">WhatsApp us on </span>
+              {contact.phoneDisplay}
+            </span>
+          </a>
+        </div>
+
+        <div className="relative aspect-[4/3] overflow-hidden rounded-[32px] rounded-tr-[120px] bg-stone lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:aspect-auto lg:min-h-[600px]">
+          <Image
+            src="/images/site/discover-out-story.webp"
+            alt="Learners cheering outside the Speech Academy Asia Upper Thomson centre at 215H Upper Thomson Road"
+            fill
+            preload
+            loading="eager"
+            sizes="(min-width: 1024px) 560px, 92vw"
+            className="object-cover object-[50%_35%]"
+          />
+        </div>
+
+        <div className="grid gap-8 border-t border-line pt-8 sm:grid-cols-2 lg:self-start">
+          <div>
+            <h2 className="font-sans text-[14px] font-semibold text-ink-soft">Visit us</h2>
+            <p className="mt-2 text-[16px] leading-relaxed text-ink">{contact.address}</p>
+            <p className="text-[15px] text-ink-soft">Nearest MRT: {contact.nearestMrt}</p>
+            <a
+              href={contact.mapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-2 inline-block text-[15px] font-semibold text-brand underline underline-offset-4 hover:text-brand-deep"
+            >
+              Get directions
+            </a>
+          </div>
+          <div>
+            <h2 className="font-sans text-[14px] font-semibold text-ink-soft">Opening hours</h2>
+            <dl className="mt-2 grid grid-cols-[auto_1fr] gap-x-5 gap-y-0.5 text-[15px]">
+              {contact.hours.map(({ day, time }) => (
+                <div key={day} className="contents">
+                  <dt className="text-ink-soft">{day}</dt>
+                  <dd className="text-ink">{time}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </div>
       </div>
-
-      <h1 className="ed-display mt-12 max-w-[16ch] text-[clamp(2.4rem,6vw,4.5rem)] text-ink sm:mt-16">
-        Our website is under maintenance
-      </h1>
-      <p className="mt-6 max-w-[42ch] text-[18px] leading-relaxed text-ink-soft">
-        We’re updating things and will be back soon. For more information, please
-        contact us on WhatsApp.
-      </p>
-
-      <a
-        href={buildWhatsAppUrl()}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="mt-10 inline-flex min-h-14 items-center gap-3 rounded-full bg-[#1f9e55] px-7 text-[18px] font-semibold text-white transition-colors duration-300 hover:bg-[#188a49] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1f9e55]"
-      >
-        <WhatsAppIcon className="size-6" />
-        <span>
-          <span className="sr-only">WhatsApp us on </span>
-          {phoneDisplay}
-        </span>
-      </a>
-
-      <p className="mt-14 text-[14px] text-ink-soft">
-        {primary.name}, in collaboration with {partner.name}
-        <br />
-        {siteConfig.contact.address}
-      </p>
     </main>
   );
 }
