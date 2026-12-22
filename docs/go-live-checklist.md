@@ -11,6 +11,7 @@ Nothing here is needed for local dev or staging previews. Do it when the site is
 | `ENQUIRY_TO` | *(optional)* comma-separated inboxes; defaults to `SMTP_USER` | — |
 | `NEXT_PUBLIC_GTM_ID` | `GTM-N47FNTHJ` | No GA4 / GTM tracking at all |
 | `NEXT_PUBLIC_META_PIXEL_ID` | `919502757264573` | No Meta Pixel (ads lose conversion data) |
+| `MAINTENANCE_MODE` | `off` | Every page shows the "under maintenance, WhatsApp us" page (on by default; see `src/proxy.ts`) |
 
 - `NEXT_PUBLIC_*` values are baked in at **build** time: set them, then redeploy.
 - Set the two tracking IDs on **production only**, so staging traffic and test enquiries stay out of the real analytics.
@@ -21,6 +22,7 @@ Nothing here is needed for local dev or staging previews. Do it when the site is
 - [ ] `ENQUIRY_TO` set (only if someone other than admin@ should receive enquiries)
 - [ ] `NEXT_PUBLIC_GTM_ID` set (production only)
 - [ ] `NEXT_PUBLIC_META_PIXEL_ID` set (production only)
+- [ ] `MAINTENANCE_MODE=off` set (the site is hidden behind the maintenance page until this is done)
 - [ ] Redeployed after setting them
 
 ### Getting the SMTP App Password
