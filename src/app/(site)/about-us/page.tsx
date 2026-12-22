@@ -1,15 +1,17 @@
 import type { Metadata } from "next";
-import { redirect } from "next/navigation";
+import { AboutPage } from "@/components/editorial/about-page";
+import { PageTransition } from "@/components/editorial/page-transition";
 import { logInfo } from "@/lib/logger";
+import { aboutSeo, pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "About Us",
-  description:
-    "Learn about Speech Academy Asia Upper Thomson and our collaboration with M & A Education.",
-};
+export const metadata: Metadata = pageMetadata(aboutSeo, "/about-us");
 
-/** Temporarily paused — redirect home until the page ships again. */
-export default function AboutUsPage() {
-  logInfo("about-us.redirect", { to: "/" });
-  redirect("/");
+export default function Page() {
+  logInfo("about-us.view", {});
+
+  return (
+    <PageTransition>
+      <AboutPage />
+    </PageTransition>
+  );
 }

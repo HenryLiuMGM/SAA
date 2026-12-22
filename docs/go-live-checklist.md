@@ -37,7 +37,7 @@ If the App Passwords page says it's unavailable, the Google Workspace admin must
 - [ ] Submit a test enquiry on the live site → email arrives in the `ENQUIRY_TO` inbox, and "Reply on WhatsApp" / Reply-To work
 - [ ] GTM Preview mode: `generate_lead` fires on enquiry success, `whatsapp_click` on any WhatsApp link
 - [ ] Meta Pixel Helper (Chrome extension): `PageView`, `Lead`, `Contact` fire, each **once**
-- [ ] Old Webflow URLs redirect (`/home`, `/free-trial-class`, `/admissions`, `/holiday-workshops`, `/academics`, …), see `next.config.ts`
+- [ ] Old Webflow URLs redirect (`/home`, `/admissions`, `/holiday-workshops`, `/academics`, …), see `next.config.ts`. `/free-trial-class` is a real page here, so check it loads and its form sends
 
 ## 3. Analytics setup (GTM / GA4)
 

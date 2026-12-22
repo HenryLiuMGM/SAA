@@ -1,15 +1,17 @@
 import type { Metadata } from "next";
-import { redirect } from "next/navigation";
+import { ContactPage } from "@/components/editorial/contact-page";
+import { PageTransition } from "@/components/editorial/page-transition";
 import { logInfo } from "@/lib/logger";
+import { contactSeo, pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Contact Us",
-  description:
-    "Speak with the team at Speech Academy Asia Upper Thomson and M & A Education about programme options, availability or visiting our centre.",
-};
+export const metadata: Metadata = pageMetadata(contactSeo, "/contact-us");
 
-/** Temporarily paused — redirect home until the page ships again. */
 export default function ContactUsPage() {
-  logInfo("contact-us.redirect", { to: "/" });
-  redirect("/");
+  logInfo("contact-us.view", {});
+
+  return (
+    <PageTransition>
+      <ContactPage />
+    </PageTransition>
+  );
 }

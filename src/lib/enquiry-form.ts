@@ -15,7 +15,7 @@ export const learnerStageOptions = [
 ] as const;
 export type LearnerStage = (typeof learnerStageOptions)[number];
 
-export type EnquirySource = "contact-us" | "getting-started" | "homepage";
+export type EnquirySource = "contact-us" | "free-trial-class" | "getting-started" | "homepage";
 
 export type EnquiryFormValues = {
   enquirerName: string;
@@ -71,6 +71,7 @@ function isLearnerStage(value: string): value is LearnerStage {
 function isEnquirySource(value: string): value is EnquirySource {
   return (
     value === "contact-us" ||
+    value === "free-trial-class" ||
     value === "getting-started" ||
     value === "homepage"
   );

@@ -1,8 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { useActionState, useEffect, useMemo } from "react";
+import { useActionState, useEffect, useMemo, useRef } from "react";
 import { submitEnquiry } from "@/app/actions/enquiry";
+import { Sparkle } from "@/components/editorial/icons";
+import { getLenis } from "@/components/editorial/motion-runtime";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -30,6 +32,10 @@ type EnquiryFormProps = {
   className?: string;
   title?: string;
   description?: string;
+  submitLabel?: string;
+  successTitle?: string;
+  /** Prefilled WhatsApp text, when the default enquiry wording doesn't fit. */
+  whatsappMessage?: string;
   /** Brand-red panel: white copy, light fields, onBrand buttons */
   tone?: "default" | "brand";
 };
@@ -40,6 +46,9 @@ export function EnquiryForm({
   className,
   title = "Send an enquiry",
   description = "Share a little about the learner and how we can reach you. A child’s full name is not required for an initial enquiry.",
+  submitLabel = "Send enquiry",
+  successTitle = "Enquiry received",
+  whatsappMessage,
   tone = "default",
 }: EnquiryFormProps) {
   const isBrand = tone === "brand";
@@ -48,8 +57,8 @@ export function EnquiryForm({
     enquiryInitialState,
   );
 
-  // React doesn't re-apply a <select>'s defaultValue on update, so the selects
-  // below are keyed on these values to remount with the right default.
+  // Select only reads defaultValue when it mounts, so the ones below are keyed
+  // on these values to remount with the right default.
   const submitted = state.status === "error" ? state.values : undefined;
 
   // Each successful submission returns a new state object, so this fires once per lead.
@@ -58,6 +67,19 @@ export function EnquiryForm({
       trackLead({ source, programme: state.programme });
     }
   }, [state, source]);
+
+  // On phones the first invalid field is usually above the fold by the time
+  // the button is pressed, so take the visitor (and the keyboard) back to it.
+  const formRef = useRef<HTMLFormElement>(null);
+  useEffect(() => {
+    if (state.status !== "error" || !state.fieldErrors) return;
+    const field = formRef.current?.querySelector<HTMLElement>('[aria-invalid="true"]');
+    if (!field) return;
+    field.focus({ preventScroll: true });
+    const lenis = getLenis();
+    if (lenis) lenis.scrollTo(field, { offset: -window.innerHeight * 0.25, duration: 0.9 });
+    else field.scrollIntoView({ block: "center" });
+  }, [state]);
 
   const defaultProgramme = useMemo(() => {
     try {
@@ -70,6 +92,7 @@ export function EnquiryForm({
 
   const whatsappHref = useMemo(() => {
     try {
+      if (whatsappMessage) return buildWhatsAppUrl({ message: whatsappMessage });
       return buildWhatsAppUrl({
         programme:
           state.status === "success"
@@ -80,7 +103,7 @@ export function EnquiryForm({
       logError("EnquiryForm.buildWhatsAppUrl", error, { programme });
       return "https://wa.me/6580167159";
     }
-  }, [programme, state.programme, state.status]);
+  }, [programme, state.programme, state.status, whatsappMessage]);
 
   const fieldClass = isBrand
     ? "border-white/25 bg-white text-foreground placeholder:text-muted-foreground"
@@ -96,22 +119,28 @@ export function EnquiryForm({
     return (
       <div
         className={cn(
-          "rounded-xl border p-6 sm:p-8",
+          "rounded-[28px] border p-6 sm:p-10",
           isBrand
             ? "border-white/20 bg-brand"
-            : "border-border bg-background",
+            : "border-line bg-white shadow-[0_40px_90px_-50px_rgba(42,31,34,0.4)]",
           className,
         )}
         role="status"
         aria-live="polite"
       >
+        <span
+          aria-hidden
+          className="mb-6 inline-flex size-14 items-center justify-center rounded-full bg-blush text-brand animate-in zoom-in-50 spin-in-12 duration-700"
+        >
+          <Sparkle className="size-7" />
+        </span>
         <h2
           className={cn(
-            "mb-3 font-heading text-[25px] font-semibold leading-[1.22] tracking-[-0.04em]",
+            "mb-3 font-display text-[clamp(1.75rem,3vw,2.25rem)] font-normal leading-[1.1] tracking-[-0.025em]",
             headingClass,
           )}
         >
-          Enquiry received
+          {successTitle}
         </h2>
         <p className={cn("mb-6 text-sm leading-relaxed", helperClass)}>
           {state.message}
@@ -139,11 +168,11 @@ export function EnquiryForm({
           <Button
             render={
               <Link
-                href="/#programmes"
+                href="/our-programmes"
                 onClick={() => {
                   logInfo("EnquiryForm.successProgrammes.click", {
                     source,
-                    href: "/#programmes",
+                    href: "/our-programmes",
                   });
                 }}
               />
@@ -167,28 +196,29 @@ export function EnquiryForm({
   return (
     <div
       className={cn(
-        "rounded-xl border p-6 sm:p-8",
+        "rounded-[28px] border p-6 sm:p-10",
         isBrand
           ? "border-white/20 bg-brand"
-          : "border-border bg-background",
+          : "border-line bg-white shadow-[0_40px_90px_-50px_rgba(42,31,34,0.4)]",
         className,
       )}
     >
       <h2
         className={cn(
-          "mb-2 font-heading text-[25px] font-semibold leading-[1.22] tracking-[-0.04em]",
+          "mb-3 font-display text-[clamp(1.75rem,3vw,2.25rem)] font-normal leading-[1.1] tracking-[-0.025em]",
           headingClass,
         )}
       >
         {title}
       </h2>
-      <p className={cn("mb-6 text-sm leading-relaxed", helperClass)}>
+      <p className={cn("mb-8 text-[15px] leading-relaxed", helperClass)}>
         {description}
       </p>
 
       <form
+        ref={formRef}
         action={formAction}
-        className="space-y-4"
+        className="space-y-5"
         noValidate
         onSubmit={() => {
           logInfo("EnquiryForm.submit_attempt", {
@@ -254,15 +284,10 @@ export function EnquiryForm({
               name="contactMethod"
               required
               defaultValue={submitted?.contactMethod ?? "WhatsApp"}
+              options={contactMethodOptions}
               className={fieldClass}
               aria-invalid={Boolean(state.fieldErrors?.contactMethod)}
-            >
-              {contactMethodOptions.map((option) => (
-                <option key={option} value={option}>
-                  {option}
-                </option>
-              ))}
-            </Select>
+            />
             {state.fieldErrors?.contactMethod ? (
               <p
                 className={cn(
@@ -318,18 +343,10 @@ export function EnquiryForm({
             name="learnerStage"
             required
             defaultValue={submitted?.learnerStage ?? ""}
+            options={learnerStageOptions}
             className={fieldClass}
             aria-invalid={Boolean(state.fieldErrors?.learnerStage)}
-          >
-            <option value="" disabled>
-              Select an option
-            </option>
-            {learnerStageOptions.map((option) => (
-              <option key={option} value={option}>
-                {option}
-              </option>
-            ))}
-          </Select>
+          />
           {state.fieldErrors?.learnerStage ? (
             <p
               className={cn(
@@ -352,15 +369,10 @@ export function EnquiryForm({
             name="programme"
             required
             defaultValue={submitted?.programme ?? defaultProgramme}
+            options={programmeChoices}
             className={fieldClass}
             aria-invalid={Boolean(state.fieldErrors?.programme)}
-          >
-            {programmeChoices.map((option) => (
-              <option key={option} value={option}>
-                {option}
-              </option>
-            ))}
-          </Select>
+          />
           {state.fieldErrors?.programme ? (
             <p
               className={cn(
@@ -429,7 +441,7 @@ export function EnquiryForm({
             size="lg"
             variant={isBrand ? "onBrand" : "default"}
           >
-            {pending ? "Sending…" : "Send enquiry"}
+            {pending ? "Sending…" : submitLabel}
           </Button>
           <Button
             render={

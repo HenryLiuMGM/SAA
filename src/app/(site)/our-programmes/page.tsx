@@ -1,12 +1,18 @@
 import type { Metadata } from "next";
-import { redirect } from "next/navigation";
+import { PageTransition } from "@/components/editorial/page-transition";
+import { ProgrammesPage } from "@/components/editorial/programmes-page";
 import { logInfo } from "@/lib/logger";
+import { programmes } from "@/lib/programmes";
 import { ourProgrammesSeo, pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata(ourProgrammesSeo, "/our-programmes");
 
-/** Temporarily paused — redirect home until the page ships again. */
 export default function OurProgrammesPage() {
-  logInfo("our-programmes.redirect", { to: "/" });
-  redirect("/");
+  logInfo("our-programmes.view", { programmeCount: programmes.length });
+
+  return (
+    <PageTransition>
+      <ProgrammesPage />
+    </PageTransition>
+  );
 }

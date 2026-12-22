@@ -21,7 +21,7 @@ export function EnquireCta({
   size = "default",
   className,
 }: EnquireCtaProps) {
-  let href = "/#contact";
+  let href = "/contact-us";
 
   try {
     href = buildContactHref({ programme });
