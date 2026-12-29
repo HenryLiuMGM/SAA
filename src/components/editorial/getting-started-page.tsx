@@ -21,8 +21,17 @@ const steps = homepageCopy.gettingStarted.steps.map((step) => ({
 const questions = [
   {
     question: "How do I choose a programme?",
-    answer:
-      "Start with the learner’s age and what you’d like them to work on. For confidence and clear speech, look at our public speaking classes, which start from age 6. For younger children, the Junior Literacy Programme combines phonics with speech and drama. Tell us about the learner’s interests and goals, and our team can explain the options that suit.",
+    answer: (
+      <>
+        Start with the learner’s age and what you’d like them to work on. For confidence and clear speech, look
+        at our public speaking classes, which start from age 6. For younger children, our{" "}
+        <Link href="/programmes/junior-literacy" className="text-brand underline underline-offset-4">
+          speech and drama classes
+        </Link>{" "}
+        include phonics and early reading. Tell us about the learner’s interests and goals, and our team can
+        explain the options that suit.
+      </>
+    ),
   },
   {
     question: "How is the right level decided?",

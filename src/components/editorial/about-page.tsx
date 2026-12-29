@@ -5,7 +5,6 @@ import { Doodle } from "@/components/editorial/doodle";
 import { EdImage } from "@/components/editorial/ed-image";
 import { Lines } from "@/components/editorial/lines";
 import { PageHero } from "@/components/editorial/page-hero";
-import { PortraitPlaceholder } from "@/components/editorial/portrait-placeholder";
 import { Scribble } from "@/components/editorial/scribble";
 import { programmes } from "@/lib/programmes";
 import { siteConfig } from "@/lib/site";
@@ -64,13 +63,19 @@ const principles = [
 
 const founder = { name: "Ming Yang Chan", title: "Founder & Director" };
 
-/** Placeholders until the client sends approved names, roles and portraits. */
-const team = [
-  { tone: "blush", shape: "pebble-arch" },
-  { tone: "brand", shape: "rounded-[32px] rounded-tr-[130px]" },
-  { tone: "stone", shape: "rounded-[32px] rounded-tl-[130px]" },
-  { tone: "blush", shape: "pebble-arch" },
-] as const;
+type TeamMember = { name: string; role: string; image: string };
+
+/**
+ * The "Meet the team" section stays hidden while this is empty. Add each
+ * person once SAA sends their approved name, role and portrait.
+ */
+const team: TeamMember[] = [];
+
+const teamShapes = [
+  "pebble-arch",
+  "rounded-[32px] rounded-tr-[130px]",
+  "rounded-[32px] rounded-tl-[130px]",
+];
 
 export function AboutPage() {
   return (
@@ -132,7 +137,7 @@ export function AboutPage() {
               >
                 <Image
                   src={partner.logoSrc}
-                  alt=""
+                  alt={`${partner.logoAlt} logo`}
                   width={partner.width}
                   height={partner.height}
                   className={`${partner.className} w-auto object-contain`}
@@ -324,48 +329,41 @@ export function AboutPage() {
       </section>
 
       {/* Team */}
-      <section
-        className="ed-container py-24 sm:py-32"
-        aria-labelledby="team-heading"
-      >
-        <div className="mb-12 flex flex-wrap items-end justify-between gap-6 sm:mb-16">
-          <Lines
-            id="team-heading"
-            className="ed-display text-[clamp(2.4rem,5vw,4.5rem)] text-ink"
-            lines={[
-              <>
-                Meet the <Scribble key="s">team</Scribble>
-              </>,
-            ]}
-          />
-          <p
-            className="max-w-sm text-[16px] leading-relaxed text-ink-soft"
-          >
-            The educators who plan the lessons, listen closely and give the feedback.
-          </p>
-        </div>
-        <ul
-          className="grid grid-cols-2 gap-x-4 gap-y-10 lg:grid-cols-4 lg:gap-6"
-        >
-          {team.map((member, index) => (
-            <li key={index}>
-              <PortraitPlaceholder
-                tone={member.tone}
-                className={`${member.shape} aspect-[4/5]`}
-              />
-              <h3 className="mt-5 font-display text-[1.4rem] leading-[1.15] text-ink">
-                Educator’s name
-              </h3>
-              <p className="mt-1 text-[15px] text-ink-soft">
-                Role to be confirmed
-              </p>
-            </li>
-          ))}
-        </ul>
-      </section>
+      {team.length > 0 ? (
+        <section className="ed-container pt-24 sm:pt-32" aria-labelledby="team-heading">
+          <div className="mb-12 flex flex-wrap items-end justify-between gap-6 sm:mb-16">
+            <Lines
+              id="team-heading"
+              className="ed-display text-[clamp(2.4rem,5vw,4.5rem)] text-ink"
+              lines={[
+                <>
+                  Meet the <Scribble key="s">team</Scribble>
+                </>,
+              ]}
+            />
+            <p className="max-w-sm text-[16px] leading-relaxed text-ink-soft">
+              The educators who plan the lessons, listen closely and give the feedback.
+            </p>
+          </div>
+          <ul className="grid grid-cols-2 gap-x-4 gap-y-10 lg:grid-cols-4 lg:gap-6">
+            {team.map((member, index) => (
+              <li key={member.name}>
+                <EdImage
+                  src={member.image}
+                  alt={`${member.name}, ${member.role}`}
+                  sizes="(min-width: 1024px) 25vw, 50vw"
+                  className={`${teamShapes[index % teamShapes.length]} aspect-[4/5]`}
+                />
+                <h3 className="mt-5 font-display text-[1.4rem] leading-[1.15] text-ink">{member.name}</h3>
+                <p className="mt-1 text-[15px] text-ink-soft">{member.role}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
 
       {/* Centre */}
-      <section className="ed-container pb-8" aria-labelledby="centre-heading">
+      <section className="ed-container pt-24 pb-8 sm:pt-32" aria-labelledby="centre-heading">
         <div className="mb-10 flex flex-wrap items-end justify-between gap-6 sm:mb-14">
           <Lines
             id="centre-heading"

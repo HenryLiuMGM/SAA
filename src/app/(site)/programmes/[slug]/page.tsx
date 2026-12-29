@@ -9,7 +9,7 @@ import {
   programmes,
 } from "@/lib/programmes";
 import { pageMetadata, programmeSeo } from "@/lib/seo";
-import { courseJsonLd } from "@/lib/structured-data";
+import { courseJsonLd, programmeBreadcrumbJsonLd } from "@/lib/structured-data";
 
 type ProgrammePageProps = {
   params: Promise<{ slug: string }>;
@@ -57,6 +57,7 @@ export default async function ProgrammePage({ params }: ProgrammePageProps) {
   return (
     <>
       <JsonLd data={courseJsonLd(programme)} />
+      <JsonLd data={programmeBreadcrumbJsonLd(programme)} />
       <PageTransition>
         <ProgrammeDetail programme={programme} />
       </PageTransition>

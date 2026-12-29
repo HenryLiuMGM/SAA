@@ -4,8 +4,8 @@
  * Validate changes with https://search.google.com/test/rich-results
  */
 
-import type { ProgrammeRecord } from "@/lib/programmes";
-import { programmeSeo } from "@/lib/seo";
+import { programmeCategories, programmes, type ProgrammeRecord } from "@/lib/programmes";
+import { programmeSeo, SITE_NAME } from "@/lib/seo";
 import { siteConfig } from "@/lib/site";
 
 const ORG_ID = `${siteConfig.url}/#organization`;
@@ -50,7 +50,7 @@ export function organizationJsonLd() {
     url: siteConfig.url,
     logo: `${siteConfig.url}${siteConfig.brands.primary.logoSrc}`,
     image: `${siteConfig.url}/images/site/vibrant-journey-left.webp`,
-    description: siteConfig.collaboration,
+    description: siteConfig.description,
     telephone: contact.phoneDisplay,
     email: contact.email,
     address: postalAddress,
@@ -94,6 +94,49 @@ export function courseJsonLd(programme: ProgrammeRecord) {
         address: postalAddress,
       },
     },
+  };
+}
+
+/** Homepage only: tells Google which site name to show in search. */
+export function webSiteJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: SITE_NAME,
+    alternateName: "SAA Upper Thomson",
+    url: `${siteConfig.url}/`,
+  };
+}
+
+/** Our Programmes: the summary list behind Google's course list result. */
+export function courseListJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    itemListElement: programmes.map((programme, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      url: `${siteConfig.url}/programmes/${programme.slug}`,
+    })),
+  };
+}
+
+/** Mirrors the breadcrumb shown at the top of each programme page. */
+export function programmeBreadcrumbJsonLd(programme: ProgrammeRecord) {
+  const category = programmeCategories.find((item) => item.id === programme.categoryId);
+  const trail = [
+    { name: "Programmes", item: `${siteConfig.url}/our-programmes` },
+    ...(category ? [{ name: category.title, item: `${siteConfig.url}${category.href}` }] : []),
+    { name: programme.title },
+  ];
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: trail.map((crumb, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      ...crumb,
+    })),
   };
 }
 

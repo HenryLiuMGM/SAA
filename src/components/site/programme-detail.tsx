@@ -3,6 +3,7 @@ import Link from "next/link";
 import type { CSSProperties } from "react";
 import { CtaBand } from "@/components/editorial/blocks";
 import { EdImage } from "@/components/editorial/ed-image";
+import { Faq } from "@/components/editorial/faq";
 import { ArrowRight } from "@/components/editorial/icons";
 import { Journey } from "@/components/editorial/journey";
 import { Lines } from "@/components/editorial/lines";
@@ -12,6 +13,7 @@ import { Button } from "@/components/ui/button";
 import { frameShapes, getProgrammePhoto } from "@/lib/editorial-content";
 import { buildWhatsAppUrl } from "@/lib/enquiry";
 import { homepageCopy } from "@/lib/homepage";
+import { getProgrammeExtras, hasFreeTrial } from "@/lib/programme-extras";
 import {
   getProgrammesByCategory,
   isOutcomeGroup,
@@ -49,6 +51,7 @@ export function ProgrammeDetail({ programme }: ProgrammeDetailProps) {
   const category = programmeCategories.find((item) => item.id === programme.categoryId);
   const categoryIndex = programmeCategories.findIndex((item) => item.id === programme.categoryId);
   const photo = getProgrammePhoto(programme);
+  const { sections = [], faqs = [] } = getProgrammeExtras(programme.slug);
   const related = getProgrammesByCategory(programme.categoryId)
     .filter((item) => item.slug !== programme.slug)
     .slice(0, 3);
@@ -82,6 +85,10 @@ export function ProgrammeDetail({ programme }: ProgrammeDetailProps) {
                 {category?.title ?? "Our Programmes"}
               </Link>
             </li>
+            <li aria-hidden>/</li>
+            <li aria-current="page" className="text-ink">
+              {programme.title}
+            </li>
           </ol>
         </nav>
       </div>
@@ -113,21 +120,37 @@ export function ProgrammeDetail({ programme }: ProgrammeDetailProps) {
             className="hero-fade mt-10 flex flex-wrap gap-3"
             style={{ "--d": "520ms" } as CSSProperties}
           >
-            <EnquireCta programme={programme.title} label="Enquire about this programme" size="lg" />
-            <Button
-              render={
-                <a
-                  href={buildWhatsAppUrl({ programme: programme.title })}
-                  target="_blank"
-                  rel="noopener noreferrer"
+            {hasFreeTrial(programme.slug) ? (
+              <>
+                <Button render={<Link href="/free-trial-class" />} nativeButton={false} size="lg">
+                  Book a free trial
+                </Button>
+                <EnquireCta
+                  programme={programme.title}
+                  label="Enquire about this programme"
+                  variant="outline"
+                  size="lg"
                 />
-              }
-              nativeButton={false}
-              variant="outline"
-              size="lg"
-            >
-              WhatsApp us
-            </Button>
+              </>
+            ) : (
+              <>
+                <EnquireCta programme={programme.title} label="Enquire about this programme" size="lg" />
+                <Button
+                  render={
+                    <a
+                      href={buildWhatsAppUrl({ programme: programme.title })}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    />
+                  }
+                  nativeButton={false}
+                  variant="outline"
+                  size="lg"
+                >
+                  WhatsApp us
+                </Button>
+              </>
+            )}
           </div>
         </div>
 
@@ -165,6 +188,33 @@ export function ProgrammeDetail({ programme }: ProgrammeDetailProps) {
               <p>{programme.whoItSuits}</p>
             </div>
           </section>
+
+          {sections.map((section) => (
+            <section key={section.id} aria-labelledby={`${section.id}-heading`}>
+              <SectionHeading id={`${section.id}-heading`}>{section.heading}</SectionHeading>
+              <div className="grid gap-5 text-[17px] leading-[1.75] text-ink-soft">
+                {section.paragraphs.map((paragraph) => (
+                  <p key={paragraph}>{paragraph}</p>
+                ))}
+              </div>
+              {section.facts?.map((group) => (
+                <div key={group.title} className="mt-10">
+                  <h3 className="mb-2 font-display text-[1.5rem] leading-[1.15] text-ink">{group.title}</h3>
+                  <dl className="divide-y divide-ink/10">
+                    {group.rows.map(({ label, value }) => (
+                      <div key={label} className="grid gap-1 py-4 sm:grid-cols-[160px_1fr] sm:gap-6">
+                        <dt className="text-[16px] font-semibold text-ink">{label}</dt>
+                        <dd className="text-[16px] leading-relaxed text-ink-soft">{value}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                </div>
+              ))}
+              {section.note ? (
+                <p className="mt-6 text-[14px] leading-relaxed text-ink-soft">{section.note}</p>
+              ) : null}
+            </section>
+          ))}
 
           <section aria-labelledby="learning-heading">
             <SectionHeading id="learning-heading">Key learning areas</SectionHeading>
@@ -235,6 +285,13 @@ export function ProgrammeDetail({ programme }: ProgrammeDetailProps) {
               <BulletList items={programme.outcomes} />
             )}
           </section>
+
+          {faqs.length ? (
+            <section aria-labelledby="faq-heading">
+              <SectionHeading id="faq-heading">Questions parents ask</SectionHeading>
+              <Faq items={faqs} />
+            </section>
+          ) : null}
         </div>
 
         <aside className="lg:sticky lg:top-[calc(var(--header-h)+32px)] lg:self-start" aria-labelledby="facts-heading">

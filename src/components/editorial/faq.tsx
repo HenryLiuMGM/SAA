@@ -1,9 +1,9 @@
 "use client";
 
-import { useId, useState } from "react";
+import { useId, useState, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
-export type FaqItem = { question: string; answer: string };
+export type FaqItem = { question: string; answer: ReactNode };
 
 /** Our own accordion: one answer open at a time, the first open to begin with. */
 export function Faq({ items }: { items: FaqItem[] }) {

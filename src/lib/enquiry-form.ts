@@ -46,6 +46,8 @@ export type EnquiryActionState = {
    * defaultValues so that reset restores the input instead of wiping it.
    */
   values?: EnquirySubmittedValues;
+  /** True only when the enquiry email was sent; conversion tracking relies on it. */
+  delivered?: boolean;
   /** Echo submitted programme for WhatsApp follow-up after success */
   programme?: string;
 };
