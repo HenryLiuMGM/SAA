@@ -15,6 +15,7 @@ Nothing here is needed for local dev or staging previews. Do it when the site is
 
 - `NEXT_PUBLIC_*` values are baked in at **build** time: set them, then redeploy.
 - Set the two tracking IDs on **production only**, so staging traffic and test enquiries stay out of the real analytics.
+- **Staging only:** set `STAGING_PASSWORD` (one shared password for everyone) and `MAINTENANCE_MODE=off`, then restart. Never set `STAGING_PASSWORD` in production: it puts the login in front of the live site.
 - `SMTP_*` can also go on staging if you want to test real delivery there.
 
 - [ ] `SMTP_USER` set
