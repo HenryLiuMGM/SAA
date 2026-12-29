@@ -2,8 +2,10 @@ import type { Metadata } from "next";
 import { HomePage as HomeEditorial } from "@/components/editorial/home-page";
 import { PageTransition } from "@/components/editorial/page-transition";
 import { programmeCategories } from "@/lib/homepage";
+import { JsonLd } from "@/components/site/json-ld";
 import { logInfo } from "@/lib/logger";
 import { homeSeo, pageMetadata } from "@/lib/seo";
+import { webSiteJsonLd } from "@/lib/structured-data";
 
 export const metadata: Metadata = pageMetadata(homeSeo, "/");
 
@@ -14,8 +16,11 @@ export default function HomePage() {
   });
 
   return (
-    <PageTransition>
-      <HomeEditorial />
-    </PageTransition>
+    <>
+      <JsonLd data={webSiteJsonLd()} />
+      <PageTransition>
+        <HomeEditorial />
+      </PageTransition>
+    </>
   );
 }

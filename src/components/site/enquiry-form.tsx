@@ -61,9 +61,10 @@ export function EnquiryForm({
   // on these values to remount with the right default.
   const submitted = state.status === "error" ? state.values : undefined;
 
-  // Each successful submission returns a new state object, so this fires once per lead.
+  // Each submission returns a new state object, so this fires once per lead. Spam-trap
+  // submissions also look successful, but aren't delivered and must not count.
   useEffect(() => {
-    if (state.status === "success") {
+    if (state.delivered) {
       trackLead({ source, programme: state.programme });
     }
   }, [state, source]);

@@ -25,6 +25,9 @@ export const siteConfig = {
   },
   collaboration:
     "Speech Academy Asia Upper Thomson, in collaboration with M & A Education.",
+  /** Business description used in structured data. */
+  description:
+    "Speech Academy Asia Upper Thomson is a learning centre at 215H Upper Thomson Road, Singapore. It teaches public speaking in English and Chinese, speech and drama with phonics, PSLE and secondary English oral, academic coaching and future skills, for learners from 18 months to adulthood, in collaboration with M & A Education.",
   contact: {
     /** Digits only for wa.me / api.whatsapp.com — from live site */
     whatsappE164: "6580167159",
@@ -63,7 +66,7 @@ export const siteConfig = {
   social: [
     {
       label: "Facebook",
-      href: "https://www.facebook.com/share/1C15Zk42ER/?mibextid=wwXIfr",
+      href: "https://www.facebook.com/speechacademyasiaupperthomson",
     },
     {
       label: "Instagram",
@@ -127,6 +130,7 @@ export const footerLinkGroups = [
     links: [
       { label: "Public Speaking (Ages 7–12)", href: "/programmes/public-speaking-english-intermediate" },
       { label: "Public Speaking (Ages 13–16)", href: "/programmes/public-speaking-english-advanced" },
+      { label: "Confidence-Building Classes", href: "/confidence-building-programme" },
       { label: "Chinese Public Speaking", href: "/programmes/public-speaking-chinese" },
       { label: "PSLE & Secondary English Oral", href: "/programmes/psle-secondary-english-oral" },
       { label: "Academic Enrichment", href: "/programmes/academic-enrichment-subject-coaching" },

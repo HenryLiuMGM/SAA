@@ -21,7 +21,6 @@ const nextConfig: NextConfig = {
         destination: "/programmes/public-speaking-english-intermediate",
         permanent: true,
       },
-      { source: "/confidence-building-programme", destination: "/our-programmes", permanent: false },
       { source: "/holiday-workshops", destination: "/#programmes", permanent: false },
       { source: "/year-end-holiday-adventures-2026", destination: "/#programmes", permanent: false },
     ];

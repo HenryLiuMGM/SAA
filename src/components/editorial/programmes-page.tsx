@@ -33,8 +33,11 @@ export function ProgrammesPage() {
             className="ed-body hero-fade mt-8 text-[18px] leading-relaxed"
             style={{ "--d": "500ms" } as CSSProperties}
           >
-            Find enrichment classes for every stage: early literacy with speech and drama, public speaking
-            courses for kids and teens, PSLE oral coaching and future skills. Choose from programmes by
+            Find enrichment classes for every stage: {" "}
+            <Link href="/programmes/junior-literacy" className="text-brand underline underline-offset-4">
+              speech and drama classes
+            </Link>{" "}
+            with phonics for young children, public speaking courses for kids and teens, PSLE oral coaching and future skills. Choose from programmes by
             Speech Academy Asia Upper Thomson and M &amp; A Education.
           </p>
           <p
@@ -44,10 +47,10 @@ export function ProgrammesPage() {
             {programmes.length} programmes across {programmeCategories.length} pathways
           </p>
         </div>
-        <div className="relative hidden h-[460px] lg:block" aria-hidden>
+        <div className="relative hidden h-[460px] lg:block">
           <EdImage
             src="/images/site/vibrant-journey-left.webp"
-            alt=""
+            alt="An educator listening alongside his students"
             // Desktop only; the 1px fallback keeps phones on the smallest file.
             sizes="(min-width: 1024px) 30vw, 1px"
             eager
@@ -56,7 +59,7 @@ export function ProgrammesPage() {
           />
           <EdImage
             src="/images/site/discover-our-story-3.webp"
-            alt=""
+            alt="A row of smiling learners waiting for their turn"
             sizes="(min-width: 1024px) 20vw, 1px"
             className="pebble-arch absolute bottom-0 left-0 h-[250px] w-[44%] border-[6px] border-white"
             delay={420}

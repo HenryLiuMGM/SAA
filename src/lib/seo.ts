@@ -5,13 +5,22 @@
  *
  * Rules: title ≤ 60 characters, description 120–160 characters, every page
  * names Upper Thomson. Wording deliberately avoids claims that aren't
- * confirmed yet (group size, prices; see Phase 1 item 1.9). The free trial is
- * mentioned only on /free-trial-class, as advertised on the live site.
+ * confirmed yet (group size, prices; see Phase 1 item 1.9).
  */
 
 import type { Metadata } from "next";
 
-type PageSeo = { title: string; description: string };
+type ShareImage = { url: string; width: number; height: number; alt: string };
+
+/** `image` is the link-preview picture; pages without one use SHARE_IMAGE. */
+type PageSeo = { title: string; description: string; image?: ShareImage };
+
+const shareImage = (name: string, alt: string): ShareImage => ({
+  url: `/images/share/${name}.jpg`,
+  width: 1200,
+  height: 630,
+  alt,
+});
 
 /** Brand suffix used by the root layout's title template. */
 export const SITE_NAME = "Speech Academy Asia Upper Thomson";
@@ -36,6 +45,7 @@ export const ourProgrammesSeo: PageSeo = {
   title: "Enrichment Classes & PSLE Oral Prep | Upper Thomson",
   description:
     "Public speaking, English and Chinese enrichment, PSLE oral coaching, subject coaching and leadership programmes for kids at Upper Thomson. Enquire today.",
+  image: shareImage("our-programmes", "An educator listening alongside his students"),
 };
 
 /** /contact-us (enquiry form, centre details and map). */
@@ -57,6 +67,15 @@ export const freeTrialSeo: PageSeo = {
   title: "Free Public Speaking Trial Class for Kids | Upper Thomson",
   description:
     "Book a free public speaking trial class at Speech Academy Asia Upper Thomson. Meet our teachers, get a level assessment, then choose the right programme.",
+  image: shareImage("free-trial", "Two learners practising a conversation"),
+};
+
+/** Old Webflow page, back as a real page (SEO audit, Dec 2026). */
+export const confidenceSeo: PageSeo = {
+  title: "Confidence-Building Classes for Kids | Upper Thomson",
+  description:
+    "Confidence-building classes for kids aged 6–16 at Upper Thomson. Children practise storytelling, role-play and short talks, with feedback every step.",
+  image: shareImage("confidence", "A learner writing on the whiteboard in front of the class"),
 };
 
 /** Webflow "/the-inside-story" row. */
@@ -71,6 +90,7 @@ export const aboutSeo: PageSeo = {
   title: `About Us | ${SITE_NAME}`,
   description:
     "Get to know Speech Academy Asia Upper Thomson and our collaboration with M & A Education: communication, early learning, academics and future skills.",
+  image: shareImage("about", "The Speech Academy Asia centre at 215H Upper Thomson Road"),
 };
 
 /** Webflow "/through-our-lens" row. */
@@ -104,6 +124,7 @@ export const programmeSeo: Record<string, ProgrammeSeo> = {
     title: "Speech and Drama & Phonics for Ages 2–6 | Upper Thomson",
     description:
       "Speech and drama with phonics for children aged 2–6: stories, role-play, movement and early reading in our Junior Literacy Programme at Upper Thomson.",
+    image: shareImage("junior-literacy", "A row of smiling learners"),
     h1: "Junior Literacy: Speech and Drama with Phonics for Ages 2–6",
   },
   "p1-preparatory": {
@@ -121,6 +142,7 @@ export const programmeSeo: Record<string, ProgrammeSeo> = {
     title: "Public Speaking Classes for Kids (Ages 7–12) | Upper Thomson",
     description:
       "Public speaking classes for kids aged 7–12 at Upper Thomson: structured speeches, voice projection, storytelling and impromptu speaking. Enquire today.",
+    image: shareImage("public-speaking", "A learner presenting to classmates around the room"),
     h1: "Public Speaking Classes for Kids Aged 7–12 in Upper Thomson",
   },
   "public-speaking-english-advanced": {
@@ -150,6 +172,7 @@ export const programmeSeo: Record<string, ProgrammeSeo> = {
     title: "PSLE & Secondary English Oral Coaching | Upper Thomson",
     description:
       "PSLE and Secondary English oral coaching for ages 9–16 at Upper Thomson: response planning, simulated oral tasks and feedback. Enquire today.",
+    image: shareImage("psle-oral", "Three learners listening during a class discussion"),
   },
   "dsa-coaching-primary": {
     title: "DSA Interview Coaching for Primary 5–6 | Upper Thomson",
@@ -189,7 +212,10 @@ export const programmeSeo: Record<string, ProgrammeSeo> = {
  * page's `openGraph` replaces the layout's rather than merging, so the shared
  * fields (including the share image) are repeated here.
  */
-export function pageMetadata({ title, description }: PageSeo, path: string): Metadata {
+export function pageMetadata(
+  { title, description, image = SHARE_IMAGE }: PageSeo,
+  path: string,
+): Metadata {
   return {
     title: { absolute: title },
     description,
@@ -201,8 +227,8 @@ export function pageMetadata({ title, description }: PageSeo, path: string): Met
       siteName: SITE_NAME,
       locale: "en_SG",
       type: "website",
-      images: [SHARE_IMAGE],
+      images: [image],
     },
-    twitter: { card: "summary_large_image", title, description, images: [SHARE_IMAGE] },
+    twitter: { card: "summary_large_image", title, description, images: [image] },
   };
 }

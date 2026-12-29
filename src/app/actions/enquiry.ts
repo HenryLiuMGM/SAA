@@ -77,6 +77,7 @@ export async function submitEnquiry(
 
     return {
       status: "success",
+      delivered: true,
       message:
         "Thank you. We have received your enquiry. Our team will be in touch. You can also continue on WhatsApp if you prefer.",
       programme: lead.programme,

@@ -23,7 +23,7 @@ const approachRows = [
     },
     shape: "pebble-a",
     doodle: { variant: "speech", className: "-top-3 right-0 w-20 lg:-right-4 lg:top-4 lg:w-32" },
-    link: { label: "See all programmes", href: "/our-programmes" },
+    link: { label: "Confidence-building classes", href: "/confidence-building-programme" },
     lines: [
       "Confidence comes",
       <>
@@ -156,8 +156,11 @@ export function HomePage() {
           </div>
           <div className="max-w-sm">
             <p className="mb-5 text-[16px] leading-relaxed text-ink-soft">
-              From phonics and drama to debate, PSLE oral and marketing, every programme is here,
-              grouped by pathway with ages beside each one.
+              From phonics and{" "}
+              <Link href="/programmes/junior-literacy" className="text-brand underline underline-offset-4">
+                speech and drama classes
+              </Link>{" "}
+              to debate, PSLE oral and marketing, every programme is here, grouped by pathway with ages beside each one.
             </p>
             <Link href="/our-programmes" className="ed-link">
               Compare in detail

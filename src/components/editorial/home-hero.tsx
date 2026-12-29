@@ -2,10 +2,9 @@ import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import { Doodle } from "@/components/editorial/doodle";
-import { ArrowRight, Sparkle } from "@/components/editorial/icons";
+import { Sparkle } from "@/components/editorial/icons";
 import { Lines } from "@/components/editorial/lines";
 import { Scribble } from "@/components/editorial/scribble";
-import { EnquireCta } from "@/components/site/enquire-cta";
 import { Button } from "@/components/ui/button";
 import { programmeCategories, programmes } from "@/lib/programmes";
 
@@ -53,20 +52,22 @@ export function HomeHero() {
           </p>
           <div className="hero-actions hero-fade flex flex-wrap items-center gap-2.5 sm:gap-3" style={delay(600)}>
             <Button
-              render={<Link href="/our-programmes" />}
+              render={<Link href="/free-trial-class" />}
               nativeButton={false}
               size="lg"
               className="max-sm:h-13 max-sm:px-5"
             >
-              Explore programmes
-              <ArrowRight className="max-sm:hidden" />
+              Book a free trial
             </Button>
-            <EnquireCta
-              label="Book a visit"
+            <Button
+              render={<Link href="/our-programmes" />}
+              nativeButton={false}
               variant="outline"
               size="lg"
               className="max-sm:h-13 max-sm:bg-paper max-sm:px-5"
-            />
+            >
+              See programmes
+            </Button>
           </div>
         </div>
 
