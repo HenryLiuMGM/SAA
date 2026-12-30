@@ -189,6 +189,177 @@ const extras: Record<string, ProgrammeExtras> = {
       },
     ],
   },
+  playgroup: {
+    faqs: [
+      {
+        question: "Does my child need to be talking already?",
+        answer:
+          "No. Toddlers can join before they speak in sentences. Songs, rhymes, stories and play give them plenty of chances to listen and try new words.",
+      },
+      {
+        question: "What happens in a session?",
+        answer:
+          "Short activities that mix guided play, music, movement, art, sensory exploration and story time. Each session is 90 minutes.",
+      },
+      {
+        question: "What can my child join after Playgroup?",
+        answer:
+          "Junior Literacy is for ages 2 to 6. It adds phonics, early reading and speech and drama.",
+      },
+    ],
+  },
+  "p1-preparatory": {
+    faqs: [
+      {
+        question: "When does the programme run?",
+        answer:
+          "From October to December, just before Primary 1 begins. There are 12 lessons, once a week, and each is 90 minutes.",
+      },
+      {
+        question: "Is it only about reading and writing?",
+        answer:
+          "No. Children also practise following instructions, asking for help, organising their materials and working with classmates.",
+      },
+      {
+        question: "What if my child is shy about speaking up?",
+        answer:
+          "This programme suits them. Storytelling, speaking practice and classroom role-play help children get used to answering and joining in.",
+      },
+    ],
+  },
+  "academic-enrichment-subject-coaching": {
+    faqs: [
+      {
+        question: "Which subjects can my child take?",
+        answer:
+          "It depends on their level. English is offered at Primary and Secondary, and General Paper at Junior College. The full list is under “Subjects by stage” on this page.",
+      },
+      {
+        question: "Can my child bring school work to the lesson?",
+        answer:
+          "Yes. Lessons can include relevant school assignments, exam-style questions and revision, alongside teaching and feedback.",
+      },
+      {
+        question: "How often are lessons?",
+        answer:
+          "Once a week, for 90 minutes. You can enrol for 3, 6 or 12 months.",
+      },
+    ],
+  },
+  "dsa-coaching-primary": {
+    faqs: [
+      {
+        question: "Which talent areas can you help with?",
+        answer:
+          "Practice may cover debate, public speaking, English, Malay, Chinese, humanities and leadership. We match it to the categories your target school publishes.",
+      },
+      {
+        question: "What should we bring to the first conversation?",
+        answer:
+          "The names of the schools you are considering and their DSA requirements. Tell us about your child’s talent area and experience too.",
+      },
+      {
+        question: "Does coaching guarantee a DSA place?",
+        answer:
+          "No. Each school sets its own criteria and makes its own decision. Coaching helps your child prepare and explain their strengths clearly.",
+      },
+    ],
+  },
+  "dsa-coaching-secondary": {
+    faqs: [
+      {
+        question: "Who is this coaching for?",
+        answer:
+          "Secondary 3 and 4 students preparing for DSA-JC, the direct admission route to junior college. We have separate coaching for Primary 5 and 6.",
+      },
+      {
+        question: "What does interview practice cover?",
+        answer:
+          "Students practise explaining their achievements, interests and goals. They also answer reflective and unexpected questions, then get feedback.",
+      },
+      {
+        question: "Does coaching guarantee a DSA-JC place?",
+        answer:
+          "No. Each junior college sets its own criteria and makes its own decision. Coaching helps students prepare and present their strengths clearly.",
+      },
+    ],
+  },
+  "trinity-communication-skills": {
+    faqs: [
+      {
+        question: "Which Trinity grade should my child take?",
+        answer:
+          "We coach for Grades 1 to 8 and match the grade to what your child can do now, so you don’t need to choose one before contacting us.",
+      },
+      {
+        question: "What age can my child start?",
+        answer:
+          "Coaching is for learners aged 7 and above.",
+      },
+      {
+        question: "Will my child practise the exam tasks?",
+        answer:
+          "Yes. Sessions include mock exam tasks for the chosen grade, based on the current syllabus, with feedback on what to improve.",
+      },
+    ],
+  },
+  "national-youth-orator-championship": {
+    faqs: [
+      {
+        question: "Can my child join without competition experience?",
+        answer:
+          "Yes. Coaching suits first-time competitors as well as learners who already enjoy the stage.",
+      },
+      {
+        question: "Who can enter the championship?",
+        answer:
+          "Our coaching is for Primary 1 through to tertiary level. Entry rules can change, so check the current eligibility with us before you start.",
+      },
+      {
+        question: "Will you help my child write the speech?",
+        answer:
+          "Yes. Coaching can cover choosing a topic, then planning and refining the speech. The ideas and voice stay your child’s own.",
+      },
+    ],
+  },
+  "futureready-leaders": {
+    faqs: [
+      {
+        question: "Will children of different ages learn together?",
+        answer:
+          "No. Learners are grouped into ages 7 to 9, 10 to 12 and 13 to 16, with challenges to suit each group.",
+      },
+      {
+        question: "Does my child need a social media account?",
+        answer:
+          "No. Digital activities are supervised classroom simulations. Learners don’t need personal accounts, and nothing has to be posted publicly.",
+      },
+      {
+        question: "How long is the programme?",
+        answer:
+          "26 weeks, with one 90-minute lesson a week. It ends with a Pitch Day and a portfolio of your child’s work. The first run starts in January 2027.",
+      },
+    ],
+  },
+  "marketing-minds": {
+    faqs: [
+      {
+        question: "Is this course only for students?",
+        answer:
+          "No. There are three levels: Secondary for ages 13 to 16, Advanced for 17 to 19 and Professional for 20 and above.",
+      },
+      {
+        question: "What will I have made by the end?",
+        answer:
+          "Each module ends with a practical piece of work. The last four weeks are spent on a campaign project that you present.",
+      },
+      {
+        question: "How long is the course?",
+        answer:
+          "24 weeks, with one 2-hour lesson a week. The first run starts in January 2027.",
+      },
+    ],
+  },
 };
 
 export function getProgrammeExtras(slug: string): ProgrammeExtras {
